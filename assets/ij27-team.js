@@ -190,6 +190,35 @@
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/("[^"]*")|\b(\d+(?:\.\d+)?)\b|\b(for|in|if|else|def|return|print|while|and|not)\b/g, (m, s, n, k) => (s ? `<span class="s">${s}</span>` : n ? `<span class="n">${n}</span>` : `<span class="k">${k}</span>`))).join('\n')}</code></pre>`);
 
+  /* jobs to tap in an order that works: jobs = [{ em, n, t, needs, label, wait, made }] */
+  function inOrder(box, card, jobs, end, then) {
+    const made = [];
+    const c = crew();
+    shuffle(jobs).forEach((job) => {
+      const el = bot(job.em, job.n, job.t);
+      const b = button(job.label, 'mini', () => {
+        const miss = job.needs.find((x) => !made.includes(x));
+        if (miss) {
+          say(card, false, job.wait(miss));
+          return;
+        }
+        made.push(job.n);
+        b.disabled = true;
+        el.classList.add('ok');
+        b.textContent = 'Number ' + made.length;
+        if (made.length === jobs.length) {
+          say(card, true, end);
+          then();
+        } else {
+          say(card, true, job.made);
+        }
+      });
+      el.append($('<div style="height:8px"></div>'), b);
+      c.append(el);
+    });
+    box.append(c);
+  }
+
   /* cases to sort into two answers, with a reason for each */
   function sortCases(box, card, done, cases, yes, no) {
     let left = cases.length;
@@ -238,7 +267,7 @@
     };
     const name = (t) => `${t.size} ${t.col} ${t.kind}`;
 
-    activity('t1', 'T1 · Who does what', '👀 🦾 Who does this job?', 'Spot can see, but it has no arms. Grab can pick things up, but it can’t see. Tap the robot for each job.', (box, card, done) => {
+    activity('t1', 'T1 · Who does what', '👀 🦾 Who does this job?', 'Spot can see, but it has no arms. Grab can pick things up, but it can’t see. They must work as a team.', (box, card, done) => {
       const jobs = [
         ['Find where the ball is.', true, 'Spot can see, so Spot finds the ball.'],
         ['Say what colour the box is.', true, 'You need eyes for that. Spot can see.'],
@@ -249,7 +278,22 @@
       ];
       const see = shuffle(jobs.filter((j) => j[1])).slice(0, 2);
       const lift = shuffle(jobs.filter((j) => !j[1])).slice(0, 2);
-      sortCases(box, card, done, shuffle(see.concat(lift)), '👀 Spot', '🦾 Grab');
+      const [thing, place, child] = pick([['sock', 'under the bed', 'Sam'], ['spoon', 'behind the chair', 'Mia'], ['hat', 'under the table', 'Ben']]);
+      steps(box, done, [
+        (ask, step, next) => {
+          ask.append(line('Tap the robot for each job.'));
+          sortCases(ask, step, next, shuffle(see.concat(lift)), '👀 Spot', '🦾 Grab');
+        },
+        (ask, step, next) => {
+          ask.append(line(`${child}’s ${thing} is lost! What comes first? Tap the jobs in order.`));
+          inOrder(ask, step, [
+            { em: '👀', n: 'Look', t: `Spot looks for the ${thing}.`, needs: [], label: 'Tap to look', made: `Spot sees it! The ${thing} is ${place}.` },
+            { em: '💬', n: 'Tell', t: 'Spot tells Grab where it is.', needs: ['Look'], label: 'Tap to tell', wait: () => `Spot does not know yet. Who looks for the ${thing}?`, made: 'Now Grab knows where to go.' },
+            { em: '🦾', n: 'Pick up', t: `Grab picks up the ${thing}.`, needs: ['Tell'], label: 'Tap to pick up', wait: () => 'Grab can’t see. Who tells Grab where to go?', made: `Grab has the ${thing}.` },
+            { em: '🧒', n: 'Give', t: `Grab gives the ${thing} to ${child}.`, needs: ['Pick up'], label: 'Tap to give', wait: () => `Grab is not holding the ${thing} yet.`, made: '' },
+          ], `${child} has the ${thing}! Look, tell, pick up, give.`, next);
+        },
+      ]);
     });
 
     activity('t2', 'T2 · What gets passed on', '✉️ Who changed the note?', 'Spot looks at the toy and writes a note. Zip writes it again. Then Grab writes it again. One robot changed a word!', (box, card, done) => {
@@ -338,72 +382,99 @@
 
   /* ---------- Stage 2: a poster team and a club helper ---------- */
   STAGES[2] = () => {
-    activity('t1', 'T1 · Who does what', '🧩 Put the team in order', 'Four helpers make a poster for a school event. Each one needs something from another helper. Tap them in an order that works.', (box, card, done) => {
-      const team = [
-        { em: '🔎', n: 'Finder', t: 'Finds the day, time and place.', needs: [] },
-        { em: '✍️', n: 'Writer', t: 'Turns the facts into two lines.', needs: ['Finder'] },
-        { em: '🎨', n: 'Artist', t: 'Puts the Writer’s lines on a picture.', needs: ['Writer'] },
-        { em: '✅', n: 'Checker', t: 'Compares the finished poster with the school’s page.', needs: ['Artist'] },
-      ];
-      const made = [];
-      const c = crew();
-      shuffle(team).forEach((h) => {
-        const el = bot(h.em, h.n, h.t);
-        const b = button('Start ' + h.n, 'mini', () => {
-          const miss = h.needs.find((x) => !made.includes(x));
-          if (miss) {
-            say(card, false, `${h.n} has nothing to work with. It is waiting for ${miss}.`);
-            return;
-          }
-          made.push(h.n);
-          b.disabled = true;
-          el.classList.add('ok');
-          b.textContent = 'Step ' + made.length;
-          if (made.length === team.length) {
-            say(card, true, 'The poster is ready. Each helper had what it needed before it started.');
-            done();
-          } else {
-            say(card, true, `${h.n} is done and passes its work on.`);
-          }
-        });
-        el.append($('<div style="height:8px"></div>'), b);
-        c.append(el);
-      });
-      box.append(c);
+    activity('t1', 'T1 · Who does what', '🧩 Plan the team’s time', 'Four helpers make a short film about whales. Helpers can work at the same time, unless one must wait for another.', (box, card, done) => {
+      const find = int(3, 6);
+      const draw = int(4, 8);
+      const sing = pick([find + draw - 2, find + 1, find + draw + 3]);
+      const join = int(2, 5);
+      const both = Math.max(find + draw, sing);
+      steps(box, done, [
+        (ask, step, next) => {
+          ask.append(line('Tap the helpers in an order that works.'));
+          const wait = (n) => (miss) => `The ${n} has to wait. The ${miss} has not finished.`;
+          inOrder(ask, step, [
+            { em: '🔎', n: 'Finder', t: 'Finds facts about whales.', needs: [], label: 'Start', made: 'The facts are ready. Who needs them?' },
+            { em: '🎵', n: 'Singer', t: 'Makes a song with no words.', needs: [], label: 'Start', made: 'The song is ready. It needed nothing from the others.' },
+            { em: '🎨', n: 'Artist', t: 'Draws pictures of the Finder’s facts.', needs: ['Finder'], label: 'Start', wait: wait('Artist'), made: 'The pictures are ready.' },
+            { em: '🎬', n: 'Joiner', t: 'Puts the pictures and the song together.', needs: ['Artist', 'Singer'], label: 'Start', wait: wait('Joiner'), made: '' },
+          ], 'The film is ready. Every helper had what it needed.', next);
+        },
+        (ask, step, next) => {
+          ask.append(line('That was one at a time. Now they can work <b>at the same time</b>.'), table(['Helper', 'Minutes', 'Must wait for'], [['Finder', find, 'nobody'], ['Artist', draw, 'Finder'], ['Singer', sing, 'nobody'], ['Joiner', join, 'Artist and Singer']]), line('Who can start straight away? Choose every one.'));
+          pickAll(step, ask, [
+            ['Finder', true, 'Someone else can start straight away too. Look for “nobody”.'],
+            ['Artist', false, 'The Artist has no facts to draw yet.'],
+            ['Singer', true, 'Someone else can start straight away too. Look for “nobody”.'],
+            ['Joiner', false, 'The Joiner has nothing to put together yet.'],
+          ], 'The Finder and the Singer wait for nobody, so they start together.', next);
+        },
+        (ask, step, next) => {
+          ask.append(line('What is the shortest time for the whole film?'));
+          typed(step, ask, {
+            label: 'Minutes:', key: both + join,
+            why: `The pictures are ready after ${find} + ${draw} = ${find + draw} minutes. The song is ready after ${sing}. The Joiner waits for the later one, so the film takes ${both} + ${join} = ${both + join} minutes.`,
+            slips: [[find + draw + sing + join, 'That is one helper at a time. The Singer can work while the others work.'], [both, 'The Joiner still has to put it together.'], [Math.min(find + draw, sing) + join, 'The Joiner needs the pictures <b>and</b> the song, so it waits for the later one.'], [Math.max(find, sing) + draw + join, 'The Artist waits for the Finder only, not for the Singer.'], [Math.max(find, draw, sing) + join, 'The Artist can’t start with the Finder. Add their two times.']],
+            hint: 'When are the pictures ready? When is the song ready? Then add the Joiner.',
+          }, next);
+        },
+      ]);
     });
 
-    activity('t2', 'T2 · What gets passed on', '✉️ Find where the mistake began', 'Each helper reads only the note from the helper before it. The poster is wrong. Tap the first note that has a mistake.', (box, card, done) => {
+    activity('t2', 'T2 · What gets passed on', '✉️ Find where the mistake began', 'Each helper reads only the note from the helper before it. The last note is wrong.', (box, card, done) => {
       const E = pick([['Science fair', 'Friday', '3 p.m.', 'hall'], ['Book swap', 'Tuesday', '1 p.m.', 'library'], ['Music show', 'Thursday', '5 p.m.', 'garden']]);
       const field = pick([1, 2, 3]);
-      const wrong = { 1: ['Monday', 'Sunday'], 2: ['2 p.m.', '6 p.m.'], 3: ['gym', 'art room'] }[field];
-      const at = int(0, 3);
+      const word = ['', 'day', 'time', 'place'][field];
+      const bad = pick({ 1: ['Monday', 'Sunday'], 2: ['2 p.m.', '6 p.m.'], 3: ['gym', 'art room'] }[field]);
+      const at = int(0, 2);
       const names = [['🔎', 'Finder'], ['✍️', 'Writer'], ['🎨', 'Artist'], ['🖨️', 'Printer']];
-      box.append($(`<div class="memo" style="margin-bottom:12px"><b>The school’s page:</b> ${E[0]}, ${E[1]}, ${E[2]}, in the ${E[3]}</div>`));
-      const c = crew();
-      const bad = pick(wrong);
-      names.forEach(([em, n], i) => {
+      const note = (i) => {
         const v = E.slice();
         if (i >= at) {
           v[field] = bad;
         }
-        const el = bot(em, n, `<div class="memo">${v[0]}, ${v[1]}, ${v[2]}, ${v[3]}</div>`);
-        el.append($('<div style="height:8px"></div>'), button('It began here', 'mini', (b) => {
-          b.disabled = true;
-          if (i === at) {
-            el.classList.add('no');
-            b.classList.add('good');
-            c.querySelectorAll('button').forEach((x) => { x.disabled = true; });
-            const after = 3 - at;
-            say(card, true, `${n} wrote “${bad}”. ${after ? (after === 1 ? 'The next helper' : `The next ${after} helpers`) + ' copied it, so ' + (after === 1 ? 'it was' : 'they were') + ' wrong too.' : 'All the notes before it were right.'}`);
-            done();
-          } else {
-            b.classList.add('bad');
-            say(card, false, i < at ? `${n}’s note matches the school’s page. Look at a later note.` : `${n}’s note is wrong, but it only copied. Look at an earlier note.`);
-          }
-        }));
-        c.append(el);
-      });
-      box.append(c);
+        return v;
+      };
+      /* what each helper made from its own note: name, how many, and the parts that it shows */
+      const other = pick([1, 2, 3].filter((x) => x !== field));
+      const skip = int(at, 3);
+      const goods = [['signs for the door', int(2, 4)], ['messages', int(5, 9)], ['cards', int(10, 14)], ['tickets', int(20, 30)]].map(([what, n], i) => ({ what, n, shows: i === skip ? [other] : pick([[field, other], [1, 2, 3]]).slice().sort() }));
+      const hit = goods.filter((g, i) => i >= at && g.shows.includes(field));
+      const sum = (l) => l.reduce((s, g) => s + g.n, 0);
+      const words = (l) => 'the ' + l.map((f) => ['', 'day', 'time', 'place'][f]).join(', the ').replace(/, (the \w+)$/, ' and $1');
+      steps(box, done, [
+        (ask, step, next) => {
+          ask.append($(`<div class="memo" style="margin-bottom:12px"><b>The school’s page:</b> ${E[0]}, ${E[1]}, ${E[2]}, in the ${E[3]}</div>`), line('Tap the <b>first</b> note that has a mistake.'));
+          const c = crew();
+          names.forEach(([em, n], i) => {
+            const el = bot(em, n, `<div class="memo">${note(i).join(', ')}</div>`);
+            el.append($('<div style="height:8px"></div>'), button('It began here', 'mini', (b) => {
+              b.disabled = true;
+              if (i !== at) {
+                b.classList.add('bad');
+                say(step, false, i < at ? `The ${n}’s note matches the school’s page. Look at a later note.` : `The ${n}’s note is wrong, but it only copied. Look at an earlier note.`);
+                return;
+              }
+              el.classList.add('no');
+              b.classList.add('good');
+              c.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+              const after = 3 - at;
+              say(step, true, `The ${n} wrote “${bad}”. ${after === 1 ? 'The next helper copied it, so its note was' : `The next ${after} helpers copied it, so their notes were`} wrong too.`);
+              next();
+            }));
+            c.append(el);
+          });
+          ask.append(c);
+        },
+        (ask, step, next) => {
+          ask.append(line('Each helper also made something from <b>its own note</b>.'), table(['Helper', 'Made', 'Shows'], goods.map((g, i) => [names[i][1], `${g.n} ${g.what}`, words(g.shows)])), line(`How many things show the wrong ${word}?`));
+          typed(step, ask, {
+            label: 'Things:', key: sum(hit),
+            why: `${hit.map((g) => `${g.n} ${g.what}`).join(' + ')} = ${sum(hit)}. One wrong fact spoiled them all. A check of the ${names[at][1]}’s note would have stopped it.`.replace(/^(\d+ [a-z ]+) = \d+\. One wrong fact spoiled them all\./, 'One wrong fact spoiled the $1.'),
+            slips: [[sum(goods.slice(at)), `Look at what each thing shows. Not everything shows the ${word}.`], [sum(goods), 'Some things were made from a note that was right, and some don’t show the ' + word + '.'], [sum(goods.filter((g) => g.shows.includes(field))), 'Some of these were made before the mistake began.'], [sum(hit.slice(1)), 'Count the things made by the helper who made the mistake too.'], [hit.length, 'That is how many kinds of thing. How many things is that in all?']],
+            hint: `Which notes are wrong? Which of their things show the ${word}? Add those numbers.`,
+          }, next);
+        },
+      ]);
     });
 
     activity('t3', 'T3 · Who checks', '🔍 What does a checker catch?', 'The team made 20 posters. Some have mistakes. Choose how the Checker works, and watch what it catches.', (box, card, done) => {
@@ -547,26 +618,73 @@
       ]);
     });
 
-    activity('t2', 'T2 · What gets passed on', '🎲 Mistakes add up', 'Agent 1 reads a page and writes a note. Agent 2 answers from the note. The answer is right only if both steps are right.', (box, card, done) => {
+    activity('t2', 'T2 · What gets passed on', '🎲 Mistakes add up', 'Each agent works only from the message before it. Find where a mistake entered, then work out how often a whole chain is right.', (box, card, done) => {
+      const boxes = int(4, 8);
+      const [each, slip] = pick([[24, 42], [15, 51], [36, 63], [26, 62]]);
+      const broken = int(3, 9);
+      const price = pick([2, 3]);
+      const at = int(0, 3);
+      const a = at === 0 ? slip : each;
+      const b = at === 1 ? boxes * a : boxes * a - broken;
+      const c = at === 2 ? b + price : b * price;
+      const d = at === 3 ? c * 10 : c;
+      const log = [
+        ['📖', 'Reader', `${boxes} boxes, ${a} cups in each, ${broken} broken. ${price} coins a cup.`],
+        ['🧮', 'Counter', `${b} good cups. ${price} coins a cup.`],
+        ['🪙', 'Pricer', `${c} coins if every cup is sold.`],
+        ['✍️', 'Writer', `“We can earn up to ${d} coins!”`],
+      ];
+      const why = [
+        `The page says ${each}, and the Reader copied ${slip}. The others worked correctly from a wrong number.`,
+        `${boxes} × ${each} = ${boxes * each}, but the Counter forgot to take away the ${broken} broken cups.`,
+        `The Pricer added ${price} to ${b}. It should have multiplied: ${b} × ${price} = ${b * price}.`,
+        `The Pricer passed on ${c}, and the Writer put an extra 0 on the end.`,
+      ];
       const p = pick([70, 80, 90]);
       const q = pick([60, 70, 80, 90].filter((x) => x !== p));
       const key = p * q / 100;
-      box.append(crew(bot('📖', 'Agent 1', `Right ${p} times in 100`), bot('✍️', 'Agent 2', `Right ${q} times in 100, if the note is right`)));
-      typed(card, box, {
-        label: 'Out of 100 questions, about how many answers are right?', key, why: `${p / 100} × ${q / 100} = ${round(key / 100)}, so about ${key} in 100. The team is less reliable than either agent. Run it to see.`,
-        slips: [[(p + q) / 2, 'That is the average. Both steps have to be right, so it is lower.'], [Math.min(p, q), 'The other agent makes mistakes too.'], [p + q - 100, 'Some wrong notes and wrong answers fall on the same question, so don’t subtract both.']],
-        hint: `Take ${q}% of the ${p} good notes.`,
-      }, () => {
-        done();
-        const out = row('play2');
-        const run = button('▶ Run 100 questions', 'btn', () => {
-          const l = Array.from({ length: 100 }, () => (Math.random() * 100 < p && Math.random() * 100 < q ? 'g' : 'b'));
-          l.sort((x, y) => (x < y ? 1 : -1));
-          const n = l.filter((x) => x === 'g').length;
-          out.replaceChildren(dots(l), legend(), $(`<p class="cprompt">This run: ${n} right. Chance moves it up and down around ${key}.</p>`));
-        });
-        box.append(run, out);
-      });
+      steps(box, done, [
+        (ask, step, next) => {
+          ask.append($(`<div class="memo" style="margin-bottom:12px"><b>The page:</b> The school stall has ${boxes} boxes with ${each} cups in each. ${broken} cups are broken. A cup costs ${price} coins.</div>`), line('The Writer’s last line is wrong. Which agent put the mistake in?'));
+          const team = crew();
+          log.forEach(([em, n, text], i) => {
+            const el = bot(em, n, `<div class="memo">${text}</div>`);
+            el.append($('<div style="height:8px"></div>'), button(`The ${n}`, 'mini', (x) => {
+              x.disabled = true;
+              if (i !== at) {
+                x.classList.add('bad');
+                say(step, false, i < at ? `The ${n}’s message follows from what it was given. Look at a later message.` : `The ${n} worked correctly from the message it got. Look at an earlier one.`);
+                return;
+              }
+              el.classList.add('no');
+              x.classList.add('good');
+              team.querySelectorAll('button').forEach((y) => { y.disabled = true; });
+              say(step, true, why[at]);
+              next();
+            }));
+            team.append(el);
+          });
+          ask.append(team);
+        },
+        (ask, step, next) => {
+          ask.append(line('Now a chain of two agents. The answer is right only if <b>both</b> steps are right.'), crew(bot('📖', 'Agent 1', `Right ${p} times in 100`), bot('✍️', 'Agent 2', `Right ${q} times in 100, if the note is right`)));
+          typed(step, ask, {
+            label: 'Out of 100 questions, about how many answers are right?', key, why: `${p / 100} × ${q / 100} = ${round(key / 100)}, so about ${key} in 100. The team is less reliable than either agent. Run it to see.`,
+            slips: [[(p + q) / 2, 'That is the average. Both steps have to be right, so it is lower.'], [Math.min(p, q), 'The other agent makes mistakes too.'], [p + q - 100, 'Some wrong notes and wrong answers fall on the same question, so don’t subtract both.']],
+            hint: `Take ${q}% of the ${p} good notes.`,
+          }, () => {
+            next();
+            const out = row('play2');
+            const run = button('▶ Run 100 questions', 'btn', () => {
+              const l = Array.from({ length: 100 }, () => (Math.random() * 100 < p && Math.random() * 100 < q ? 'g' : 'b'));
+              l.sort((x, y) => (x < y ? 1 : -1));
+              const n = l.filter((x) => x === 'g').length;
+              out.replaceChildren(dots(l), legend(), $(`<p class="cprompt">This run: ${n} right. Chance moves it up and down around ${key}.</p>`));
+            });
+            ask.append(run, out);
+          });
+        },
+      ]);
     });
 
     activity('t3', 'T3 · Who checks', '🔍 Break the claim', 'Claim: “If two agents agree, the answer is right.” One case where they agree and are both wrong breaks it. That case is called a counterexample.', (box, card, done) => {
@@ -673,35 +791,72 @@
   }
 
   STAGES[4] = () => {
-    activity('t1', 'T1 · Who does what', '🕸️ How many conversations?', 'Agents can all talk to each other, or they can talk through one coordinator. Move the slider, then answer.', (box, card, done) => {
-      const id = 'r' + Math.random().toString(36).slice(2, 8);
-      const lab = $(`<label for="${id}" style="font-weight:600">Agents: <output>4</output></label>`);
-      const sl = $(`<input type="range" id="${id}" min="3" max="7" value="4">`);
-      const out = row('play2');
-      const draw = () => {
-        const n = Number(sl.value);
-        lab.querySelector('output').textContent = n;
-        const pt = (cx, i, m, r) => [cx + r * Math.sin(2 * Math.PI * i / m), 105 - r * Math.cos(2 * Math.PI * i / m)];
-        let a = '';
-        let b = '';
-        const all = Array.from({ length: n }, (_, i) => pt(150, i, n, 72));
-        all.forEach((u, i) => all.slice(i + 1).forEach((v) => { a += `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#8E9BE8" stroke-width="2.5"/>`; }));
-        all.forEach((u) => { a += `<circle cx="${u[0]}" cy="${u[1]}" r="13" fill="#3C53C7"/>`; });
-        const hub = Array.from({ length: n - 1 }, (_, i) => pt(470, i, n - 1, 72));
-        hub.forEach((u) => { b += `<line x1="470" y1="105" x2="${u[0]}" y2="${u[1]}" stroke="#8E9BE8" stroke-width="2.5"/>`; });
-        hub.forEach((u) => { b += `<circle cx="${u[0]}" cy="${u[1]}" r="13" fill="#3C53C7"/>`; });
-        b += '<circle cx="470" cy="105" r="17" fill="#B86E00"/>';
-        out.replaceChildren($(`<svg class="plot" viewBox="0 0 620 235" role="img" aria-label="${n} agents: ${n * (n - 1) / 2} links if everyone talks to everyone, ${n - 1} links through a coordinator">${a}${b}<text x="150" y="222" text-anchor="middle">Everyone: ${n * (n - 1) / 2} links</text><text x="470" y="222" text-anchor="middle">Coordinator: ${n - 1} links</text></svg>`));
-      };
-      sl.addEventListener('input', draw);
-      box.append(lab, sl, out);
-      draw();
-      const m = int(9, 14);
-      box.append($(`<p class="cprompt"><b>${m} agents</b> all talk to each other. Every pair is one link.</p>`));
-      typed(card, box, {
-        label: 'Links:', key: m * (m - 1) / 2, why: `Each of the ${m} agents has ${m - 1} links, and every link is shared by two agents: ${m} × ${m - 1} ÷ 2 = ${m * (m - 1) / 2}. A coordinator needs only ${m - 1}, but if it fails, the whole team stops.`,
-        slips: [[m * (m - 1), 'You counted every link twice.'], [m - 1, 'That is with a coordinator.'], [m * m, 'An agent does not talk to itself, and each link is shared.']], hint: `Each agent has ${m - 1} links. Each link belongs to two agents.`,
-      }, done);
+    activity('t1', 'T1 · Who does what', '🕸️ One agent or a team?', 'A team can be faster, but its agents have to talk, and that is not free. Compare messages, time and cost.', (box, card, done) => {
+      const readers = pick([3, 4]);
+      const pages = readers * int(4, 7);
+      const mins = int(3, 5);
+      const merge = int(4, 7);
+      const coins = int(2, 4);
+      const chat = pick([1, 2]);
+      const alone = pages * mins;
+      const team = pages / readers * mins + merge;
+      const soloCost = pages * coins;
+      const teamCost = soloCost + 2 * readers * chat;
+      const rush = Math.random() < 0.5;
+      const limit = rush ? team + int(2, 6) : alone + int(2, 6);
+      steps(box, done, [
+        (ask, step, next) => {
+          const id = 'r' + Math.random().toString(36).slice(2, 8);
+          const lab = $(`<label for="${id}" style="font-weight:600">Agents: <output>4</output></label>`);
+          const sl = $(`<input type="range" id="${id}" min="3" max="7" value="4">`);
+          const out = row('play2');
+          const draw = () => {
+            const n = Number(sl.value);
+            lab.querySelector('output').textContent = n;
+            const pt = (cx, i, m, r) => [cx + r * Math.sin(2 * Math.PI * i / m), 105 - r * Math.cos(2 * Math.PI * i / m)];
+            let a = '';
+            let b = '';
+            const all = Array.from({ length: n }, (_, i) => pt(150, i, n, 72));
+            all.forEach((u, i) => all.slice(i + 1).forEach((v) => { a += `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#8E9BE8" stroke-width="2.5"/>`; }));
+            all.forEach((u) => { a += `<circle cx="${u[0]}" cy="${u[1]}" r="13" fill="#3C53C7"/>`; });
+            const hub = Array.from({ length: n - 1 }, (_, i) => pt(470, i, n - 1, 72));
+            hub.forEach((u) => { b += `<line x1="470" y1="105" x2="${u[0]}" y2="${u[1]}" stroke="#8E9BE8" stroke-width="2.5"/>`; });
+            hub.forEach((u) => { b += `<circle cx="${u[0]}" cy="${u[1]}" r="13" fill="#3C53C7"/>`; });
+            b += '<circle cx="470" cy="105" r="17" fill="#B86E00"/>';
+            out.replaceChildren($(`<svg class="plot" viewBox="0 0 620 235" role="img" aria-label="${n} agents: ${n * (n - 1) / 2} links if everyone talks to everyone, ${n - 1} links through a coordinator">${a}${b}<text x="150" y="222" text-anchor="middle">Everyone: ${n * (n - 1) / 2} links</text><text x="470" y="222" text-anchor="middle">Coordinator: ${n - 1} links</text></svg>`));
+          };
+          sl.addEventListener('input', draw);
+          ask.append(line('Agents can all talk to each other, or talk through one coordinator. Move the slider, then answer.'), lab, sl, out);
+          draw();
+          const m = int(9, 14);
+          ask.append($(`<p class="cprompt"><b>${m} agents</b> all talk to each other. Every pair is one link.</p>`));
+          typed(step, ask, {
+            label: 'Links:', key: m * (m - 1) / 2, why: `Each of the ${m} agents has ${m - 1} links, and every link is shared by two agents: ${m} × ${m - 1} ÷ 2 = ${m * (m - 1) / 2}. A coordinator needs only ${m - 1}, but if it fails, the whole team stops.`,
+            slips: [[m * (m - 1), 'You counted every link twice.'], [m - 1, 'That is with a coordinator.'], [m * m, 'An agent does not talk to itself, and each link is shared.']], hint: `Each agent has ${m - 1} links. Each link belongs to two agents.`,
+          }, next);
+        },
+        (ask, step, next) => {
+          ask.append(line(`A nature park wants a summary of <b>${pages} pages</b> of bird notes. Reading a page takes an agent ${mins} minutes.`), crew(bot('🤖', 'One agent', `Reads all ${pages} pages.`), bot('🕸️', 'A team', `${readers} readers share the pages equally and work at the same time. Then a coordinator joins their notes in ${merge} minutes.`)), line('How long does the team take?'));
+          typed(step, ask, {
+            label: 'Minutes:', key: team, why: `Each reader has ${pages} ÷ ${readers} = ${pages / readers} pages, which take ${pages / readers * mins} minutes. Add ${merge} for the coordinator: ${team}. One agent takes ${pages} × ${mins} = ${alone} minutes.`,
+            slips: [[alone, 'That is one agent. The readers share the pages.'], [team - merge, 'The coordinator still has to join the notes.'], [alone + merge, 'The readers work at the same time.'], [round(alone / (readers + 1) + merge), 'The coordinator does not read any pages.']], hint: 'How many pages does each reader get? Then add the coordinator’s time.',
+          }, next);
+        },
+        (ask, step, next) => {
+          ask.append(line(`Reading a page costs <b>${coins} coins</b>, whoever does it. Every message costs <b>${chat} coin${chat > 1 ? 's' : ''}</b>. The coordinator sends each reader one message, and each reader sends one back. What does the team cost?`));
+          typed(step, ask, {
+            label: 'Coins:', key: teamCost, why: `Reading costs ${pages} × ${coins} = ${soloCost}. There are 2 × ${readers} = ${2 * readers} messages, which cost ${2 * readers * chat}. The team costs ${teamCost}, and one agent costs ${soloCost}.`,
+            slips: [[soloCost, 'That is the reading. Add the messages.'], [soloCost + readers * chat, 'Each reader gets a message and sends one back.'], [2 * readers * chat, 'That is the messages. Add the reading.'], [soloCost * readers + 2 * readers * chat, 'The readers share the pages, so each page is read once.']], hint: 'Work out the reading first, then count the messages in both directions.',
+          }, next);
+        },
+        (ask, step, next) => {
+          ask.append(table(['Plan', 'Minutes', 'Coins'], [['One agent', alone, soloCost], ['The team', team, teamCost]]), line(`The park needs the summary in <b>${limit} minutes</b> and wants to spend as little as it can. Which should it use?`));
+          choose(step, ask, [
+            ['One agent', rush ? `It needs ${alone} minutes, so it is too late.` : `It is ready in time and costs ${teamCost - soloCost} coins less. The team is faster, but nobody needs the extra speed.`, !rush],
+            ['The team', rush ? `It is the only one that is ready in time. The extra ${teamCost - soloCost} coins buy speed, not better reading.` : `It is faster, but one agent is also ready in time and costs less.`, rush],
+          ], next);
+        },
+      ]);
     });
 
     activity('t2', 'T2 · What gets passed on', '💻 Two agents, one record', 'A school store lends laptops. Two agents, A and B, change the same record. Follow every line.', (box, card, done) => {
