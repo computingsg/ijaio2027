@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IJAIO 2027 · AI in Pictures · Stage 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{--coral:#F36678;--deep:#C23346;--amber:#FAB743;--teal:#16C4A1;--violet:#7A8EF0;--ink:#2A1417;--cream:#FEF3F4;--line:#FCDDE1}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+  .bar{height:7px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--teal),var(--violet))}
+  h1,h2{font-family:'Plus Jakarta Sans',sans-serif}
+  h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:0}
+  main{max-width:760px;margin:12px auto 60px;padding:0 18px}
+  .card{background:#FFFFFF;border:2px solid var(--line);border-radius:26px;margin-top:22px}
+  .finish{padding:26px;text-align:center}
+  footer{max-width:920px;margin:0 auto 40px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  a.link{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;color:var(--deep);background:#FFFFFF;border:2px solid var(--line);border-radius:999px;padding:11px 18px;text-decoration:none}
+</style>
+<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<script src="assets/ij27-a11y.js?v=2" defer></script>
+<script src="assets/ij27-readaloud.js?v=2" defer></script>
+</head>
+<body class="ijx ijplay st1">
+<div class="bar"></div>
+<header class="ijhero">
+  <div class="ijtxt">
+    <h1>🖼️ AI in Pictures</h1>
+    <div class="sub">Five big ideas. Look, listen and tap!</div>
+  </div>
+  <img class="ijart" src="assets/art/ada-cover.jpg" width="1280" height="720" alt="Ada, her puppy and the friendly robot setting off on an adventure">
+</header>
+<main>
+  <section class="card picidea">
+    <img src="assets/art/land1.jpg" width="1280" height="720" alt="Ada and Ida meet the robot at a stone gate with a colourful lock">
+    <div class="picbody">
+      <h2>1. Computers use numbers</h2>
+      <p class="bigline">To a computer, words and pictures are numbers.</p>
+      <p class="askline">What is a cat photo to a computer?</p>
+      <div class="picopts">
+        <button type="button" class="choice" onclick="tap(this,true)"><span class="em" aria-hidden="true">🔢</span>numbers</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🐾</span>a real cat</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🎵</span>a song</button>
+      </div>
+      <div class="fb" data-yes="Yes! It is lots of numbers."></div>
+    </div>
+  </section>
+  <section class="card picidea">
+    <img src="assets/art/land2.jpg" width="1280" height="720" alt="Ada shows cat pictures to a robot puppy in a flower meadow">
+    <div class="picbody">
+      <h2>2. AI learns from examples</h2>
+      <p class="bigline">Show it lots of cats. It learns what a cat looks like.</p>
+      <p class="askline">What helps AI learn dogs?</p>
+      <div class="picopts">
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🍕</span>eating pizza</button>
+        <button type="button" class="choice" onclick="tap(this,true)"><span class="em" aria-hidden="true">🐶</span>dog photos</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">😴</span>a long nap</button>
+      </div>
+      <div class="fb" data-yes="Yes! Lots of dog photos."></div>
+    </div>
+  </section>
+  <section class="card picidea">
+    <img src="assets/art/land3.jpg" width="1280" height="720" alt="The robot paints a baby dragon while Ada and Ida watch">
+    <div class="picbody">
+      <h2>3. AI can make new things</h2>
+      <p class="bigline">Ask for a dragon. It makes a new picture!</p>
+      <p class="askline">Which can a picture AI make?</p>
+      <div class="picopts">
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🍦</span>real ice cream</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🐕</span>a live puppy</button>
+        <button type="button" class="choice" onclick="tap(this,true)"><span class="em" aria-hidden="true">🖼️</span>a new picture</button>
+      </div>
+      <div class="fb" data-yes="Yes! A brand-new picture."></div>
+    </div>
+  </section>
+  <section class="card picidea">
+    <img src="assets/art/land4.jpg" width="1280" height="720" alt="Helper robots water plants and carry boxes at a sunny harbour">
+    <div class="picbody">
+      <h2>4. Helper robots do three things</h2>
+      <p class="bigline">They look. They think. They do.</p>
+      <p class="askline">The plant is dry. What should the robot do?</p>
+      <div class="picopts">
+        <button type="button" class="choice" onclick="tap(this,true)"><span class="em" aria-hidden="true">💧</span>give water</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🎺</span>play music</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🚪</span>shut the door</button>
+      </div>
+      <div class="fb" data-yes="Yes! It looked, it thought, it helped."></div>
+    </div>
+  </section>
+  <section class="card picidea">
+    <img src="assets/art/land5.jpg" width="1280" height="720" alt="A wise owl talks to Ada beside a locked treasure chest">
+    <div class="picbody">
+      <h2>5. You are in charge</h2>
+      <p class="bigline">AI can be wrong. Keep secrets safe. Ask a grown-up.</p>
+      <p class="askline">What should you keep secret?</p>
+      <div class="picopts">
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🌈</span>your best colour</button>
+        <button type="button" class="choice" onclick="tap(this,true)"><span class="em" aria-hidden="true">🔑</span>your password</button>
+        <button type="button" class="choice" onclick="tap(this,false)"><span class="em" aria-hidden="true">🦋</span>a fun fact</button>
+      </div>
+      <div class="fb" data-yes="Yes! Never tell anyone your password, except a grown-up you trust."></div>
+    </div>
+  </section>
+  <section class="card finish">
+    <h2>Now go and play!</h2>
+    <p class="bigline">You know five big ideas about AI.</p>
+    <a class="link" href="stage1-lab.html">🧪 Play the games</a>
+    <a class="link" href="stage1-story-ada-adventure.html">📖 Ada's story</a>
+  </section>
+</main>
+<footer>
+  <a class="link" href="stage1-syllabus.html">← Stage 1</a>
+  <a class="link" href="index.html">🏠 IJAIO overview</a>
+</footer>
+
+<script>
+function tap(button, right) {
+  const card = button.closest('.picbody');
+  const fb = card.querySelector('.fb');
+  card.querySelectorAll('.choice').forEach((b) => b.classList.remove('bad'));
+  button.classList.add(right ? 'good' : 'bad');
+  if (right) {
+    fb.className = 'fb';
+    fb.textContent = '⭐ ' + fb.dataset.yes;
+    card.querySelectorAll('.choice').forEach((b) => { b.disabled = true; });
+  } else {
+    fb.className = 'fb no';
+    fb.textContent = 'Not ' + button.lastChild.textContent + '. Try again!';
+  }
+}
+</script>
+</body>
+</html>

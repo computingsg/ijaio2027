@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada's AI Adventure · Stage 1 · Overview Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#B395F8; --sun:#FAB744; --coral:#F36678; --teal:#16C4A1; --violet:#7A8EF0; --grass:#5AC895;
+    --ink:#212640; --cream:#FFF8EC; --shadow:0 6px 0 rgba(13,16,33,.08), 0 12px 22px rgba(20,27,60,.16);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 500px at 50% -80px,#D4C3FB,transparent),
+      linear-gradient(180deg,#B395F8,#DACCFC 55%,#EAFAF3);min-height:100vh}
+  .page{max-width:1040px;margin:0 auto;padding:26px 18px 44px}
+  header{text-align:center;position:relative}
+  .pill{display:inline-block;background:#FFFFFF;border-radius:999px;padding:7px 18px;font-weight:600;color:var(--violet);box-shadow:0 4px 0 rgba(13,16,33,.08);margin-bottom:10px}
+  h1{font-size:clamp(30px,6vw,52px);margin:2px 0 4px;color:#2C175E;text-shadow:0 3px 0 #FFFFFF}
+  .heroes{font-size:64px;margin:2px 0}
+  .sub{font-size:18px;font-weight:500;color:#3F267A;max-width:56ch;margin:2px auto 0}
+  .legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
+  .lg{display:flex;align-items:center;gap:7px;background:#FFFFFF;border-radius:999px;padding:6px 13px;font-weight:600;font-size:14px;box-shadow:0 3px 0 rgba(13,16,33,.07)}
+  .dot{width:13px;height:13px;border-radius:50%}
+  .know{background:var(--violet)} .can{background:var(--teal)} .care{background:var(--coral)}
+
+  .trail{position:relative;margin-top:14px}
+  .lands{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .land{background:#FFFFFF;border-radius:24px;box-shadow:var(--shadow);padding:16px 16px 18px;position:relative;border:4px solid #FFFFFF}
+  .land .step{position:absolute;top:-16px;left:16px;width:38px;height:38px;border-radius:50%;
+    background:var(--sun);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;box-shadow:0 4px 0 rgba(13,16,33,.12);border:3px solid #FFFFFF}
+  .land .top{display:flex;align-items:center;gap:12px;margin:8px 0 6px}
+  .land .emo{font-size:44px;line-height:1} .land h3{margin:0;font-size:20px}
+  .land .theme{font-size:13px;color:#6E7397;font-weight:600}
+  .chips{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  .chip{border-radius:14px;padding:9px 12px;font-size:14px;font-weight:500;line-height:1.45}
+  .chip.know{background:#EEF0FD} .chip.can{background:#E6FBF7} .chip.care{background:#FEEFF1}
+  .chip .k{font-weight:700;white-space:nowrap;margin-right:5px}
+  .chip.know .k{color:var(--violet)} .chip.can .k{color:#119C80} .chip.care .k{color:var(--coral)}
+
+  .finish{margin-top:22px;text-align:center;background:linear-gradient(90deg,#FDE8C4,#FCE9F2);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+  .finish .big{font-size:24px;font-weight:700;color:#2C175E}
+  .arrow{display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:999px;padding:9px 18px;font-weight:700;color:var(--violet);box-shadow:0 4px 0 rgba(13,16,33,.08);margin-top:10px}
+  a.arrow{text-decoration:none;transition:transform .15s ease}
+  a.arrow:hover{transform:translateY(-2px)}
+  .navrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  footer{text-align:center;margin-top:18px;font-size:13px;color:#4D3A7A;font-weight:500}
+</style>
+<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<script src="assets/ij27-a11y.js?v=2" defer></script>
+</head>
+<body class="ijx ijada">
+<div class="page">
+  <header>
+    <div class="pill">Stage 1 · Grades 1–3 · Ages 6–9</div>
+    <img class="adacover" src="assets/art/ada-cover.jpg" width="1280" height="720" alt="Ada in her yellow coat with her puppy Ida and a friendly white robot">
+    <h1>Ada's AI Adventure</h1>
+    <p class="sub">Follow Ada and her puppy Ida across five lands. In each one she collects what she <b>knows</b>, what she <b>can do</b>, and what she <b>cares</b> about: the building blocks of understanding AI.</p>
+    <div class="legend">
+      <span class="lg"><span class="dot know"></span>I know… <span style="opacity:.6">(knowledge)</span></span>
+      <span class="lg"><span class="dot can"></span>I can… <span style="opacity:.6">(skill)</span></span>
+      <span class="lg"><span class="dot care"></span>I care… <span style="opacity:.6">(disposition)</span></span>
+    </div>
+  </header>
+
+  <div class="trail">
+    <div class="lands">
+
+      <div class="land">
+        <div class="step">1</div>
+        <img class="landpic" src="assets/art/land1.jpg" width="1280" height="720" alt="Ada and Ida meet the robot at a stone gate with a colourful lock" loading="lazy"><div class="top"><span class="emo">🔢</span><div><h3>Codes &amp; Numbers</h3><div class="theme">Turning things into numbers</div></div></div>
+        <div class="chips">
+          <div class="chip know"><span class="k">I know</span> computers use numbers, not letters, and AI is a program people build, not alive.</div>
+          <div class="chip can"><span class="k">I can</span> crack a number code and sort things by a shared feature.</div>
+          <div class="chip care"><span class="k">I care</span> about finding the pattern, not calling it magic.</div>
+        </div>
+      </div>
+
+      <div class="land">
+        <div class="step">2</div>
+        <img class="landpic" src="assets/art/land2.jpg" width="1280" height="720" alt="Ada shows cat pictures to a robot puppy in a flower meadow" loading="lazy"><div class="top"><span class="emo">🌱</span><div><h3>Learning Meadow</h3><div class="theme">Teaching a machine from examples</div></div></div>
+        <div class="chips">
+          <div class="chip know"><span class="k">I know</span> AI learns from many examples: lots of cat pictures teach it “cat”.</div>
+          <div class="chip can"><span class="k">I can</span> continue a pattern and follow steps like a robot to reach the goal.</div>
+          <div class="chip care"><span class="k">I care</span> about keeping trying and checking.</div>
+        </div>
+      </div>
+
+      <div class="land">
+        <div class="step">3</div>
+        <img class="landpic" src="assets/art/land3.jpg" width="1280" height="720" alt="The robot paints a baby dragon while Ada and Ida watch" loading="lazy"><div class="top"><span class="emo">🎨</span><div><h3>Making Workshop</h3><div class="theme">Creating vs finding things</div></div></div>
+        <div class="chips">
+          <div class="chip know"><span class="k">I know</span> the difference between <i>making</i> something new (generative AI) and <i>finding</i> what already exists.</div>
+          <div class="chip can"><span class="k">I can</span> play “what comes next?” and feel how prediction works.</div>
+          <div class="chip care"><span class="k">I care</span> about how new things are made; I stay curious.</div>
+        </div>
+      </div>
+
+      <div class="land">
+        <div class="step">4</div>
+        <img class="landpic" src="assets/art/land4.jpg" width="1280" height="720" alt="Helper robots water plants and carry boxes at a sunny harbour" loading="lazy"><div class="top"><span class="emo">⚓</span><div><h3>Helper Harbour</h3><div class="theme">Sense → Think → Act</div></div></div>
+        <div class="chips">
+          <div class="chip know"><span class="k">I know</span> a helper machine works as a loop: it <b>senses</b>, <b>thinks</b>, then <b>acts</b>.</div>
+          <div class="chip can"><span class="k">I can</span> ask a clear, kind question and design my own helper robot.</div>
+          <div class="chip care"><span class="k">I care</span> about designing with kindness and safety.</div>
+        </div>
+      </div>
+
+      <div class="land">
+        <div class="step">5</div>
+        <img class="landpic" src="assets/art/land5.jpg" width="1280" height="720" alt="A wise owl talks to Ada beside a locked treasure chest" loading="lazy"><div class="top"><span class="emo">🌳</span><div><h3>Guardian's Grove</h3><div class="theme">Safety, honesty &amp; kindness</div></div></div>
+        <div class="chips">
+          <div class="chip know"><span class="k">I know</span> to keep private things private, and that AI can sometimes be wrong.</div>
+          <div class="chip can"><span class="k">I can</span> check with a trusted adult and choose the safer, kinder action.</div>
+          <div class="chip care"><span class="k">I care</span> about being honest and checking before I trust.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="finish">
+    <div class="big">🏅 Finish all five lands to become a Junior AI Explorer!</div>
+    <div class="navrow">
+      <a class="arrow" href="stage1-story-ada-adventure.html">🔁 Revisit the adventure</a>
+      <a class="arrow" href="stage2-story-ada-adventure.html">Next adventure: <b>Stage 2</b> 🚀</a>
+      <a class="arrow" href="index.html">🏠 IJAIO overview</a>
+    </div>
+  </div>
+
+  <footer>IJAIO 2027 · A welcoming first map of AI for young explorers · every treasure maps to a Stage 1 learning outcome</footer>
+</div>
+</body>
+</html>

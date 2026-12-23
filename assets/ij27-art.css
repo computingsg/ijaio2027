@@ -1,0 +1,109 @@
+/* IJAIO 2027 illustrated headers and covers for labs, plays, stories, notebooks and problem sets.
+   Loaded after ij27.css. Pages opt in with <body class="ijx ...">. */
+.ijx img{max-width:100%}
+
+/* ---- labs and plays: picture banner ---- */
+.ijx header.ijhero{max-width:1080px;margin:18px auto 0;padding:0;display:flex;align-items:center;gap:0;text-align:left;
+  background:#FCF1E4;border-radius:28px;overflow:hidden;position:relative;min-height:270px;box-shadow:0 18px 40px -26px rgba(60,40,20,.45);flex-wrap:nowrap}
+.ijx.ijplay header.ijhero{max-width:900px}
+.ijx .ijtxt{position:relative;z-index:1;flex:1 1 50%;padding:28px 0 28px 34px}
+.ijx .ijtxt h1{font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.ijx .ijtxt .sub{color:#4A4458;font-size:15.5px;margin:8px 0 0;max-width:46ch}
+.ijx .ijtxt .stars,.ijx .ijtxt .starbank{display:inline-block;margin:14px 0 0}
+.ijx .ijart{display:block;flex:0 1 52%;width:52%;height:auto;aspect-ratio:16/9;object-fit:cover;align-self:stretch;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.ijx .ijtxt .lvltabs,.ijx .ijtxt .missions{justify-content:flex-start}
+@media (max-width:1120px){.ijx header.ijhero{margin-left:max(16px,calc((100% - 1080px)/2));margin-right:max(16px,calc((100% - 1080px)/2))} .ijx.ijplay header.ijhero{margin-left:max(16px,calc((100% - 900px)/2));margin-right:max(16px,calc((100% - 900px)/2))}}
+@media (max-width:720px){
+  .ijx header.ijhero,.ijx.ijplay header.ijhero{flex-direction:column-reverse;border-radius:22px;margin:12px 14px 0}
+  .ijx .ijart{width:100%;flex:none;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 16%);mask-image:linear-gradient(0deg,transparent 0,#000 16%)}
+  .ijx .ijtxt{padding:0 20px 22px;width:100%;flex:none}
+}
+
+/* ---- novels and storybooks: cover picture ---- */
+.ijx .ijcover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:24px;margin:0 0 26px;box-shadow:0 26px 50px -28px rgba(20,20,50,.55)}
+.ijx .ijback{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:inherit;text-decoration:none;padding:7px 12px;border-radius:10px;border:1px solid rgba(17,20,43,.16);background:#fff;white-space:nowrap}
+.ijx .ijback:hover{border-color:rgba(17,20,43,.4)}
+@media (max-width:560px){.ijx .topbar .bt{font-size:14px}.ijx .ijback{font-size:13px;padding:6px 9px}}
+
+/* ---- Ada's adventure, Stages 1 and 2 ---- */
+.ijx .adacover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:26px;border:6px solid #fff;box-shadow:0 14px 30px rgba(20,27,60,.22);margin:4px 0 18px}
+.ijx .landpic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:0 0 14px}
+.ijx .node .disc.pic{background-size:cover;background-position:center;font-size:0}
+.ijx .node .disc.pic .lock{font-size:19px} .ijx .node .disc.pic .stamp{font-size:26px}
+.ijx .land .landpic{margin:0 0 12px;border-radius:16px}
+.ijx .backlinks{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ---- notebooks ---- */
+.ijx header.hero .nbart{position:absolute;right:0;top:0;height:100%;width:min(46%,640px);object-fit:cover;object-position:78% 50%;opacity:.95;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+@media (min-width:981px){.ijx header.hero .inner>*{max-width:min(56%,60ch)}}
+@media (max-width:980px){.ijx header.hero .nbart{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;margin:0 0 22px;-webkit-mask-image:none;mask-image:none}}
+
+/* ---- readable button and label colours (white text needs a darker background) ---- */
+.ijx.ijlab .btn:not(.ghost),.ijx.ijplay .btn:not(.ghost){background:var(--deep)}
+.ijx.ijlab .btn.teal,.ijx.ijplay .btn.teal,.ijx.ijada .btn.teal{background:#0B7A64}
+.ijx.ijlab .btn.violet,.ijx.ijplay .btn.violet,.ijx.ijada .btn.violet{background:#4C5FCB}
+.ijx.ijada .btn{background:#C23346} .ijx.ijada .btn.green{background:#1C7A4D} .ijx.ijada .btn.ghost{background:#fff;color:var(--ink)}
+.ijx.ijada .say b{color:#B52B41} .ijx.ijada .say i{color:#4C5FCB}
+.ijx.ijada .pill{color:#4353B8} .ijx.ijada .basket b,.ijx.ijada .numtile .n{color:#4353B8} .ijx.ijada .numtile .l{color:#B52B41}
+.ijx.ijada .lootcard.know{background:#4C5FCB} .ijx.ijada .lootcard.can{background:#0B7A64} .ijx.ijada .lootcard.care{background:#C23346}
+.ijx.ijada .lootcard .kind{opacity:1}
+
+/* keyboard focus */
+.ijx :focus-visible{outline:3px solid #2F49D1;outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.ijx *,.ijx *:before,.ijx *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- text contrast: deeper accent colours where the accent is used for text or under white text ---- */
+.ijx.ijlab .lvl.on{background:var(--deep);border-color:var(--deep)}
+.ijx.ijplay .mystery.clue{color:#5F6488}
+.ijx.ijstory{--violet:#4353B8;--coral:#B52B41;--amber:#8A5A04;--teal:#0B7A64}
+.ijx.ijstory.keepred{--violet:#B01F32}
+.ijx.ijstory .codewrap pre .c{color:#9AA3C7}
+.ijx.ijstory .lab pre .c{color:#5F5290}
+.ijx.ijstory .st:not(.on){color:#4E5478}
+.ijx.ijada .chip.know .k{color:#4353B8} .ijx.ijada .chip.can .k{color:#0A6B57} .ijx.ijada .chip.care .k{color:#B52B41}
+.ijx.ijada .arrow,.ijx.ijada .page a{color:#4353B8}
+.ijx.ijnb .pill.solid,.ijx.ijnb .cell button,.ijx.ijnb .runall{background:var(--deep,#0B6F5B)}
+.ijx.ijnb .cellbar .spacer{color:#A9B0D0}
+.ijx.ijnb.dark .credit,.ijx.ijnb.dark .hint{color:#A9B0D0}
+/* wide tables scroll inside their own box on a phone */
+@media (max-width:640px){.ijx.ijstory .evtable,.ijx.ijstory .mtx{display:block;overflow-x:auto;max-width:100%}}
+
+/* Ada map on phones: a taller map keeps each place name clear of the next picture */
+@media(max-width:560px){
+  .ijx.ijada .mapwrap{margin-top:44px}
+  .ijx.ijada .mapwrap>svg{height:640px}
+  .ijx.ijada .mapwrap{margin-bottom:34px}
+}
+
+/* ---- Stage 1: listen buttons and larger words ---- */
+.ijx .rd{display:inline-flex;align-items:center;gap:6px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;line-height:1.2;color:#2F3FA6;background:#EBEEFD;border:2px solid #B9C3F5;border-radius:999px;padding:9px 16px;margin:6px 0 10px;cursor:pointer}
+.ijx .rd:hover{background:#DDE3FC}
+.ijx .ijtxt .rd{margin:14px 8px 0 0}
+.ijx .rdtoggle{color:#4A4458;background:#fff;border-color:#D9D2E6}
+.ijx.st1 .cprompt,.ijx.st1 .hint,.ijx.st1 .intro{font-size:17px;line-height:1.5}
+.ijx.st1 .ijtxt .sub{font-size:17px}
+.ijx.st1 .item,.ijx.st1 .trainrow{font-size:16px;flex-wrap:wrap}
+.ijx.st1 .fb,.ijx.st1 .why,.ijx.st1 .note,.ijx.st1 .robobox{font-size:16px}
+.ijx.st1 .mini,.ijx.st1 .btn{font-size:15px;min-height:44px}
+.ijx.st1 .key{font-size:15px}
+.ijx.st1 .choice{font-size:16px}
+.ijx.st1 .slot .sname{font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0}
+.ijx.st1 .btn.ghost[onclick="resetPet()"]{min-height:0}
+
+/* AI in pictures */
+.ijx .picidea{padding:0;overflow:hidden}
+.ijx .picidea>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ijx .picbody{padding:18px 24px 24px}
+.ijx .picidea h2{font-size:28px;margin:0}
+.ijx .bigline{font-size:21px;line-height:1.4;margin:4px 0 16px;color:var(--ink)}
+.ijx .askline{font-size:18px;font-weight:700;margin:0 0 10px}
+.ijx .picopts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ijx .picopts .choice{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:var(--ink);background:#FFFAF8;border:3px solid var(--line);border-radius:20px;padding:14px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ijx .picopts .choice .em{font-size:46px;line-height:1.1}
+.ijx .picopts .choice.good{background:#E9F7F0;border-color:#1F8A58;color:#176B43}
+.ijx .picopts .choice.bad{background:#FDEAED;border-color:#D63385;color:#A2326A}
+.ijx .picidea .fb{font-size:18px;font-weight:700;min-height:28px;margin-top:12px;color:#176B43}
+.ijx .picidea .fb.no{color:#A2326A}
+@media(max-width:480px){.ijx .picopts .choice{font-size:15px}.ijx .picopts .choice .em{font-size:36px}}

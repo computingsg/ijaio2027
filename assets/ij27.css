@@ -1,0 +1,180 @@
+/* IJAIO 2027 design system: "Aurora"
+   Light, airy surfaces; Plus Jakarta Sans + Inter; one soft gradient per stage. */
+:root{
+  --bg:#FBF8F3; --bg-2:#F3EEE6; --card:#FFFFFF; --ink:#11142B; --ink-2:#4A4F6B; --ink-3:#868BA6;
+  --line:rgba(17,20,43,.08); --line-2:rgba(17,20,43,.14);
+  --s1a:#FF8A7A; --s1b:#F2546B; --s1:#F2546B; --s1d:#B8304A; --s1s:#FFEDEF;
+  --s2a:#FFCC4D; --s2b:#FF9B3D; --s2:#F59E0B; --s2d:#A85A06; --s2s:#FFF4DE;
+  --s3a:#3EDBA3; --s3b:#0EA5A0; --s3:#10B39A; --s3d:#047466; --s3s:#DDF7EF;
+  --s4a:#62A8FF; --s4b:#4F5BEA; --s4:#4F6BEA; --s4d:#3036A8; --s4s:#E5EAFF;
+  --s5a:#C58BFF; --s5b:#7C3AED; --s5:#8B5CF6; --s5d:#6224C9; --s5s:#F1E9FF;
+  --acc:var(--ink); --accd:var(--ink); --accs:var(--bg-2); --ga:#7C8CFF; --gb:#C26BFF;
+  --brand:linear-gradient(120deg,#FF7A8A 0%,#FFB347 26%,#2FD3A4 50%,#5B8CFF 74%,#9B5CFF 100%);
+  --display:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --wrap:1200px; --r:22px;
+  --sh-1:0 1px 2px rgba(17,20,43,.05),0 6px 18px -8px rgba(17,20,43,.10);
+  --sh-2:0 2px 4px rgba(17,20,43,.04),0 24px 48px -20px rgba(17,20,43,.22);
+}
+.st1{--acc:var(--s1);--accd:var(--s1d);--accs:var(--s1s);--ga:var(--s1a);--gb:var(--s1b)}
+.st2{--acc:var(--s2);--accd:var(--s2d);--accs:var(--s2s);--ga:var(--s2a);--gb:var(--s2b)}
+.st3{--acc:var(--s3);--accd:var(--s3d);--accs:var(--s3s);--ga:var(--s3a);--gb:var(--s3b)}
+.st4{--acc:var(--s4);--accd:var(--s4d);--accs:var(--s4s);--ga:var(--s4a);--gb:var(--s4b)}
+.st5{--acc:var(--s5);--accd:var(--s5d);--accs:var(--s5s);--ga:var(--s5a);--gb:var(--s5b)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.ij{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.ij ::selection{background:#DCD6FF;color:var(--ink)}
+.ij a{color:inherit}
+.ij img{max-width:100%;display:block}
+.ij .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+
+/* header */
+.ij-top{position:sticky;top:0;z-index:80;background:rgba(251,248,243,.8);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.ij-top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.ij-mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.ij-mark i{width:34px;height:34px;border-radius:11px;background:var(--brand);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.ij-mark i svg{width:18px;height:18px}
+.ij-mark b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em}
+.ij-mark span{font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink-3)}
+.ij-nav{display:flex;gap:2px;margin-left:10px}
+.ij-nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-2);padding:8px 12px;border-radius:999px;transition:background .15s,color .15s}
+.ij-nav a:hover{background:rgba(17,20,43,.05);color:var(--ink)}
+.ij-stages{margin-left:auto;display:flex;gap:4px;align-items:center;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--sh-1);border:1px solid var(--line)}
+.ij-stages a{width:32px;height:32px;display:grid;place-items:center;text-decoration:none;font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--ink-2);border-radius:999px;transition:all .15s}
+.ij-stages a.s1:hover,.ij-stages a.s1.on{background:linear-gradient(135deg,var(--s1a),var(--s1b));color:#fff}
+.ij-stages a.s2:hover,.ij-stages a.s2.on{background:linear-gradient(135deg,var(--s2a),var(--s2b));color:#fff}
+.ij-stages a.s3:hover,.ij-stages a.s3.on{background:linear-gradient(135deg,var(--s3a),var(--s3b));color:#fff}
+.ij-stages a.s4:hover,.ij-stages a.s4.on{background:linear-gradient(135deg,var(--s4a),var(--s4b));color:#fff}
+.ij-stages a.s5:hover,.ij-stages a.s5.on{background:linear-gradient(135deg,var(--s5a),var(--s5b));color:#fff}
+.ij-stages small{font-size:12px;font-weight:600;color:var(--ink-3);padding:0 6px 0 10px}
+@media (max-width:920px){.ij-nav{display:none}}
+@media (max-width:520px){.ij-stages small{display:none}.ij-stages{gap:1px}.ij-stages a{width:30px;height:30px}.ij-mark span{display:none}}
+
+/* type */
+.ij h1,.ij h2,.ij h3,.ij .display{font-family:var(--display);letter-spacing:-.03em;margin:0;font-weight:800;color:var(--ink)}
+.ij .grad{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ij .sgrad{background:linear-gradient(120deg,var(--ga),var(--gb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ij .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);padding:6px 14px 6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1)}
+.ij .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(124,92,255,.12)}
+.ij .kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accd)}
+.ij .lede{font-size:clamp(1.05rem,1.35vw,1.2rem);color:var(--ink-2);max-width:58ch}
+
+/* sections */
+.ij-sec{padding:clamp(64px,9vw,120px) 0 0;position:relative}
+.ij-head{text-align:center;max-width:780px;margin:0 auto clamp(30px,4.5vw,52px)}
+.ij-head h2{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08;margin-top:12px}
+.ij-head p{margin:16px auto 0;color:var(--ink-2);font-size:clamp(1rem,1.25vw,1.12rem);max-width:62ch}
+
+/* buttons */
+.ij-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line-2);box-shadow:var(--sh-1);transition:transform .15s,box-shadow .2s,background .2s;cursor:pointer;white-space:nowrap}
+.ij-btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
+.ij-btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ij-btn.dark:hover{background:#262B55}
+.ij-btn.acc{background:linear-gradient(135deg,var(--ga),var(--gb));color:#fff;border-color:transparent;box-shadow:0 12px 26px -12px var(--gb)}
+
+/* cards & chips */
+.ij-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1)}
+a.ij-card{text-decoration:none;transition:transform .2s,box-shadow .25s}
+a.ij-card:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.ij-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+
+/* footer */
+.ij-foot{margin-top:clamp(80px,10vw,130px);background:#0E1126;color:#E7E9F6;position:relative;overflow:hidden}
+.ij-foot:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand)}
+.ij-foot .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px;padding-top:60px;padding-bottom:40px}
+.ij-foot h4{font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AA0C3;margin:0 0 14px}
+.ij-foot a{display:block;text-decoration:none;color:#E7E9F6;opacity:.82;padding:4px 0;font-size:14.5px}
+.ij-foot a:hover{opacity:1}
+.ij-foot .big{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.12;font-weight:800;letter-spacing:-.03em;color:#fff}
+.ij-foot .small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:13px;color:#9AA0C3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:760px){.ij-foot .wrap{grid-template-columns:1fr}}
+
+/* reveal */
+.ij [data-rv]{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ij [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ij [data-rv]{opacity:1;transform:none;transition:none}}
+
+/* ---- responsive safety net (all pages) ---- */
+img,video,canvas{max-width:100%}
+svg[viewBox]{max-width:100%;height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+p,li,dd,td,th,blockquote{overflow-wrap:break-word}
+@media (max-width:600px){input,select,textarea{font-size:max(16px,1em)}}
+
+/* ---- every screen size: phones, tablets, laptops and desktops, both ways up ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.nb-sec p.try,.nb-sec p.ex,.ijlab p.intro{max-width:78ch}
+input[type=range]{min-height:32px;margin:0;touch-action:pan-y}
+.fbar input{min-width:0;flex:1 1 0}
+/* the "You are here" badge sits on the edge of its card, clear of the grade range */
+.journey .h b{white-space:nowrap}
+.journey .h span{text-align:right}
+@media (min-width:981px){
+  .journey a:has(.you){overflow:visible!important}
+  .journey a:has(.you):before{border-radius:20px 20px 0 0}
+  .journey a .you{top:-13px!important;z-index:2}
+}
+/* a problem set header that never squeezes its buttons */
+@media (max-width:640px){
+  nav[style*="sticky"]{flex-wrap:wrap;padding:10px 16px!important;gap:8px!important}
+  nav[style*="sticky"]>a{white-space:nowrap}
+  nav[style*="sticky"]>a:first-child{margin-right:auto}
+  nav[style*="sticky"]>a+a{margin-left:0!important}
+  nav[style*="sticky"]>a:nth-child(3){order:1}
+  nav[style*="sticky"]>a:nth-child(2):not(:last-child){order:2}
+  .runbtn{white-space:nowrap;flex:none}
+}
+/* fingers need bigger targets than a mouse */
+@media (pointer:coarse){
+  input[type=range]{min-height:40px}
+  button.lvl,.lvl,.srow .pillb,.codebar button,.codebar a,button.copy,.copybtn,.runbtn,.runall,.ijback,.sc-host nav a,nav[style*="sticky"]>a{min-height:40px}
+  .codebar a,.ijback,nav[style*="sticky"]>a{display:inline-flex!important;align-items:center}
+  .srow .pillb{min-width:42px;font-size:12.5px!important}
+  .codebar button,button.copy,.copybtn{min-width:56px}
+  a.brand,.wrap>div:first-child>a{min-height:40px;display:inline-flex;align-items:center}
+}
+/* phones: a text box smaller than 16px makes an iPhone zoom in and stay there */
+@media (pointer:coarse) and (max-width:950px){
+  input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea,textarea.code,.tb .tb-area.is-code{font-size:16px!important}
+  /* long lines of code scroll sideways, so the indents stay easy to read */
+  textarea.code,.cell .pyh-layer{white-space:pre!important;overflow-wrap:normal!important}
+  textarea.code{overflow-x:auto!important}
+}
+/* phones: no text under 12px in labels and chips */
+@media (max-width:700px),(max-height:500px){
+  .chip,.tag,.stephead .idea,.chapkick,.map a .n,.toc a .n,.nextbtn .pct,.wordopt .pct,.track .tl,.mchip,.rcard b,.cmlab,.scoreitem,.ban .cls,.cand .tag,.cand .fill,.abar .fill,.lbar .fill,.sheet th,details.bridge summary .tag,.role,.storykick,[style*="font-size: 10"],[style*="font-size:10"]{font-size:12px!important}
+}
+@media (max-width:360px){
+  .ijlab .grid{grid-template-columns:minmax(0,1fr)!important}
+  .sliderrow{flex-wrap:wrap}
+  nav a,.pill{white-space:normal!important}
+  .sliderrow input[type=range]{flex:1 0 100%;order:-1}
+  [style*="minmax("]{grid-template-columns:minmax(0,1fr)!important}
+  .msg .c,.msg .c .mono{overflow-wrap:anywhere}
+}
+/* phones held sideways, and other very short windows: give the height back to the page */
+@media (max-height:500px){
+  .ij-top,nav,.topbar,.toolbar,.trackwrap,[style*="sticky"]{position:static!important}
+  .ijx header.hero .nbart{float:right;width:34%!important;height:auto!important;margin:0 0 14px 20px!important}
+  .ijx.ijada .adacover{max-height:62vh;width:auto;max-width:100%;display:block;margin-left:auto;margin-right:auto}
+}
+@media (max-height:500px) and (min-width:560px){
+  .ijx.ijada #app{max-width:920px}
+  .ijx.ijada .screen.cover.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:26px;align-content:center;min-height:calc(100vh - 20px);padding-top:8px}
+  .ijx.ijada .screen.cover>*{grid-column:2}
+  .ijx.ijada .screen.cover>.adacover{grid-column:1;grid-row:1/span 6;align-self:center;width:100%;max-height:none;margin:0}
+  .ijx.ijada .screen.cover .pill{justify-self:center}
+  .ijx.ijada .screen.cover .big{font-size:30px;margin:8px 0 0}
+}
+/* upright phones: keep one bar on screen, not two or three */
+@media (max-width:640px){
+  nav.top,nav.topbar{position:static}
+  .ijnb .toolbar{top:8px}
+  .trackwrap{top:0!important}
+  [style*="sticky"]{position:static!important}
+  .tb-area.is-code{line-height:1.5}
+}

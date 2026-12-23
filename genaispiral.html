@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IJAIO 2027 · The Generative-AI Spiral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#F6F3EE;color:#0E1123;line-height:1.6;overflow-x:hidden}
+  ::selection{background:#7A8EF0;color:#FFFFFF}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+  .card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  a{transition:transform .2s ease,background .2s ease,color .2s ease}
+</style>
+<link rel="stylesheet" href="assets/ij27.css?v=11">
+</head>
+<body>
+
+<div style="height:6px;width:100%;background:linear-gradient(120deg,#FF7A8A 0%,#FFB347 26%,#2FD3A4 50%,#5B8CFF 74%,#9B5CFF 100%)"></div>
+
+<nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:13px 26px;background:rgba(246,243,238,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(14,17,35,.08)">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0E1123">
+    <span style="width:30px;height:30px;border-radius:8px;background:linear-gradient(120deg,#FF7A8A 0%,#FFB347 26%,#2FD3A4 50%,#5B8CFF 74%,#9B5CFF 100%);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:#FFFFFF;font-size:13px">AI</span>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em">IJAIO <span style="font-weight:600;opacity:.55;font-size:.82em">2027</span></span>
+  </a>
+  <a href="index.html" style="margin-left:auto;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:8px;background:#0E1123;color:#FFFFFF">← Overview</a>
+</nav>
+
+<!-- ============ HERO · WHY A SPIRAL ============ -->
+<header style="padding:clamp(52px,7vw,90px) 0 clamp(44px,6vw,70px)">
+  <div class="wrap">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#7A8EF0;margin-bottom:16px">/ the spiral curriculum</div>
+    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;max-width:22ch">Ten ideas, learned five times over</h1>
+    <p style="font-size:clamp(1.02rem,1.5vw,1.2rem);color:#36394D;max-width:64ch;margin:0 0 14px">The IJAIO syllabus teaches generative AI the way children actually learn: in a spiral. The same ten fundamentals run through every stage, from Stage 1 to Stage 5. What changes is never the ideas, only the depth at which a learner holds them.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:30px 0 26px">
+      <div style="background:#FFFFFF;border:1px solid rgba(14,17,35,.09);border-radius:18px;padding:24px 26px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#0C6D5A;margin-bottom:10px">Age-appropriate by design</div>
+        <p style="margin:0;font-size:14.5px;color:#36394D">Every idea arrives in a shape the learner can hold. At six, next-token prediction is a "what comes next?" guessing game; at sixteen it is a probability distribution over a vocabulary, shaped by sampling and temperature. No stage demands maturity that hasn't arrived, and none talks down to maturity that has.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(14,17,35,.09);border-radius:18px;padding:24px 26px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A01A5D;margin-bottom:10px">Consolidation, not repetition</div>
+        <p style="margin:0;font-size:14.5px;color:#36394D">Each return to an idea reactivates what was learned before, then stretches it. Guessing games become n-gram models; n-gram models become transformers. Nothing is learned once and forgotten: every year reinforces the last, and by Stage 4 a learner isn't meeting these ideas for the first time, but mastering them for the fourth.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#575C7B;margin-right:4px">The ten fundamentals</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FDE5E8;color:#C23346">Text as numbers</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FDEBCB;color:#986204">Next-token prediction</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#D4F0EA;color:#0C6D5A">Embeddings</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#E5E9FC;color:#3C53C7">Neural networks</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FDE5E8;color:#C23346">Generation</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FDEBCB;color:#986204">Prompting</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#D4F0EA;color:#0C6D5A">Hallucination &amp; truth</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#E5E9FC;color:#3C53C7">AI agents</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FDE5E8;color:#C23346">Data &amp; learning</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FCE8F2;color:#A01A5D">Ethics &amp; safety</span>
+    </div>
+    <p style="font-size:13.5px;color:#575C7B;margin:18px 0 0;max-width:64ch">Read down the page to follow one learner's pathway: the same ten cards, five times, each stage in its own voice. Every card below is anchored in that stage's Pillar learning outcomes.</p>
+  </div>
+</header>
+
+<!-- ============ BAND 1 · STAGE 1 ============ -->
+<section style="background:#FEF3F4;color:#2A1417;line-height:1.62;padding:clamp(44px,6vw,72px) 0;border-top:1px solid #FCDDE1">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;background:#F36678;color:#FFFFFF">Stage 1 · Grades 1–3</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F36678;margin-bottom:8px">/ generative-ai first principles</div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.7rem,3.4vw,2.6rem);margin:0 0 22px;letter-spacing:-.01em">How big ideas look at this age</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Text as numbers</div><div style="font-size:13.5px;color:#3C405B">Computers see numbers, not letters; encode a word with a code sheet.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Next-token prediction</div><div style="font-size:13.5px;color:#3C405B">“What comes next?” pattern games.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Meaning as vectors</div><div style="font-size:13.5px;color:#3C405B">Group things by shared features.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Neural networks</div><div style="font-size:13.5px;color:#3C405B">Follow simple rules by hand.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Generation vs retrieval</div><div style="font-size:13.5px;color:#3C405B">AI can make NEW things vs find existing ones.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Prompting</div><div style="font-size:13.5px;color:#3C405B">Ask clearly and kindly.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Hallucination &amp; truth</div><div style="font-size:13.5px;color:#3C405B">AI can be wrong, check with an adult.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">AI agents</div><div style="font-size:13.5px;color:#3C405B">Sense → Think → Act helper robot.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Data &amp; learning</div><div style="font-size:13.5px;color:#3C405B">AI learns from many examples we give it.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:20px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#C23346;margin-bottom:5px">Ethics &amp; safety</div><div style="font-size:13.5px;color:#3C405B">Privacy, honesty, kindness.</div></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;grid-column:-2/-1"><a href="stage1-syllabus.html" style="display:inline-block;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 17px;border-radius:999px;background:#FFFFFF;border:2px solid #FCD4D9;color:#C23346">Stage 1 syllabus →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND 2 · STAGE 2 ============ -->
+<section style="background:#FFFAF2;color:#2A2112;line-height:1.62;padding:clamp(44px,6vw,72px) 0;border-top:1px solid #F3E4CB">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;background:#E8970C;color:#FFFFFF">Stage 2 · Grades 4–6</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E8970C;margin-bottom:8px">/ generative-ai first principles</div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.7rem,3.4vw,2.6rem);margin:0 0 22px;letter-spacing:-.01em">How big ideas grow at this age</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Text as numbers</div><div style="font-size:13.5px;color:#5A4B30">Hand-tokenise sentences; one word is not always one token.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Next-token prediction</div><div style="font-size:13.5px;color:#5A4B30">“Guess the next word”; AI picks a likely next word.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Meaning as vectors</div><div style="font-size:13.5px;color:#5A4B30">Feature grids show how similar words sit near each other.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Neural networks</div><div style="font-size:13.5px;color:#5A4B30">A neuron: inputs → weighted sum → fires.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Generation vs retrieval</div><div style="font-size:13.5px;color:#5A4B30">Generative vs search; image generators.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Prompting</div><div style="font-size:13.5px;color:#5A4B30">Prompt = role + instruction + example; then iterate.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Hallucination &amp; truth</div><div style="font-size:13.5px;color:#5A4B30">AI hallucinates; cross-check before trusting.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">AI agents</div><div style="font-size:13.5px;color:#5A4B30">An agent pursues a goal through the loop.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Data &amp; learning</div><div style="font-size:13.5px;color:#5A4B30">Data in → pattern out; learning from data, not fixed rules.</div></div>
+      <div class="card" style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:18px;padding:18px 20px"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;color:#986204;margin-bottom:5px">Ethics &amp; safety</div><div style="font-size:13.5px;color:#5A4B30">Bias from data; fairness; citing AI help.</div></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;grid-column:-2/-1"><a href="stage2-syllabus.html" style="display:inline-block;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 17px;border-radius:999px;background:#FFFFFF;border:2px solid #F0D5A6;color:#986204">Stage 2 syllabus →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND 3 · STAGE 3 ============ -->
+<section style="background:#F9F5EE;color:#0F1226;line-height:1.6;padding:clamp(44px,6vw,72px) 0;border-top:1px solid #DDDEE8">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;background:#12A587;color:#FFFFFF">Stage 3 · Grades 7–8</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0C6D5A;margin-bottom:8px">// generative-ai first principles</div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.2vw,2.4rem);margin:0 0 20px;letter-spacing:-.02em">Each fundamental, made concrete</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px">
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Tokenisation</div><div style="font-size:13.5px;color:#434764">Use a tokeniser; explain letter-miscounts; tokens → IDs.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Next-token prediction</div><div style="font-size:13.5px;color:#434764">Bigram/trigram Markov be-the-LLM by hand.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Embeddings</div><div style="font-size:13.5px;color:#434764">Inspect an embedding space; analogy arrows.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Neural networks</div><div style="font-size:13.5px;color:#434764">Human neural-network role-play; perceptron by hand.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Diffusion</div><div style="font-size:13.5px;color:#434764">Diffusion as denoising static into a picture.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Prompting</div><div style="font-size:13.5px;color:#434764">Prompt frameworks with few-shot examples.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Hallucination &amp; truth</div><div style="font-size:13.5px;color:#434764">Why it sounds confident; verify sources.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">AI agents</div><div style="font-size:13.5px;color:#434764">Sense → Think → Act with tool use.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Data &amp; learning</div><div style="font-size:13.5px;color:#434764">Split data to train and test; quality and balance matter.</div></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #DDDEE8;border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#0C6D5A;margin-bottom:5px">Ethics &amp; safety</div><div style="font-size:13.5px;color:#434764">Dataset bias; deepfakes; human oversight.</div></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;grid-column:-2/-1"><a href="stage3-syllabus.html" style="display:inline-block;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 17px;border-radius:10px;background:#FFFFFF;border:1px solid #DDDEE8;color:#0C6D5A">Stage 3 syllabus →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND 4 · STAGE 4 ============ -->
+<section style="background:#0D1021;color:#E7E9F2;line-height:1.6;padding:clamp(44px,6vw,72px) 0">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;background:#7A8EF0;color:#FFFFFF">Stage 4 · Grades 9–10</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#AFBBF6;margin-bottom:8px">// generative-ai first principles</div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.2vw,2.4rem);margin:0 0 20px;letter-spacing:-.02em">Each fundamental, mechanism by mechanism</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px">
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Tokenisation</div><div style="font-size:13.5px;color:#A4A8C3">Sub-word tokenisation; token IDs feed the embedding layer.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Next-token prediction</div><div style="font-size:13.5px;color:#A4A8C3">Probability over a vocabulary; sampling and temperature.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Embeddings</div><div style="font-size:13.5px;color:#A4A8C3">Vector space, cosine similarity, and bias baked into embeddings.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Neural networks</div><div style="font-size:13.5px;color:#A4A8C3">Forward pass, activation, loss, gradient descent, backprop intuition.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Diffusion &amp; GANs</div><div style="font-size:13.5px;color:#A4A8C3">Forward/reverse diffusion, GANs, and prompt conditioning.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Prompting</div><div style="font-size:13.5px;color:#A4A8C3">Constructed few-shot prompting and system-prompt design.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Hallucination &amp; truth</div><div style="font-size:13.5px;color:#A4A8C3">Hallucination as a next-token consequence; RAG and RLHF limits.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">AI agents</div><div style="font-size:13.5px;color:#A4A8C3">Tool-calling loops, planning, observe-and-re-plan.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Data &amp; learning</div><div style="font-size:13.5px;color:#A4A8C3">Overfitting, precision/recall, and curating a dataset.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AFBBF6;margin-bottom:5px">Ethics &amp; safety</div><div style="font-size:13.5px;color:#A4A8C3">Fairness metrics, governance, accountability, and transparency.</div></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;grid-column:-2/-1"><a href="stage4-syllabus.html" style="display:inline-block;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 17px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(122,142,240,.4);color:#AFBBF6">Stage 4 syllabus →</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#0D1021;color:#E7E9F2;line-height:1.6;padding:clamp(44px,6vw,72px) 0">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;background:#642FDE;color:#FFFFFF">Stage 5 · Grades 11–12 &amp; pre-university</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#AE8FF5;margin-bottom:8px">// generative-ai first principles</div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.2vw,2.4rem);margin:0 0 20px;letter-spacing:-.02em">Each fundamental, from the mathematics up</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px">
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Tokenisation</div><div style="font-size:13.5px;color:#A4A8C3">Learned embedding tables, vocabulary size and positional encoding as the transformer’s input.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Next-token prediction</div><div style="font-size:13.5px;color:#A4A8C3">Cross-entropy and perplexity; greedy, temperature, top-k and top-p decoding.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Embeddings</div><div style="font-size:13.5px;color:#A4A8C3">Dot products, projections and measuring a bias direction in vector space.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Neural networks</div><div style="font-size:13.5px;color:#A4A8C3">How the error, the input and the step size change each weight. Optional enrichment: backpropagation and NumPy.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Attention</div><div style="font-size:13.5px;color:#A4A8C3">Scaled dot-product attention with Q, K, V, causal masks and multiple heads.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Diffusion &amp; GANs</div><div style="font-size:13.5px;color:#A4A8C3">Noise prediction and denoising, mode collapse, and how they compare with autoregressive models.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Hallucination &amp; truth</div><div style="font-size:13.5px;color:#A4A8C3">Why it persists after preference tuning and retrieval, and how to measure what remains.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">AI agents</div><div style="font-size:13.5px;color:#A4A8C3">Planning, memory, stopping rules, least privilege and red-teaming.</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Data &amp; learning</div><div style="font-size:13.5px;color:#A4A8C3">Learning curves, cross-validation, leakage and classical models (k-NN, trees, k-means).</div></div>
+      <div class="card" style="background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;color:#AE8FF5;margin-bottom:5px">Ethics &amp; safety</div><div style="font-size:13.5px;color:#A4A8C3">Competing fairness criteria, privacy attacks, compute cost and risk-based governance.</div></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;grid-column:-2/-1"><a href="stage5-syllabus.html" style="display:inline-block;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 17px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(100,47,222,.4);color:#AE8FF5">Stage 5 syllabus →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSE ============ -->
+<section style="padding:clamp(44px,6vw,72px) 0;border-top:1px solid rgba(14,17,35,.08)">
+  <div class="wrap">
+    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.25;letter-spacing:-.01em;margin:0 0 18px;max-width:38ch">Same ten ideas. Five depths.</p>
+    <a href="index.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:11px 18px;border-radius:999px;background:#0E1123;color:#FFFFFF">← Back to the IJAIO overview</a>
+  </div>
+</section>
+
+<footer style="border-top:1px solid rgba(14,17,35,.1);padding:30px 26px;text-align:center;font-size:13px;color:#575C7B">International Junior Artificial Intelligence Olympiad (IJAIO) 2027</footer>
+
+</body>
+</html>

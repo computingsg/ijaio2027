@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 5 · Optional enrichment · IJAIO 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27-tasks.css?v=2">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#F6F4FC;color:#180F2E;line-height:1.6;overflow-x:hidden}
+  .rainbow{height:7px;background:linear-gradient(90deg,#F36678,#FAB743,#16C4A1,#7A8EF0,#642FDE)}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 26px;background:rgba(254,243,244,.94);border-bottom:2px solid #D4C6F6}
+  .brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:#180F2E;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
+  .brand i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 12px 'JetBrains Mono',monospace;color:#fff;background:linear-gradient(120deg,#C23346,#642FDE)}
+  .pill{display:inline-block;text-decoration:none;font:700 12px 'JetBrains Mono',monospace;padding:9px 15px;border-radius:999px;background:#fff;border:2px solid #D4C6F6;color:#471DA8}
+  .pill:hover{background:#EAE3FB}
+  header,main{max-width:1080px;margin:0 auto;padding:0 26px}
+  header{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:clamp(34px,5vw,56px);padding-bottom:28px}
+  header .words{flex:1 1 340px}
+  header img{flex:1 1 320px;max-width:440px;width:100%;height:auto;border-radius:26px;box-shadow:0 20px 44px -26px rgba(40,30,60,.55)}
+  .kick{display:inline-block;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#471DA8;background:#EAE3FB;border:2px solid #D4C6F6;padding:6px 13px;border-radius:999px}
+  h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.05;margin:16px 0 10px}
+  header p{margin:0;font-size:17px;color:#434865;max-width:34em}
+  .note{background:#fff;border:2px solid #DED3F7;border-radius:20px;padding:20px 24px;margin-bottom:26px;font-size:15.5px;color:#434865}
+  .note h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin:0 0 8px;color:#471DA8}
+  .note ul{margin:0;padding-left:1.2em}
+  .note li{margin:6px 0}
+  .note a{color:#471DA8;font-weight:600}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 60px}
+  footer{border-top:2px solid #DED3F7;padding:28px 26px;text-align:center;font-size:13px;color:#5F6488}
+  @media print{.topbar,.row{display:none}}
+</style>
+<script src="assets/pyhl.js?v=2" defer></script>
+</head>
+<body>
+<div class="rainbow"></div>
+<nav class="topbar" aria-label="Page links">
+  <a class="brand" href="index.html"><i>AI</i>IJAIO 2027</a>
+  <a class="pill" href="stage5-syllabus.html">← Stage 5 syllabus</a>
+  <a class="pill" href="stage5-problem-set-a.html">Problem Set A</a>
+</nav>
+<header>
+  <div class="words">
+    <span class="kick">Stage 5 · Optional enrichment</span>
+    <h1>Going further</h1>
+    <p>Quick questions and two harder modules for students who enjoy the mathematics and code behind machine learning. You can skip them and still be ready for the Stage 5 paper.</p>
+  </div>
+  <img src="assets/art/notebook.jpg" width="1280" height="720" alt="The friendly white robot typing on a laptop beside a stack of blocks and a small green snake">
+</header>
+<main>
+  <section class="note">
+    <h2>Before you start</h2>
+    <ul>
+      <li><b>This is optional.</b> It is not part of the Stage 5 paper. The marks are only there to help you check yourself.</li>
+      <li><b>Module 1, Quick Questions,</b> has four short questions on matrix products and calculus.</li>
+      <li><b>Module 2, Backpropagation by Hand,</b> uses calculus: derivatives and the chain rule. To practise first, run <a href="stage5-notebook.html#s2">gradients by hand</a> in the notebook.</li>
+      <li><b>Module 3, Logistic Regression in NumPy,</b> uses arrays and matrix products. To practise first, run <a href="stage5-notebook.html#s1">shapes and matrix products</a> in the notebook.</li>
+      <li><b>How it works:</b> answer a part, then choose “Check my answer”. The page marks some parts. For the others, it shows how to earn each mark and two example answers. Your answers stay on this computer until you close the tab.</li>
+    </ul>
+  </section>
+  <div class="tb" id="modules"></div>
+  <div class="row">
+    <button class="pill" id="again" type="button" style="cursor:pointer">Start again</button>
+    <a class="pill" href="stage5-notebook.html">Practical notebook →</a>
+    <a class="pill" href="stage5-lab.html">Stage 5 lab →</a>
+  </div>
+</main>
+<footer>IJAIO 2027 · Stage 5 · Optional enrichment · For practice and illustration only.</footer>
+<script src="stage5-enrichment-data.js?v=2"></script>
+<script src="assets/ij27-tasks.js?v=3"></script>
+<script>
+  var modules = window.ijTasks.mount(document.getElementById('modules'), window.STAGE5_ENRICHMENT, {
+    id: 'e5', stage: 5, deep: '#471DA8', line: '#DED3F7', word: 'Module', set: 'Practice'
+  });
+  document.getElementById('again').addEventListener('click', function () {
+    modules.reset();
+    window.scrollTo({ top: 0 });
+  });
+</script>
+</body>
+</html>

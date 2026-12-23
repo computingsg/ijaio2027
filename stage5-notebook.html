@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IJAIO 2027 · Stage 5 · Python Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#0D1021;color:#E7E9F2;line-height:1.6}
+  ::selection{background:#642FDE;color:#FFFFFF}
+  @keyframes nbPulse{0%,100%{opacity:.45}50%{opacity:1}}
+  @keyframes usDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,24px) scale(1.1)}100%{transform:translate(0,0) scale(1)}}
+  .bar{height:6px;width:100%;background:linear-gradient(90deg,#F36678,#FAB743,#16C4A1,#7A8EF0,#642FDE)}
+  nav.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 26px;background:rgba(13,16,33,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(100,47,222,.18)}
+  nav.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#E7E9F2;margin-right:auto}
+  nav.top .brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(120deg,#FF7A8A 0%,#FFB347 26%,#2FD3A4 50%,#5B8CFF 74%,#9B5CFF 100%);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:#FFFFFF;font-size:13px}
+  nav.top .brand b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .pill{text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.14);color:#AE8FF5;white-space:nowrap;transition:.15s}
+  .pill:hover{border-color:#642FDE;transform:translateY(-1px)}
+  .pill.solid{background:#642FDE;border-color:#642FDE;color:#FFFFFF}
+  header.hero{position:relative;padding:clamp(42px,6vw,66px) 26px clamp(38px,5vw,56px);overflow:hidden}
+  header.hero .glow1{position:absolute;top:-120px;right:-60px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(100,47,222,.38),transparent 66%);filter:blur(40px);animation:usDrift 18s ease-in-out infinite;pointer-events:none}
+  header.hero .glow2{position:absolute;bottom:-160px;left:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(22,196,161,.18),transparent 66%);filter:blur(44px);animation:usDrift 22s ease-in-out infinite;pointer-events:none}
+  header.hero .inner{position:relative;z-index:2;max-width:980px;margin:0 auto}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#AE8FF5;border:1px solid rgba(100,47,222,.4);padding:6px 13px;border-radius:8px;margin-bottom:18px}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:#642FDE;animation:nbPulse 2s infinite}
+  header.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.4rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 12px}
+  header.hero h1 .vio{color:#AE8FF5}
+  header.hero p.lede{font-size:clamp(.98rem,1.3vw,1.1rem);color:#C4C6D7;max-width:64ch;margin:0}
+  .toolbar{position:sticky;top:60px;z-index:40;max-width:980px;margin:6px auto 0;padding:0 26px}
+  .toolbar .box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#111429;border:1px solid rgba(100,47,222,.3);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(13,16,33,.4)}
+  .kchip{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#9BA0BD}
+  .kchip .kdot{width:9px;height:9px;border-radius:50%;background:#FAB743;animation:nbPulse 1.4s infinite}
+  .kchip.ready .kdot{background:#642FDE;animation:none}
+  .kchip.running .kdot{background:#16C4A1;animation:nbPulse .7s infinite}
+  .kchip.offline .kdot{background:#F36678;animation:none}
+  .kchip.ready{border-color:#642FDE;color:#AE8FF5}
+  .kchip.offline{border-color:#F36678;color:#F68997}
+  .runall{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 18px;border-radius:999px;background:#642FDE;color:#FFFFFF;border:none;cursor:pointer;transition:.15s}
+  .runall:hover:not(:disabled){transform:translateY(-1px);background:#5324C0}
+  .runall:disabled{opacity:.45;cursor:not-allowed}
+  .toolbar .hint{font-size:12.5px;color:#5F6488;margin-left:auto}
+  main{max-width:980px;margin:0 auto;padding:34px 26px 60px}
+  .nb-sec{background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:clamp(22px,3vw,32px);margin-bottom:26px}
+  .chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#AE8FF5;background:rgba(100,47,222,.1);border:1px solid rgba(100,47,222,.35);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  .nb-sec h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.35rem,2.6vw,1.8rem);letter-spacing:-.02em;margin:0 0 10px;color:#E7E9F2}
+  .chip.optchip{color:#FAC76B;background:rgba(250,183,67,.1);border-color:rgba(250,183,67,.4);margin-left:8px}
+  .nb-sec p.opt{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#E7E9F2;max-width:74ch;border-left:3px solid #FAB743;padding:8px 14px;background:rgba(250,183,67,.07);border-radius:0 10px 10px 0}
+  .nb-sec p.opt b{color:#FAC76B}
+  .nb-sec p.ex{margin:0 0 16px;font-size:15px;color:#AFB3CA;max-width:74ch}
+  .nb-sec p.ex b{color:#E7E9F2}
+  .nb-sec code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:rgba(100,47,222,.12);border:1px solid rgba(100,47,222,.3);border-radius:6px;padding:1px 6px;color:#AE8FF5}
+  .cell{border:1px solid rgba(100,47,222,.35);border-radius:14px;overflow:hidden;margin:0 0 14px;background:#0D1021}
+  .cellbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0E1022;border-bottom:1px solid rgba(100,47,222,.25)}
+  .cno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#AE8FF5;min-width:64px}
+  .cellbar .spacer{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#636993}
+  .runbtn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:6px 14px;border-radius:8px;background:#642FDE;color:#FFFFFF;border:none;cursor:pointer;transition:.15s}
+  .runbtn:hover:not(:disabled){background:#855BE8}
+  .runbtn:disabled{opacity:.45;cursor:not-allowed}
+  textarea.code{display:block;width:100%;border:none;outline:none;resize:none;background:#0D1021;color:#E8DFFD;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.62;padding:14px 16px;caret-color:#AE8FF5;overflow:hidden}
+  textarea.code:focus{background:#0D1021}
+  pre.out{margin:0;padding:12px 16px;background:#0D1021;border-top:2px solid #642FDE;font-family:'JetBrains Mono',monospace;font-size:12.8px;line-height:1.6;color:#D2D6EA;white-space:pre-wrap;word-break:break-word}
+  pre.out .res{color:#AE8FF5;font-weight:700}
+  pre.out .err{color:#F68997;font-weight:700}
+  pre.out .sys{color:#5F6488;font-style:italic}
+  .try{margin:14px 0 0;font-size:14px;color:#C4C6D7;background:rgba(100,47,222,.08);border:1px dashed #642FDE;border-radius:12px;padding:11px 15px}
+  .try b{color:#AE8FF5}
+  footer.pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:8px 24px 20px}
+  footer.credit{text-align:center;border-top:1px solid rgba(255,255,255,.08);padding:26px;font-size:13px;color:#636993}
+  @media (max-width:640px){.toolbar{top:104px}.toolbar .hint{display:none}}
+</style>
+<link rel="stylesheet" href="assets/ij27.css?v=11">
+<script src="assets/pyhl.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<script src="assets/ij27-a11y.js?v=2" defer></script>
+</head>
+<body class="ijx ijnb dark">
+<div class="bar"></div>
+
+<nav class="top">
+  <a class="brand" href="index.html"><span class="logo">AI</span><b>IJAIO <span style="font-weight:600;opacity:.55;font-size:.82em">2027</span></b></a>
+  <a class="pill" href="stage5-syllabus.html">← Back to syllabus</a>
+  <a class="pill" href="stage5-lab.html">Practice Lab</a>
+  <a class="pill solid" href="stage5-problem-set-a.html">Problem sets →</a>
+</nav>
+
+<header class="hero">
+  <img class="nbart" src="assets/art/notebook.jpg" width="1280" height="720" alt="A friendly white robot typing on a laptop beside stacked blocks and a small toy snake">
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="inner">
+    <div class="kicker"><span class="dot"></span>Interactive Notebook · Grades 11–12 &amp; pre-university</div>
+    <h1>Build it,<br><span class="vio">from scratch</span></h1>
+    <p class="lede">A real Python notebook that runs entirely in your browser: nothing to install. <b>Builds 4, 5, 6 and 8 use plain Python</b>, with small helper functions such as <code>dot</code> and <code>softmax</code> written out, as in the Stage 5 paper. <b>Builds 1, 2, 3 and 7 are optional enrichment</b>, with calculus, matrix products or NumPy. Together they take you from the mathematics to working code: tensor shapes, gradients checked numerically, backpropagation through a small network, softmax and cross-entropy, scaled dot-product attention with a causal mask, a bigram language model scored by perplexity, learning curves and cross-validation, and a retriever measured with recall@k. Every cell shares one Python memory; edit anything and run it again.</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="box">
+    <span class="kchip" id="kchip"><span class="kdot"></span><span id="kmsg">Kernel: loading Python + numpy…</span></span>
+    <button class="runall" id="runall" disabled>▶▶ Run all</button>
+    <span class="hint">Tip: press <b>Shift + Enter</b> inside a cell to run it</span>
+  </div>
+</div>
+
+<main>
+<!-- Section 1 · Shapes & matrix products · Outcomes: optional enrichment E1 -->
+<section class="nb-sec" id="s1">
+  <span class="chip">01 · Representation · tensors</span><span class="chip optchip">Optional · NumPy</span>
+  <h2>Shapes &amp; matrix products</h2>
+  <p class="opt"><b>Optional enrichment.</b> The first cell uses NumPy, a library for fast work with many numbers. The Stage 5 paper does not need it. The second cell is plain Python.</p>
+  <p class="ex">Every layer of a neural network is a <b>matrix product plus a bias</b>: <code>X @ W + b</code>. A mini-batch <code>X</code> holds one example per row. If <code>X</code> has shape <code>(n, d_in)</code> and <code>W</code> has shape <code>(d_in, d_out)</code>, the result has shape <code>(n, d_out)</code>, and the bias of shape <code>(d_out,)</code> is <b>broadcast</b> to every row. Most bugs in from-scratch code are shape bugs, so print shapes early and often.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">one dense layer on a batch</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 1" spellcheck="false">import numpy as np
+rng = np.random.default_rng(0)
+
+X = rng.normal(size=(4, 3))      # 4 examples, 3 features
+W = rng.normal(size=(3, 2))      # 3 inputs -> 2 outputs
+b = np.array([0.5, -0.5])        # one bias per output
+
+H = X @ W + b
+print("X", X.shape, " W", W.shape, " b", b.shape, " ->  H", H.shape)
+print("parameters in this layer:", W.size + b.size)
+print(np.round(H, 3))</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">count a whole network</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 2" spellcheck="false">layers = [784, 128, 64, 10]     # e.g. 28x28 image -> 10 digit classes
+total = 0
+for d_in, d_out in zip(layers, layers[1:]):
+    n = d_in * d_out + d_out
+    total += n
+    print(f"{d_in:>4} -> {d_out:<4} weights {d_in*d_out:>7,}  biases {d_out:>4}  = {n:>7,}")
+print(f"total parameters: {total:,}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> change <code>W</code> to shape <code>(2, 3)</code> and read the error message: it tells you exactly which dimensions disagree. Then add a 256-unit layer to <code>layers</code> and predict the new total before you run it.</p>
+</section>
+
+<!-- Section 2 · Gradients & a gradient check · Outcomes: optional enrichment E2 -->
+<section class="nb-sec" id="s2">
+  <span class="chip">02 · Learning · calculus</span><span class="chip optchip">Optional · calculus</span>
+  <h2>Gradients by hand, checked by numbers</h2>
+  <p class="opt"><b>Optional enrichment.</b> This build is plain Python, but it uses calculus, which the Stage 5 paper does not need. To see learning without calculus, run the second cell and watch the loss shrink.</p>
+  <p class="ex">A linear neuron <code>ŷ = w·x + b</code> with loss <code>L = (ŷ − y)²</code>. The <b>chain rule</b> gives <code>∂L/∂w = 2(ŷ − y)·x</code> and <code>∂L/∂b = 2(ŷ − y)</code>. Before trusting any hand-derived gradient, compare it with a <b>numerical estimate</b> <code>(L(w + h) − L(w − h)) / 2h</code>. If the two disagree, the derivation or the code is wrong.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">analytic vs numerical gradient</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 3" spellcheck="false">def loss(w, b, x=2.0, y=5.0):
+    y_hat = w * x + b
+    return (y_hat - y) ** 2
+
+def grads(w, b, x=2.0, y=5.0):
+    y_hat = w * x + b
+    dL_dyhat = 2 * (y_hat - y)          # upstream gradient, computed once
+    return dL_dyhat * x, dL_dyhat * 1   # reused for w and for b
+
+w, b, h = 1.0, 0.5, 1e-5
+gw, gb = grads(w, b)
+nw = (loss(w + h, b) - loss(w - h, b)) / (2 * h)
+nb = (loss(w, b + h) - loss(w, b - h)) / (2 * h)
+print(f"dL/dw  analytic {gw:+.5f}   numerical {nw:+.5f}")
+print(f"dL/db  analytic {gb:+.5f}   numerical {nb:+.5f}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">gradient descent, step by step</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 4" spellcheck="false">w, b, lr = 1.0, 0.5, 0.05
+for step in range(6):
+    print(f"step {step}:  w={w:.4f}  b={b:.4f}  loss={loss(w, b):.4f}")
+    gw, gb = grads(w, b)
+    w, b = w - lr * gw, b - lr * gb</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> set <code>lr = 0.3</code> and run the descent again. The loss now grows every step: each update overshoots the minimum. Find the largest learning rate that still converges.</p>
+</section>
+
+<!-- Section 3 · Backpropagation: an MLP learns XOR · Outcomes: optional enrichment E2, E3 -->
+<section class="nb-sec" id="s3">
+  <span class="chip">03 · Learning · backpropagation</span><span class="chip optchip">Optional · NumPy</span>
+  <h2>Backpropagation: a network learns XOR</h2>
+  <p class="opt"><b>Optional enrichment.</b> This build uses NumPy, which the Stage 5 paper does not need. The network has 17 numbers to learn, so NumPy keeps the code short.</p>
+  <p class="ex">XOR (output 1 when exactly one input is 1) cannot be separated by a single straight line, so logistic regression fails on it. A <b>2-layer network</b> with a hidden layer can learn it. Below is the whole thing in NumPy: a forward pass, a <b>backward pass</b> that applies the chain rule layer by layer, and gradient-descent updates. No framework, no magic.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">2-4-1 network, trained from scratch</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 5" spellcheck="false">import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y = np.array([[0], [1], [1], [0]], dtype=float)
+
+rng = np.random.default_rng(1)
+W1, b1 = rng.normal(size=(2, 4)), np.zeros(4)
+W2, b2 = rng.normal(size=(4, 1)), np.zeros(1)
+sigmoid = lambda z: 1 / (1 + np.exp(-z))
+lr = 0.5
+
+for epoch in range(3001):
+    # forward
+    H = np.tanh(X @ W1 + b1)              # (4, 4)
+    p = sigmoid(H @ W2 + b2)              # (4, 1)
+    loss = -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
+    # backward (chain rule, layer by layer)
+    dZ2 = (p - y) / len(X)                # dL/d(output score)
+    dW2, db2 = H.T @ dZ2, dZ2.sum(axis=0)
+    dH = dZ2 @ W2.T
+    dZ1 = dH * (1 - H ** 2)               # tanh'(z) = 1 - tanh(z)^2
+    dW1, db1 = X.T @ dZ1, dZ1.sum(axis=0)
+    # update
+    W1 -= lr * dW1; b1 -= lr * db1
+    W2 -= lr * dW2; b2 -= lr * db2
+    if epoch % 500 == 0:
+        print(f"epoch {epoch:4d}  loss {loss:.4f}")
+
+print("predictions:", np.round(p.ravel(), 3), " targets:", y.ravel())</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> shrink the hidden layer to 1 unit (shapes <code>(2, 1)</code> and <code>(1, 1)</code>). Can it still learn XOR? Then change the seed: some starting points train faster than others, which is why real training uses careful initialisation.</p>
+</section>
+
+<!-- Section 4 · Softmax & cross-entropy · Outcomes: S5.P2.3 -->
+<section class="nb-sec" id="s4">
+  <span class="chip">04 · Learning · loss functions</span>
+  <h2>Softmax &amp; cross-entropy</h2>
+  <p class="ex">For classification with many classes the network outputs raw scores (<b>logits</b>). The <b>softmax</b> turns them into probabilities, and the <b>cross-entropy</b> loss is <code>−ln p(true class)</code>. Subtracting the largest logit before <code>exp</code> changes nothing mathematically but stops overflow. <b>For enrichment,</b> the second cell checks a neat fact that makes training simple: the gradient of the loss with respect to the logits is just <code>p − one_hot(true)</code>.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">stable softmax and the loss</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 6" spellcheck="false">from math import exp, log
+
+def softmax(scores):
+    top = max(scores)
+    parts = [exp(s - top) for s in scores]
+    total = sum(parts)
+    return [part / total for part in parts]
+
+examples = [
+    ("confident &amp; right", [4.0, 1.0, 0.0]),
+    ("unsure",            [1.0, 1.0, 0.8]),
+    ("confident &amp; wrong", [0.0, 4.0, 1.0]),
+]
+for name, logits in examples:
+    p = softmax(logits)
+    ce = -log(p[0])                     # the true class is "cat", the first one
+    print(f"{name:18s} p={[round(x, 3) for x in p]}  loss={ce:.3f}")
+
+print(softmax([1000.0, 999.0]))         # no overflow, thanks to the shift</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">optional: gradient = p − one_hot</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 7" spellcheck="false">z = [1.0, 2.0, 0.5]
+true = 0
+h = 1e-5
+
+def cross_entropy(z):
+    return -log(softmax(z)[true])
+
+analytic = softmax(z)
+analytic[true] = analytic[true] - 1     # p minus one_hot(true)
+
+numeric = []
+for i in range(3):
+    up = list(z)
+    up[i] = up[i] + h
+    down = list(z)
+    down[i] = down[i] - h
+    numeric.append((cross_entropy(up) - cross_entropy(down)) / (2 * h))
+
+print("analytic", [round(x, 5) for x in analytic])
+print("numeric ", [round(x, 5) for x in numeric])</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> divide every logit by a temperature before the softmax, for example <code>[x / 0.5 for x in logits]</code> and then <code>[x / 2 for x in logits]</code>. How do the probabilities and the loss change? This is the same temperature used when sampling from a language model.</p>
+</section>
+
+<!-- Section 5 · Scaled dot-product attention · Outcomes: S5.P3.1 -->
+<section class="nb-sec" id="s5">
+  <span class="chip">05 · Generation · attention</span>
+  <h2>Scaled dot-product attention</h2>
+  <p class="ex">Each token produces a <b>query</b>, a <b>key</b> and a <b>value</b> by multiplying its embedding by three learned matrices. Attention is <code>softmax(Q Kᵀ / √d_k) V</code>: every query scores every key, the scores become weights, and the output mixes the values. A <b>causal mask</b> sets the scores for future tokens to <code>−∞</code>, so a language model cannot peek at the word it must predict. The queries, keys and values are given here, and the code handles one token at a time, so plain Python is enough.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">one attention head, causal</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 8" spellcheck="false">from math import exp, inf, sqrt
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+def softmax(scores):
+    top = max(scores)
+    parts = [exp(s - top) for s in scores]
+    total = sum(parts)
+    return [part / total for part in parts]
+
+def attention(t, Q, K, V, causal=True):
+    """The output and the weights for the token at position t."""
+    d_k = len(Q[t])
+    scores = [dot(Q[t], key) / sqrt(d_k) for key in K]
+    if causal:
+        for i in range(t + 1, len(K)):
+            scores[i] = -inf                        # hide the later tokens
+    weights = softmax(scores)                       # they add up to 1
+    output = [dot(weights, column) for column in zip(*V)]   # zip(*V) reads V by column
+    return output, weights
+
+tokens = ["the", "robot", "fixed", "it"]
+Q = [[1, 0, 1, 0], [0, 1, 1, 0], [1, 2, 0, 0], [0, 3, 0, 1]]
+K = [[1, 0, 0, 1], [0, 2, 1, 0], [1, 0, 2, 0], [0, 1, 0, 1]]
+V = [[1, 0], [0, 4], [2, 1], [1, 1]]
+
+for t, token in enumerate(tokens):
+    output, weights = attention(t, Q, K, V)
+    print(f"{token:&gt;6}  weights {[round(w, 3) for w in weights]}  output {[round(x, 2) for x in output]}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">why divide by √d_k?</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 9" spellcheck="false">import random
+import statistics
+random.seed(3)
+
+def random_vector(d):
+    return [random.gauss(0, 1) for i in range(d)]
+
+for d in [4, 64, 1024]:
+    raw = [dot(random_vector(d), random_vector(d)) for i in range(300)]
+    spread = statistics.pstdev(raw)
+    print(f"d={d:5d}  std of raw scores {spread:6.2f}   after / sqrt(d): {spread / sqrt(d):.2f}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> call <code>attention(t, Q, K, V, causal=False)</code> in the loop and compare the first row: without the mask, “the” can now attend to later words. Then remove <code>/ sqrt(d_k)</code>, make the numbers in <code>Q</code> ten times bigger, and watch each row collapse towards a single 1.</p>
+</section>
+
+<!-- Section 6 · A bigram language model · Outcomes: S5.P3.2 -->
+<section class="nb-sec" id="s6">
+  <span class="chip">06 · Generation · language models</span>
+  <h2>A bigram language model &amp; perplexity</h2>
+  <p class="ex">The simplest language model predicts each word from the one before it, using counts. It is tiny, but it has the same interface as a transformer: <b>P(next | context)</b>. We score it with <b>perplexity</b>, <code>exp(average −ln p)</code>: roughly, how many words the model is choosing between at each step. Unseen pairs get probability 0, so we add <b>add-one smoothing</b>.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">count, smooth, score</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 10" spellcheck="false">import math
+from collections import Counter, defaultdict
+
+text = ("the robot fixed the lamp . the robot read the book . "
+        "the girl read the map . the girl fixed the robot .")
+corpus = text.split()
+counts = defaultdict(Counter)
+for prev, nxt in zip(corpus, corpus[1:]):
+    counts[prev][nxt] += 1
+vocab = sorted(set(corpus))
+
+def prob(prev, nxt, smooth=1):
+    c = counts[prev]
+    return (c[nxt] + smooth) / (sum(c.values()) + smooth * len(vocab))
+
+def perplexity(sentence, smooth=1):
+    w = sentence.split()
+    nll = -sum(math.log(prob(a, b, smooth)) for a, b in zip(w, w[1:])) / (len(w) - 1)
+    return math.exp(nll)
+
+print("vocabulary size:", len(vocab))
+for s in ["the robot read the map .", "the lamp fixed the girl .", "map the . robot read the"]:
+    print(f"{perplexity(s):6.2f}  {s}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">generate with temperature</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 11" spellcheck="false">import random
+random.seed(14)
+
+def generate(start="the", T=1.0, n=8):
+    words = [start]
+    for step in range(n):
+        # temperature reshapes the distribution; choices() does the rescaling
+        weights = [prob(words[-1], v, smooth=0.1) ** (1 / T) for v in vocab]
+        words.append(random.choices(vocab, weights=weights)[0])
+        if words[-1] == ".":
+            break
+    return " ".join(words)
+
+for T in [0.3, 1.0, 2.0]:
+    print(f"T={T}:", generate(T=T))</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> set <code>smooth=0</code> and score “the lamp fixed the girl .”. What happens, and why? A transformer replaces these counts with a network that reads the whole context, which is why its perplexity on real text is far lower.</p>
+</section>
+
+<!-- Section 7 · Learning curves & overfitting · Outcomes: S5.P2.3, S5.P2.5 -->
+<section class="nb-sec" id="s7">
+  <span class="chip">07 · Learning · evaluation</span><span class="chip optchip">Optional · NumPy</span>
+  <h2>Underfitting, overfitting &amp; validation</h2>
+  <p class="opt"><b>Optional enrichment.</b> The code uses NumPy to fit curves, and the Stage 5 paper does not need it. The idea does matter for the paper: read the table that the first cell prints, and find where the validation error starts to rise.</p>
+  <p class="ex">Fit polynomials of growing degree to 15 noisy points from a smooth curve. Training error always falls as the model gets more flexible, but error on <b>held-out validation data</b> falls and then rises: the <b>bias-variance trade-off</b>. Model choices are made on the validation set; the test set is kept for one final, honest number.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">train vs validation error by degree</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 12" spellcheck="false">import numpy as np
+
+rng = np.random.default_rng(42)
+f = lambda x: np.sin(2 * np.pi * x)
+x_tr = np.sort(rng.uniform(0, 1, 15)); y_tr = f(x_tr) + rng.normal(0, 0.2, 15)
+x_va = np.sort(rng.uniform(0, 1, 50)); y_va = f(x_va) + rng.normal(0, 0.2, 50)
+
+mse = lambda a, b: float(np.mean((a - b) ** 2))
+print("degree   train MSE   valid MSE")
+for deg in [1, 3, 5, 9, 12]:
+    coef = np.polyfit(x_tr, y_tr, deg)
+    print(f"{deg:6d}   {mse(np.polyval(coef, x_tr), y_tr):9.4f}   {mse(np.polyval(coef, x_va), y_va):9.4f}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">5-fold cross-validation picks the degree</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 13" spellcheck="false">x_all = np.concatenate([x_tr, x_va]); y_all = np.concatenate([y_tr, y_va])
+idx = rng.permutation(len(x_all)); folds = np.array_split(idx, 5)
+
+for deg in [1, 3, 5, 9, 12]:
+    scores = []
+    for k in range(5):
+        va = folds[k]; tr = np.concatenate([folds[j] for j in range(5) if j != k])
+        coef = np.polyfit(x_all[tr], y_all[tr], deg)
+        scores.append(mse(np.polyval(coef, x_all[va]), y_all[va]))
+    print(f"degree {deg:2d}: mean CV error {np.mean(scores):.4f}")</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> increase the training set from 15 to 150 points and re-run the first cell. The high-degree models stop overfitting so badly: more data is one of the most reliable cures for variance.</p>
+</section>
+
+<!-- Section 8 · Evaluating retrieval · Outcomes: S5.P4.1 -->
+<section class="nb-sec" id="s8">
+  <span class="chip">08 · Interaction &amp; Agency · RAG evaluation</span>
+  <h2>Measure a retriever: recall@k &amp; MRR</h2>
+  <p class="ex">A RAG system can only be as good as what it retrieves. For a test set of questions where we know the passage holding the answer, <b>recall@k</b> is the share of questions whose passage appears in the top k, and <b>mean reciprocal rank (MRR)</b> averages 1 / (rank of that passage). Below, a word-count embedding retriever is scored, then improved with a small synonym map, and scored again. Measure, change one thing, measure again.</p>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">score a bag-of-words retriever</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">import re
+from math import sqrt
+
+docs = {
+    "P1": "Members may borrow up to eight books for three weeks.",
+    "P2": "Overdue items are charged a fine of twenty cents per day.",
+    "P3": "The library opens at nine and closes at six on weekdays.",
+    "P4": "Laptops can be loaned for use inside the building only.",
+    "P5": "Lost cards are replaced at the front desk for two dollars.",
+}
+tests = [("How many books can I borrow?", "P1"),
+         ("What is the penalty for returning late?", "P2"),
+         ("When does the library close?", "P3"),
+         ("Can I take a laptop home?", "P4"),
+         ("I lost my card, what do I do?", "P5"),
+         ("What are the opening hours?", "P3")]
+
+SYN = {}
+def words(t):
+    return [SYN.get(w, w) for w in re.findall(r"[a-z]+", t.lower())]
+
+def vec(t, vocab):
+    w = words(t)
+    return [w.count(v) for v in vocab]
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+def cosine(a, b):
+    return dot(a, b) / (sqrt(dot(a, a)) * sqrt(dot(b, b)) + 1e-9)
+
+def rank(query):
+    vocab = sorted({w for d in docs.values() for w in words(d)} | set(words(query)))
+    q = vec(query, vocab)
+    sims = {k: cosine(vec(d, vocab), q) for k, d in docs.items()}
+    return sorted(sims, key=sims.get, reverse=True)
+
+def evaluate(k=1):
+    hits = 0
+    rr = 0.0
+    for q, gold in tests:
+        pos = rank(q).index(gold) + 1
+        if pos &lt;= k:
+            hits += 1
+        rr += 1 / pos
+        print(f"  rank {pos}  {q}")
+    print(f"recall@{k} = {hits/len(tests):.2f}   MRR = {rr/len(tests):.2f}")
+evaluate(k=1)</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <div class="cell">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">change one thing, measure again</span><button class="runbtn">▶ Run</button></div>
+    <textarea class="code" aria-label="Python code, cell 15" spellcheck="false">SYN.update({"penalty": "fine", "late": "overdue", "returning": "overdue",
+            "close": "closes", "hours": "opens", "opening": "opens"})
+evaluate(k=1)</textarea>
+    <pre class="out" hidden></pre>
+  </div>
+  <p class="try">💡 <b>Try it:</b> add a test question that no passage answers, such as “Is there a café?”. Retrieval still returns a “best” passage, so the system also needs an <b>abstention rule</b> (for example a minimum similarity). What threshold would you choose, and how would you measure whether it abstains correctly?</p>
+</section>
+</main>
+
+<footer class="pills">
+  <a class="pill" href="stage5-syllabus.html">← Back to syllabus</a>
+  <a class="pill" href="stage5-lab.html">Practice Lab</a>
+  <a class="pill solid" href="stage5-problem-set-a.html">Problem sets →</a>
+</footer>
+<footer class="credit">IJAIO 2027 · Stage 5 · In-browser Python Notebook (Pyodide + numpy)</footer>
+
+<script>
+(function(){
+  'use strict';
+  var pyodide = null, state = 'loading', execCount = 0, busy = false;
+  var kchip = document.getElementById('kchip');
+  var kmsg  = document.getElementById('kmsg');
+  var runallBtn = document.getElementById('runall');
+  var OFFLINE_MSG = 'Python could not load (are you offline?). The cells above still read as a worked example. Reconnect and reload this page to run them for real.';
+
+  function setState(s, msg){
+    state = s;
+    kchip.className = 'kchip ' + s;
+    kmsg.textContent = msg;
+    runallBtn.disabled = (s !== 'ready');
+  }
+
+  /* ---------- kernel boot with graceful offline fallback ---------- */
+  var loader = document.createElement('script');
+  loader.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+  loader.onload = function(){
+    loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' }).then(function(py){
+      pyodide = py;
+      kmsg.textContent = 'Kernel: loading numpy…';
+      return py.loadPackage('numpy').then(function(){
+        pyodide.runPython(RUNNER_SRC);
+        setState('ready', 'Kernel: ready (Python 3.12 + numpy)');
+      });
+    }).catch(function(){ setState('offline', 'Kernel: offline'); });
+  };
+  loader.onerror = function(){ setState('offline', 'Kernel: offline'); };
+  document.head.appendChild(loader);
+
+  /* ---------- Python-side cell runner: shared namespace, stdout capture, last-expression repr ---------- */
+  var RUNNER_SRC = [
+    'import sys, ast, io, json',
+    '__nb_ns__ = {"__name__": "__main__"}',
+    'def __run_cell__(code):',
+    '    buf = io.StringIO()',
+    '    old_out, old_err = sys.stdout, sys.stderr',
+    '    sys.stdout = sys.stderr = buf',
+    '    ok, result = True, None',
+    '    try:',
+    '        tree = ast.parse(code)',
+    '        last = None',
+    '        if tree.body and isinstance(tree.body[-1], ast.Expr):',
+    '            last = ast.Expression(tree.body[-1].value)',
+    '            tree.body = tree.body[:-1]',
+    '        exec(compile(tree, "<cell>", "exec"), __nb_ns__)',
+    '        if last is not None:',
+    '            val = eval(compile(last, "<cell>", "eval"), __nb_ns__)',
+    '            if val is not None:',
+    '                result = repr(val)',
+    '    except SyntaxError as e:',
+    '        ok = False',
+    '        result = "SyntaxError: %s (line %s)" % (e.msg, e.lineno)',
+    '    except BaseException as e:',
+    '        ok = False',
+    '        where = ""',
+    '        tb = e.__traceback__',
+    '        while tb is not None:',
+    '            if tb.tb_frame.f_code.co_filename == "<cell>":',
+    '                where = " (line %d)" % tb.tb_lineno',
+    '            tb = tb.tb_next',
+    '        result = type(e).__name__ + ": " + str(e) + where',
+    '    finally:',
+    '        sys.stdout, sys.stderr = old_out, old_err',
+    '    return json.dumps({"ok": ok, "out": buf.getvalue(), "result": result})'
+  ].join('\n');
+
+  /* ---------- cell UI wiring ---------- */
+  var cells = Array.prototype.slice.call(document.querySelectorAll('.cell'));
+
+  function fit(ta){ ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+
+  function render(cell, data){
+    var out = cell.querySelector('pre.out');
+    out.hidden = false;
+    out.textContent = '';
+    if (data.out) out.appendChild(document.createTextNode(data.out));
+    if (data.result !== null && data.result !== undefined){
+      var span = document.createElement('span');
+      span.className = data.ok ? 'res' : 'err';
+      span.textContent = data.result + '\n';
+      out.appendChild(span);
+    }
+    if (!data.out && (data.result === null || data.result === undefined)){
+      var s = document.createElement('span');
+      s.className = 'sys';
+      s.textContent = '(ran fine, nothing to print)';
+      out.appendChild(s);
+    }
+  }
+
+  function sysMsg(cell, text){
+    var out = cell.querySelector('pre.out');
+    out.hidden = false;
+    out.innerHTML = '';
+    var s = document.createElement('span');
+    s.className = 'sys';
+    s.textContent = text;
+    out.appendChild(s);
+  }
+
+  function runCell(cell){
+    if (state === 'offline'){ sysMsg(cell, OFFLINE_MSG); return Promise.resolve(); }
+    if (state === 'loading'){ sysMsg(cell, 'The Python kernel is still loading. Give it a few seconds, then try again.'); return Promise.resolve(); }
+    if (busy) return Promise.resolve();
+    busy = true;
+    setState('running', 'Kernel: running…');
+    kchip.className = 'kchip running';
+    var cno = cell.querySelector('.cno');
+    cno.textContent = 'In [*]';
+    return new Promise(function(resolve){
+      setTimeout(function(){
+        var code = cell.querySelector('textarea.code').value;
+        var data;
+        try {
+          pyodide.globals.set('__cell_code__', code);
+          data = JSON.parse(pyodide.runPython('__run_cell__(__cell_code__)'));
+        } catch (e) {
+          data = { ok: false, out: '', result: 'Kernel error: ' + (e && e.message ? e.message.split('\n')[0] : e) };
+        }
+        execCount += 1;
+        cno.textContent = 'In [' + execCount + ']';
+        render(cell, data);
+        busy = false;
+        setState('ready', 'Kernel: ready (Python 3.12 + numpy)');
+        resolve();
+      }, 30);
+    });
+  }
+
+  cells.forEach(function(cell){
+    var ta = cell.querySelector('textarea.code');
+    fit(ta);
+    ta.addEventListener('input', function(){ fit(ta); });
+    ta.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && e.shiftKey){ e.preventDefault(); runCell(cell); }
+      else if (e.key === 'Tab'){
+        e.preventDefault();
+        var s = ta.selectionStart, t = ta.selectionEnd;
+        ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(t);
+        ta.selectionStart = ta.selectionEnd = s + 4;
+        fit(ta);
+      }
+    });
+    cell.querySelector('.runbtn').addEventListener('click', function(){ runCell(cell); });
+  });
+
+  window.addEventListener('load', function(){ cells.forEach(function(c){ fit(c.querySelector('textarea.code')); }); });
+
+  runallBtn.addEventListener('click', function(){
+    var chain = Promise.resolve();
+    cells.forEach(function(cell){
+      chain = chain.then(function(){ return runCell(cell); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
