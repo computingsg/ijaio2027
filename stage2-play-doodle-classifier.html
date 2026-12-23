@@ -29,7 +29,10 @@
   .classbox{border:2px dashed var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
   .classbox input{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;width:130px}
   .thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:34px}
-  .thumbs canvas{border-width:2px;border-radius:8px;cursor:pointer}
+  .thumbs button{padding:4px;border:0;background:none;border-radius:10px;cursor:pointer;line-height:0}
+  .thumbs canvas{border-width:2px;border-radius:8px}
+  .ready{align-items:center;font-size:14.5px}
+  .confrow .num{width:30px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px}
   .cnt{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--deep)}
   .result{text-align:center;margin-top:14px;min-height:30px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:20px}
   .confrow{display:flex;align-items:center;gap:10px;margin:7px 0}
@@ -45,7 +48,7 @@
 </style>
 <link rel="stylesheet" href="assets/ij27.css?v=11">
 <link rel="stylesheet" href="assets/ij27-art.css?v=2">
-<script src="assets/ij27-a11y.js?v=2" defer></script>
+<script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijplay">
 <div class="bar"></div>
@@ -61,12 +64,18 @@
   <div class="card" style="border-top:6px solid var(--amber)">
     <h2>1 · Draw</h2>
     <p class="hint">Draw in the box, then add the doodle to a class, or ask for a guess.</p>
-    <canvas id="pad" width="264" height="264"></canvas>
+    <canvas id="pad" width="264" height="264" role="img" aria-label="Drawing box. If you can’t draw here, use a ready-made doodle below."></canvas>
+    <div class="row ready" role="group" aria-label="Ready-made doodles">
+      <span>Or use a ready-made doodle:</span>
+      <button class="btn ghost" type="button" data-ready="sun">☀️ Sun</button>
+      <button class="btn ghost" type="button" data-ready="house">🏠 House</button>
+      <button class="btn ghost" type="button" data-ready="fish">🐟 Fish</button>
+    </div>
     <div class="row">
       <button class="btn ghost" onclick="clearPad()">🧽 Clear</button>
       <button class="btn violet" onclick="guess()">🔮 Guess my doodle!</button>
     </div>
-    <div class="result" id="result"></div>
+    <div class="result" id="result" role="status"></div>
     <div id="conf"></div>
   </div>
 
@@ -97,7 +106,8 @@
     <ol>
       <li><b>Few vs many:</b> train with 1 doodle per class, test, then add more. Does it get better?</li>
       <li><b>Messy data:</b> sneak a house doodle into the sun class. What happens to the guesses? (That's a <i>labelling error</i>.)</li>
-      <li><b>Narrow data:</b> draw all your suns in the top-left corner, then test with a sun in the bottom-right. Why does it fail? (That's <i>skewed data</i>.)</li>
+      <li><b>Narrow data:</b> draw all your suns in the top-left corner, then test with a sun in the bottom-right. Why does the match score drop, when it is still a sun? (That's <i>skewed data</i>.)</li>
+      <li><b>Something new:</b> train with suns and houses, then test a fish. What should a careful machine say?</li>
       <li><b>Confusable classes:</b> rename the classes to "circle" and "ball" and try to train them apart. Why is it so hard?</li>
     </ol>
   </div>
@@ -109,7 +119,7 @@
   <a class="link" href="index.html">🏠 IJAIO overview</a>
 </footer>
 
-<script src="js/stage2-play-doodle-classifier.js?v=1"></script>
+<script src="js/stage2-play-doodle-classifier.js?v=2"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

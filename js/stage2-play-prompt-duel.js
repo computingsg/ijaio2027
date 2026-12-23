@@ -1,4 +1,5 @@
-/* Each step: candidate words with counts "from the training stories". Top count continues the sentence. */
+/* Each step: candidate words with counts "from the training stories". The top count continues the sentence.
+   Keep an even number of rounds, so that each player picks first equally often. */
 const ROUNDS=[
   { start:'The hungry dragon', steps:[
     {cands:[['ate',48],['flew',31],['sang',6],['slept',15]]},
@@ -14,6 +15,11 @@ const ROUNDS=[
     {cands:[['float',51],['bounce',33],['nap',7],['race',9]]},
     {cands:[['above the',38],['around the',30],['inside the',22],['under the',10]]},
     {cands:[['crater.',45],['flag.',25],['spaceship.',24],['cheese.',6]]},
+  ]},
+  { start:'Every morning, the cat', steps:[
+    {cands:[['waits',29],['sleeps',42],['reads',5],['jumps',24]]},
+    {cands:[['under the',18],['behind the',14],['on the',56],['over the',12]]},
+    {cands:[['roof.',21],['warm sofa.',47],['newspaper.',25],['piano.',7]]},
   ]},
 ];
 let round=0, step=0, scores=[0,0], first=0, picks=[null,null], picking=0, sentenceWords=[];
@@ -80,7 +86,7 @@ function endRound(){
     const w= scores[0]===scores[1]? 'It’s a tie!' : (scores[0]>scores[1]?'🔴 Player 1 wins!':'🔵 Player 2 wins!');
     document.getElementById('turnmsg').textContent='🏆 '+w;
     document.getElementById('cands').innerHTML='';
-    document.getElementById('lesson').innerHTML='🧠 <b>What just happened:</b> you were both doing exactly what a language model does: predicting the next word from counts in training data. The model never chooses what is <i>true</i> or <i>best</i>, only what is <i>frequent</i>. That is why its stories sound familiar… and why it can confidently repeat mistakes from its data!';
+    document.getElementById('lesson').innerHTML='🧠 <b>What just happened:</b> our game chose the most common ending every time. A chatbot can give several endings a chance and pick one of them, so its answer can change. It learns from far more than simple counts, but it is still predicting what comes next. A popular answer can still be wrong. Which fact would <i>you</i> check?';
     document.getElementById('controls').innerHTML='<button class="btn" onclick="restart()">🔁 Rematch</button>';
     return;
   }

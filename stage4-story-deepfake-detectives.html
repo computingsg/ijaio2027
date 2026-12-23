@@ -105,7 +105,7 @@
 <link rel="stylesheet" href="assets/ij27.css?v=11">
 <script src="assets/pyhl.js?v=2" defer></script>
 <link rel="stylesheet" href="assets/ij27-art.css?v=2">
-<script src="assets/ij27-a11y.js?v=2" defer></script>
+<script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijstory">
 <div class="rpbar" id="rp"></div>
@@ -151,7 +151,7 @@
 
     <p>Priya watches it eleven times in the robotics lab before she says anything. <b>Priya Nair</b> has spent two years training models for the school's AI elective; <b>Jonas Lim</b> edits video for the media club and can spot a bad cut at twenty paces. They both know Coach Rahim: the man who stayed until 9 pm rewiring their drivetrain, who congratulated Northlight on camera when they won last year.</p>
 
-    <div class="scene"><span class="who">Jonas</span><p>"Look at the jawline when he turns. Frame 312: the shadow under his chin flickers, and his glasses lose their reflection for exactly three frames. Cameras don't do that. Renderers do."</p>
+    <div class="scene"><span class="who">Jonas</span><p>"Look at the jawline when he turns. Frame 312: the shadow under his chin flickers, and his glasses lose their reflection for exactly three frames. Cameras don't usually do that. Renderers often do."</p>
     <span class="who">Priya</span><p>"Then let's stop arguing about vibes and measure it. A video is just numbers. If someone faked the numbers, the numbers can testify."</p></div>
 
     <p>By lunchtime the principal, Mrs Vella, has done the only fair thing she can: Coach Rahim steps back from the team <i>pending investigation</i>: not punished, not presumed guilty. The coach's only public statement is one line: <i>"It isn't me, and I trust you to find out how it isn't me."</i> That sentence becomes the case brief.</p>
@@ -233,7 +233,7 @@ V = [<span class="s">3, 4</span>]   <span class="c"># viral clip, origin unknown
     <p>Tuesday. The lab whiteboard now reads <b>METHOD?</b> in Priya's handwriting. If the clip is synthetic, three things had to be manufactured: a <b>face</b> that moves like the coach, a <b>voice</b> that sounds like him, and a <b>script</b> for the confession itself. Each one leaves fingerprints, because each one is made by a different kind of model.</p>
 
     <h3>The face: diffusion, or how to sculpt from noise</h3>
-    <p>Modern face synthesis leans on <b>diffusion models</b>. Training runs the film forwards: take real images and add noise, step by step, until only static remains. The model's whole job is to learn the reverse: <b>predict and subtract the noise, one step at a time</b>, until an image crystallises out of randomness, steered by a conditioning signal (a text prompt, or a reference face). It's less like photography and more like sculpting: every frame is <i>generated</i>, and generators make generator-mistakes. That's Jonas's flickering jaw shadow: each frame denoised almost independently, so fine details like shadows and specular glints on glasses <b>shimmer between frames</b> in a way real optics never do.</p>
+    <p>Modern face synthesis leans on <b>diffusion models</b>. Training runs the film forwards: take real images and add noise, step by step, until only static remains. The model's whole job is to learn the reverse: <b>predict and subtract the noise, one step at a time</b>, until an image crystallises out of randomness, steered by a conditioning signal (a text prompt, or a reference face). It's less like photography and more like sculpting: every frame is <i>generated</i>, and generators make generator-mistakes. That could explain Jonas's flickering jaw shadow: when a generator doesn't keep its frames consistent, fine details like shadows and glints on glasses <b>shimmer between frames</b>. But heavy compression or a flickering light can do the same to a real video. So Priya logs the flicker as a <b>lead, not proof</b>, and asks for the original file.</p>
 
     <div class="scene"><span class="who">Jonas</span><p>"And here's the thing that keeps bugging me. The grey polo: there's a fold on the left shoulder that never moves. I've <i>seen</i> that exact fold. It's from the b-roll we shot for the team documentary last term. That footage lives in one place: the robotics team's shared drive."</p>
     <span class="who">Priya</span><p>"So whoever made this didn't just download a coach video from YouTube. They had drive access. That shrinks our suspect list from 'the internet' to 'people we know'."</p></div>
@@ -268,9 +268,9 @@ V = [<span class="s">3, 4</span>]   <span class="c"># viral clip, origin unknown
     <div class="take">
       <h3>Evidence logged · Case File 02</h3>
       <ul>
-        <li><b>Diffusion models generate images by reversing noise,</b> step by step, conditioned on a prompt or reference, and leave temporal artefacts like flickering shadows and glints.</li>
+        <li><b>Diffusion models generate images by reversing noise,</b> step by step, conditioned on a prompt or reference, and can leave artefacts like flickering shadows and glints. Compression and lighting can too, so flicker is a lead, not proof.</li>
         <li><b>The transformer pipeline:</b> tokens → embeddings → attention → next-token probabilities → sampling. <b>Temperature</b> reshapes that distribution: low = predictable, high = creative but unreliable.</li>
-        <li><b>Provenance signing and watermarking</b> are complementary defences: one proves where real media came from, the other tags synthetic media at birth.</li>
+        <li><b>Provenance signing and watermarking</b> are complementary defences: one records where a file came from and how it was edited, the other tags synthetic media at birth. Neither can show that what a video says is true.</li>
         <li><b>The forger had access to the team's shared drive.</b> The suspect list just got short.</li>
       </ul>
     </div>
@@ -377,7 +377,7 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
       <div class="btnrow">
         <button class="btn" onclick="answer('fb4b',false,'','0.62 precision means 38% of flags are wrong. One wrongly accused genuine clip in that room and the case collapses.')">0.3: catch nearly every fake</button>
         <button class="btn" onclick="answer('fb4b',false,'','Defensible in many settings, but 1 flag in 10 still being wrong is a gift to anyone who wants to discredit the analysis. There is a stricter option, and the team can afford it.')">0.5: balance the two</button>
-        <button class="btn" onclick="answer('fb4b',true,'Yes: 0.8. In an accusation context, precision governs: a false flag costs more than a missed fake, and the team only needs the one viral clip flagged. Missing some fakes (recall 0.60) is the price of never crying wolf.','')">0.8: flag only near-certain fakes</button>
+        <button class="btn" onclick="answer('fb4b',true,'Yes: 0.8 has the highest precision of the three, and here a false flag costs more than a missed fake. It still makes mistakes: about 2 in every 100 flags are wrong, and it misses 40 in every 100 fakes. So a flag sends the clip to a person, with the other evidence. If missing a fake cost more, which threshold would you choose?','')">0.8: flag only the highest scores</button>
       </div>
       <span class="fb" id="fb4b"></span>
       <div class="metrics">
@@ -386,7 +386,7 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
         <span class="metric">Chosen threshold <b>0.80</b></span>
         <span class="metric">Viral clip's score <b>0.93</b></span>
       </div>
-      <p class="labnote">The viral clip scores <b>0.93</b>: flagged even at the strictest threshold, by a model that has never seen it.</p>
+      <p class="labnote">The viral clip scores <b>0.93</b>: flagged even at the strictest threshold, by a model that has never seen it. That doesn't mean a 93% chance that the clip is fake. It means that the clip needs a person to look at it.</p>
     </div>
 
     <h3>The audit Priya insists on</h3>

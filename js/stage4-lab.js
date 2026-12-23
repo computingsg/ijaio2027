@@ -452,7 +452,14 @@ function s3Update(){
   const drop=baseAcc-overall.acc;
   const note=document.getElementById('s3Note');
   if(gap<=0.13&&overall.acc>=0.70){note.className='fb ok';note.textContent=`Gap narrowed to ${Math.round(gap*100)} points. Overall accuracy is now ${pct(overall.acc)} (${drop>0?'down '+Math.round(drop*100)+' points from your tuned model':drop<0?'actually higher':'unchanged'}). That is the accuracy-fairness trade-off in action.`;document.getElementById('s3Next').disabled=false;}
-  else if(gap<=0.13){note.className='fb';note.textContent=`The gap is ${Math.round(gap*100)} points, but overall accuracy has collapsed to ${pct(overall.acc)}. Treating (almost) everyone the same by rejecting them is not fairness - it just spreads the harm evenly. Find a threshold that keeps the gap small while staying at 70% accuracy or better.`;document.getElementById('s3Next').disabled=true;}
+  else if(gap<=0.13){
+    const approved=overall.tp+overall.fp, start=`The gap is ${Math.round(gap*100)} points, but overall accuracy is only ${pct(overall.acc)}. This threshold approves ${approved} of the ${overall.n} applicants. `;
+    note.className='fb';
+    note.textContent=start+(overall.fp>overall.fn
+      ?`Every qualified applicant gets through, but so do ${overall.fp} who are not qualified. Raise the threshold a little to turn those down without bringing the gap back.`
+      :`It turns down ${overall.fn} qualified applicants. That treats both groups equally badly, which is not fairness. Lower the threshold.`);
+    document.getElementById('s3Next').disabled=true;
+  }
   else{note.className='fb';note.textContent=`Gap is still ${Math.round(gap*100)} points. Lower the threshold so more of Group B's qualified applicants clear the bar, shrinking their false negatives.`;document.getElementById('s3Next').disabled=true;}
 }
 function toStage3(){lab.stage=3;renderLab();}
@@ -534,7 +541,7 @@ function renderLab(){
     const a=groupFN(d,lab.fairTh,'A'), b=groupFN(d,lab.fairTh,'B');
     const gap=Math.round(Math.abs(a.fnr-b.fnr)*100);
     J.innerHTML=`<div class="done"><div class="big">🛡️🎉</div><h3>Deployed responsibly</h3>
-     <p>On one dataset you took a classifier end to end. You <b>learned a decision rule</b> by tuning a threshold, you <b>evaluated</b> it and uncovered a fairness gap that the pooled accuracy hid, you negotiated the real <b>accuracy-fairness trade-off</b> down to a ${gap}-point gap at ${pct(overall.acc)} accuracy, and you chose a deployment that keeps <b>human oversight, monitoring and appeals</b> rather than blind automation. Evaluation and responsibility were not separate steps: each decision changed the next.</p>
+     <p>On one dataset you took a classifier end to end. You <b>learned a decision rule</b> by tuning a threshold, you <b>evaluated</b> it and uncovered a fairness gap that the pooled accuracy hid, you negotiated the real <b>accuracy-fairness trade-off</b> down to a ${gap}-point gap at ${pct(overall.acc)} accuracy, and you chose a deployment that keeps <b>human oversight, monitoring and appeals</b> rather than blind automation. You chose the threshold on these 12 applicants, so test it on new ones before you trust it. Evaluation and responsibility were not separate steps: each decision changed the next.</p>
      <button class="btn" onclick="startLab()">Run the build again</button></div>`;
     const r=J.getBoundingClientRect();confetti(r.left+r.width/2,r.top+60);
   }

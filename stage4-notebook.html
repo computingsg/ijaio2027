@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="assets/ij27.css?v=11">
 <script src="assets/pyhl.js?v=2" defer></script>
 <link rel="stylesheet" href="assets/ij27-art.css?v=2">
-<script src="assets/ij27-a11y.js?v=2" defer></script>
+<script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijnb dark">
 <div class="bar"></div>
@@ -442,7 +442,7 @@ top2 = sorted(scores, key=scores.get, reverse=True)[:2]
 print("Retrieved:", top2)</textarea>
     <pre class="out" hidden></pre>
   </div>
-  <p class="ex">Now the generation half: build a <b>grounded prompt</b> that hands the model only the retrieved sources and demands citations. Compare the two behaviours below. Ungrounded, a model must produce <i>something</i>: the next-token objective rewards fluency, not truth, so it may confidently invent "Fridays at 4 pm". Grounded, the correct answer is sitting in the context window with an ID to cite, and a wrong answer is now <b>checkable</b> against <code>[D1]</code>. RAG doesn't make a model honest; it makes the evidence auditable.</p>
+  <p class="ex">Now the generation half: build a <b>grounded prompt</b> that hands the model only the retrieved sources and demands citations. This page has no language model in it, so the two answers printed below are <b>examples written for the first question</b>. Ungrounded, a model must produce <i>something</i>: the next-token objective rewards fluency, not truth, so it may confidently invent "Fridays at 4 pm". Grounded, the correct answer is sitting in the context window with an ID to cite, and a wrong answer is now <b>checkable</b> against <code>[D1]</code>. RAG doesn't make a model honest; it makes the evidence auditable.</p>
   <div class="cell">
     <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">the grounded prompt</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">prompt = "Answer using ONLY the sources below. Cite the source ID.\n\n"
@@ -451,11 +451,15 @@ for name in top2:
 prompt += f"\nQ: {query}\nA:"
 print(prompt)
 print()
-print("Ungrounded model : 'The club meets on Fridays at 4 pm.'  (fluent, invented)")
-print("Grounded model   : 'The club meets on Tuesdays in Lab 3 [D1].'")</textarea>
+if query == "When does the robotics club meet?":
+    print("Example, ungrounded: 'The club meets on Fridays at 4 pm.'  (fluent, invented)")
+    print("Example, grounded  : 'The club meets on Tuesdays in Lab 3 [D1].'")
+else:
+    print("Your turn to be the model. Quote the words above that answer the question.")
+    print("If no words do, write: The sources do not say.")</textarea>
     <pre class="out" hidden></pre>
   </div>
-  <p class="try">💡 <b>Try it:</b> ask <code>"How much does membership cost?"</code>. Does the right document win? Then ask <code>"What must I wear in the lab?"</code> and note the failure: <i>wear</i> matches nothing, even though <code>D4</code> is the answer. Word-count vectors miss synonyms; learnt embeddings (section 1) place <i>wear</i> near <i>shoes</i>, which is precisely why real RAG uses them. What retrieval metric would you report for this system, and what counts as a "hit"?</p>
+  <p class="try">💡 <b>Try it:</b> ask <code>"How much does membership cost?"</code>. Run both cells again. Does the right document win, and which words answer the question? Then ask <code>"What must I wear in the lab?"</code> and note the failure: <code>D4</code> has the answer, but <i>wear</i> matches nothing, so <code>D4</code> isn't retrieved. The honest answer is now “The sources do not say.” Finding a source and answering from it are two separate checks. Word-count vectors miss synonyms; learnt embeddings (section 1) place <i>wear</i> near <i>shoes</i>, which is precisely why real RAG uses them. What retrieval metric would you report for this system, and what counts as a "hit"?</p>
 </section>
 
 <!-- Section 8 · Audit & model card · Outcomes: S4.P5.1 (interpret fairness metrics and error types), S4.P5.4 (audit a model or dataset for bias and document it in a model card), S4.P5.5 (weigh the societal and environmental costs of a deployment) -->

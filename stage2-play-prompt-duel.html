@@ -44,14 +44,14 @@
 </style>
 <link rel="stylesheet" href="assets/ij27.css?v=11">
 <link rel="stylesheet" href="assets/ij27-art.css?v=2">
-<script src="assets/ij27-a11y.js?v=2" defer></script>
+<script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijplay">
 <div class="bar"></div>
 <header class="ijhero">
   <div class="ijtxt">
   <h1>🗣️ Prompt Duel</h1>
-  <div class="sub">A two-player, one-screen game. A language model picks its next word by <b>counting how often words followed each other in its training stories</b>. Can you predict its pick before the counts are revealed?</div>
+  <div class="sub">A two-player, one-screen game. Our pretend model <b>counted which words came next in its training stories</b>, and it always picks the top count. Can you predict its pick before the counts are revealed?</div>
 </div>
   <img class="ijart" src="assets/art/prompt-duel.jpg" width="1280" height="720" alt="Two children at a round game table with a white robot as referee">
 </header>
@@ -66,12 +66,12 @@
     <div class="turnmsg" id="turnmsg"></div>
     <div class="cands" id="cands"></div>
     <div class="row" id="controls"></div>
-    <div class="note" id="lesson">The bars are word counts from the model's "training stories". They stay hidden until both players have picked. Just like a model, you must predict from what feels most likely!</div>
+    <div class="note" id="lesson">The bars are word counts from the model's "training stories". They stay hidden until both players have picked. Predict the word that you think is most common.</div>
   </div>
 
   <div class="card" style="border-top:6px solid var(--amber)">
     <h2>📏 How to play</h2>
-    <p style="font-size:14.5px;margin:0">Each turn, both players pick a different candidate word. Then the counts are revealed: <b>you score that word's count</b>, and the sentence continues with the model's top pick. After the sentence ends, swap who goes first. Highest total wins, and the winner is usually whoever thinks most like the data!</p>
+    <p style="font-size:14.5px;margin:0">Each turn, both players pick a different candidate word. Then the counts are revealed: <b>you score that word's count</b>, and the sentence continues with the model's top pick. There are four sentences, and you swap who goes first after each one, so you both go first twice. Highest total wins.</p>
   </div>
 
 </main>
@@ -81,7 +81,7 @@
   <a class="link" href="index.html">🏠 IJAIO overview</a>
 </footer>
 
-<script src="js/stage2-play-prompt-duel.js?v=1"></script>
+<script src="js/stage2-play-prompt-duel.js?v=2"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

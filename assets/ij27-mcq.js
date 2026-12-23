@@ -2,7 +2,8 @@
    A question is one of three kinds:
      o + a     choose one option
      o + all   select all that apply, marked all or nothing
-     num       type a number (tol = how far off is still right); with the unit %, 0.36 counts as 36
+     num       type a number (tol = how far off is still right); with the unit %, 36, 36% and 0.36 are the same;
+               with share, 0.21, 21/100 and 21% are the same; any other number may not have a % sign
    w[i] says what mistake leads to option i. slips = [[number, mistake], ...] does the same for typed numbers.
    Answers stay in this browser tab only. */
 (function () {
@@ -22,7 +23,7 @@
     var kit = window.ijTasks.kit;
     var el = kit.el;
     var rich = kit.rich;
-    var key = 'ij27-questions-' + options.id;
+    var key = 'ij27-questions2-' + options.id; /* raise the 2 when the order of any options changes */
     var state = load();
 
     host.classList.add('tb', 'is-older', 'qa');
@@ -46,8 +47,7 @@
     }
 
     function matches(q, given, target, tol) {
-      var values = kit.readNumber(given);
-      return kit.near(values, target, tol) || (q.unit === '%' && kit.near(values, target / 100, (tol || 0) / 100));
+      return kit.near(kit.readNumber(given, kit.kindOf(q)), target, tol);
     }
 
     function isRight(q, given) {
@@ -143,8 +143,8 @@
         });
         input.value = done ? given : '';
         var check = function () {
-          if (!kit.readNumber(input.value).length) {
-            warn.textContent = 'Type a number first, like 12, 0.5 or 3/4.';
+          if (!kit.readNumber(input.value, kit.kindOf(q)).length) {
+            warn.textContent = kit.strayPercent(q, input.value) ? kit.NO_PERCENT : 'Type a number first, like 12, 0.5 or 3/4.';
             return;
           }
           answer(i, input.value);

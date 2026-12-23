@@ -3,7 +3,7 @@
    becomes focusable and responds to Enter and Space. */
 (function () {
   var NATIVE = /^(a|button|input|select|textarea|label|summary|option)$/i;
-  var EXTRA = '[data-tap], .pix .cell, .ex, .cand, .zone';
+  var EXTRA = '[data-tap], .pix .cell, .cand, .zone';
 
   function prepare(el) {
     if (NATIVE.test(el.tagName) || el.classList.contains('overlay') || el.hasAttribute('data-kbd')) {

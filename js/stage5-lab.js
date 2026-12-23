@@ -117,7 +117,7 @@ function initRK(){
 }
 
 /* ================= INTEGRATION: Ship a grounded library assistant ================= */
-/* One fixed evaluation set of 20 questions. Answerable ones have the rank of the gold passage
+/* One fixed development set of 20 questions, used to choose every setting. Answerable ones have the rank of the gold passage
    in the retriever's list and the top similarity score; unanswerable ones have only a top score. */
 const EVAL=[
  {rank:1,sim:.82},{rank:1,sim:.78},{rank:1,sim:.90},{rank:2,sim:.71},{rank:1,sim:.85},
@@ -165,7 +165,7 @@ function optionButtons(id,stage,opts,next){const wrap=document.getElementById(id
 function renderLab(){
   if(lab.stage===1){prog(12);
     J.innerHTML=`<div class="step"><h3>Step 1 · Tune retrieval 🔎</h3>
-     <p class="cprompt">Your evaluation set has <b>20 questions</b>: 15 that the library’s documents can answer and 5 they cannot. For each answerable one you know where the correct passage lands in the retriever’s ranking. Each retrieved passage adds about ${TOK_PER} tokens to the prompt, and the budget is <b>${BUDGET} tokens</b>. Choose <b>k</b>, the number of passages to retrieve, so that <b>recall@k is at least 85%</b> within budget.</p>
+     <p class="cprompt">Your development set has <b>20 questions</b>: 15 that the library’s documents can answer and 5 they cannot. For each answerable one you know where the correct passage lands in the retriever’s ranking. Each retrieved passage adds about ${TOK_PER} tokens to the prompt, and the budget is <b>${BUDGET} tokens</b>. Choose <b>k</b>, the number of passages to retrieve, so that <b>recall@k is at least 85%</b> within budget.</p>
      <div class="scorestrip">${ANS.map((e,i)=>`<span class="scoreitem"><span class="dot pos"></span>#${e.rank}</span>`).join('')}<div style="width:100%;font-size:11px;color:#52577A;text-align:center;margin-top:4px">rank of the correct passage for each answerable question</div></div>
      <div class="row"><span class="nums">k = <span id="s1K">2</span></span><span class="nums" style="margin-left:auto">recall@k: <span id="s1R">-</span> · tokens: <span id="s1T">-</span></span></div>
      <input type="range" class="sld" min="1" max="8" value="${lab.k}" id="s1Slider" oninput="s1Update()">
@@ -186,7 +186,7 @@ function renderLab(){
      <div class="row"><span class="nums">threshold = <span id="s3Th">-</span></span></div>
      <input type="range" class="sld" min="30" max="95" value="${Math.round(lab.th*100)}" id="s3Slider" oninput="s3Update()">
      <div class="metrics" id="s3M"></div>
-     <div class="note">A “wrong answer” is an answer to an unanswerable question, or an answer whose supporting passage was not retrieved within your k = ${lab.k}.</div>
+     <div class="note">A “wrong answer” is an answer to an unanswerable question, or an answer whose supporting passage was not retrieved within your k = ${lab.k}. This simulator assumes that the assistant answers correctly whenever the passage is found. A real one can still misread it, so you would check the answers too.</div>
      <div class="fb" id="s3Hint"></div>
      <button class="btn" id="s3Next" disabled onclick="lab.stage=4;addStar();renderLab()">Lock in the threshold →</button></div>`;
     s3Update();
@@ -203,13 +203,13 @@ function renderLab(){
   } else {prog(100);
     const o=outcomes(lab.k,lab.th);
     J.innerHTML=`<div class="done"><div class="big">🛡️🎉</div><h3>Shipped, measured and hardened</h3>
-     <p>You built the assistant on evidence: you tuned retrieval to recall@${lab.k} = ${pct(recallAt(lab.k))} within the token budget, chose decoding for factual answers, set an abstention threshold of ${lab.th.toFixed(2)} (${o.correct} correct, ${o.wrong} wrong, ${pct(o.coverage)} coverage), and closed a prompt-injection path with layered controls.</p>
+     <p>You built the assistant on evidence: you tuned retrieval to recall@${lab.k} = ${pct(recallAt(lab.k))} within the token budget, chose decoding for factual answers, set an abstention threshold of ${lab.th.toFixed(2)} (${o.correct} correct, ${o.wrong} wrong, ${pct(o.coverage)} coverage), and closed a prompt-injection path with layered controls. The next step is a test on new questions that played no part in these choices.</p>
      <div class="passage" style="text-align:left"><span class="qq">Model card (draft)</span>
       <b>Use:</b> answer library policy questions with citations; renew the signed-in member’s own loans after confirmation.<br>
-      <b>Retrieval:</b> top-${lab.k} passages, recall@${lab.k} = ${pct(recallAt(lab.k))} on a 20-question test set.<br>
+      <b>Retrieval:</b> top-${lab.k} passages, recall@${lab.k} = ${pct(recallAt(lab.k))} on the 15 answerable questions of the development set.<br>
       <b>Decoding:</b> ${lab.decode}.<br>
-      <b>Abstention:</b> similarity threshold ${lab.th.toFixed(2)}; ${o.wrong} wrong answer${o.wrong===1?'':'s'} in 20; abstains otherwise and refers to staff.<br>
-      <b>Known limits:</b> small test set; unseen question types; injection defences tested on one attack only.<br>
+      <b>Abstention:</b> similarity threshold ${lab.th.toFixed(2)}; ${o.correct} of 15 answerable questions right, ${o.wrong} wrong answer${o.wrong===1?'':'s'} in all 20; abstains otherwise and refers to staff.<br>
+      <b>Known limits:</b> k and the threshold were chosen on these same 20 questions, so expect lower scores on new ones; answers not checked against the passages; injection defences tested on one attack only.<br>
       <b>Oversight:</b> staff review logs weekly and own the document collection.</div>
      <button class="btn" onclick="startLab()">Run the build again</button></div>`;
     const r=J.getBoundingClientRect();confetti(r.left+r.width/2,r.top+60);

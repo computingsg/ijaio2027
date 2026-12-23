@@ -38,10 +38,14 @@
     b.addEventListener('click', () => fn(b));
     return b;
   };
-  const read = (s) => {
+  /* share: the answer is a probability, so 78% means 0.78. Any other answer may not have a % sign. */
+  const read = (s, share) => {
     const t = String(s).trim().replace(/,/g, '.').replace(/\s+/g, '');
     const m = t.match(/^(-?\d*\.?\d+)(%?)$/);
-    return m ? Number(m[1]) : null;
+    if (!m || (m[2] && !share)) {
+      return null;
+    }
+    return m[2] ? Number(m[1]) / 100 : Number(m[1]);
   };
 
   /* choices with a note for each: opts = [[text, note, right]] */
@@ -70,9 +74,10 @@
     const f = $(`<form class="row"><label class="num" for="${id}">${q.label}<input type="text" id="${id}" inputmode="decimal" autocomplete="off"></label>${q.unit ? `<span>${q.unit}</span>` : ''}<button class="btn" type="submit">Check</button></form>`);
     f.addEventListener('submit', (e) => {
       e.preventDefault();
-      const v = read(f.querySelector('input').value);
+      const text = f.querySelector('input').value;
+      const v = read(text, q.share);
       if (v === null) {
-        say(card, false, 'Type a number, such as 12 or 0.5.');
+        say(card, false, /\d\s*%$/.test(text.trim()) ? 'This answer is not a percentage, so leave out the % sign.' : 'Type a number, such as 12 or 0.5.');
         return;
       }
       if (Math.abs(v - q.key) <= (q.tol || 0) + 1e-9) {
@@ -539,7 +544,7 @@
       const key = team3(p);
       box.append($(`<p class="cprompt">Each agent is right with probability <b>${p}</b>. They work independently, from different sources.</p>`));
       typed(card, box, {
-        label: 'Probability that the majority is right:', key: round(key, 3), tol: 0.006, why: `All three right: ${p}³ = ${round(p * p * p, 3)}. Exactly two right: 3 × ${p}² × ${round(1 - p)} = ${round(3 * p * p * (1 - p), 3)}. Together: ${round(key, 3)}.`,
+        label: 'Probability that the majority is right:', share: true, key: round(key, 3), tol: 0.006, why: `All three right: ${p}³ = ${round(p * p * p, 3)}. Exactly two right: 3 × ${p}² × ${round(1 - p)} = ${round(3 * p * p * (1 - p), 3)}. Together: ${round(key, 3)}.`,
         slips: [[round(p * p * p, 3), 'That is all three right. Two right are enough.'], [round(3 * p * p * (1 - p), 3), 'Add the case where all three are right.'], [p, 'That is one agent alone.'], [round(p * p * p + p * p * (1 - p), 3), 'There are three ways to have exactly one agent wrong.']], hint: 'Add two cases: all three right, and exactly two right.',
       }, () => {
         done();
@@ -618,7 +623,7 @@
       const key = s * p + (1 - s) * m;
       box.append($(`<p class="cprompt">Each agent is right with probability <b>${p}</b>. With independent work, the majority is right with probability <b>${round(m, 3)}</b>. In a share <b>${s}</b> of the cases, all three rely on the same document, so the vote is only as good as one agent.</p>`));
       typed(card, box, {
-        label: 'Probability that the vote is right:', key: round(key, 3), tol: 0.006, why: `${s} × ${p} + ${round(1 - s)} × ${round(m, 3)} = ${round(key, 3)}.`,
+        label: 'Probability that the vote is right:', share: true, key: round(key, 3), tol: 0.006, why: `${s} × ${p} + ${round(1 - s)} × ${round(m, 3)} = ${round(key, 3)}.`,
         slips: [[round((1 - s) * m, 3), 'The shared cases can be right too.'], [round((p + m) / 2, 3), 'Weight the two cases by how often they happen.'], [round(s * m + (1 - s) * p, 3), 'You swapped the weights.'], [round(m, 3), 'That is with no shared cases.']].filter((x) => Math.abs(x[0] - key) > 0.008), hint: 'Find the weighted average of the two cases.',
       }, () => {
         done();

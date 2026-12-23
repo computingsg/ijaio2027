@@ -61,8 +61,16 @@
     return String(text).replace(/<[^>]+>/g, ' ').replace(/[`~]|\*\*/g, '');
   }
 
-  /* Reads "3/4", "0.75", "0,75", "75%" and "−2". Gives every value the text could mean. */
-  function readNumber(text) {
+  var NO_PERCENT = 'This answer is not a percentage, so leave out the % sign.';
+
+  /* What a typed answer stands for: 'percent' (36 means 36%), 'share' (0.21 or 21%), or '' for any other number. */
+  function kindOf(q) {
+    return q.unit === '%' ? 'percent' : (q.share ? 'share' : '');
+  }
+
+  /* Reads "3/4", "0.75", "0,75", "75%" and "−2". Gives every value that the text can mean for that kind of answer.
+     A % sign is only read once, and only where a percentage makes sense: 6% is not 6 things, and 0.36% is not 36%. */
+  function readNumber(text, kind) {
     var t = String(text).trim().replace(/[−–]/g, '-').replace(/\s/g, '');
     var percent = /%$/.test(t);
     t = t.replace(/%$/, '').replace(/^\+/, '').replace(/^(-?\d*),(\d+)$/, '$1.$2');
@@ -76,11 +84,21 @@
     if (isNaN(n)) {
       return [];
     }
-    return percent ? [n, n / 100] : [n];
+    if (percent) {
+      return kind === 'percent' ? [n] : (kind === 'share' ? [n / 100] : []);
+    }
+    return kind === 'percent' && Math.abs(n) <= 1 ? [n, n * 100] : [n];
   }
 
-  function readList(text) {
-    return String(text).replace(/[\[\]()]/g, ' ').trim().split(/\s*[;,]\s*|\s+/).filter(Boolean).map(readNumber);
+  function readList(text, kind) {
+    return String(text).replace(/[\[\]()]/g, ' ').replace(/\s+%/g, '%').trim().split(/\s*[;,]\s*|\s+/).filter(Boolean).map(function (t) {
+      return readNumber(t, kind);
+    });
+  }
+
+  /* true when the only thing wrong with the text is a % sign that does not belong there */
+  function strayPercent(q, text) {
+    return !kindOf(q) && /%/.test(text || '') && canRead(q, String(text).replace(/%/g, ''));
   }
 
   function near(values, target, tol) {
@@ -93,18 +111,18 @@
 
   function canRead(q, text) {
     if (q.num !== undefined) {
-      return readNumber(text || '').length > 0;
+      return readNumber(text || '', kindOf(q)).length > 0;
     }
-    var list = readList(text || '');
+    var list = readList(text || '', kindOf(q));
     return list.length === q.nums.length && list.every(function (v) { return v.length > 0; });
   }
 
   function isRight(q, given) {
     if (q.num !== undefined) {
-      return near(readNumber(given), q.num, q.tol);
+      return near(readNumber(given, kindOf(q)), q.num, q.tol);
     }
     if (q.nums !== undefined) {
-      return canRead(q, given) && readList(given).every(function (v, i) { return near(v, q.nums[i], q.tol); });
+      return canRead(q, given) && readList(given, kindOf(q)).every(function (v, i) { return near(v, q.nums[i], q.tol); });
     }
     return given === q.a;
   }
@@ -483,7 +501,7 @@
         }
         var odd = list.findIndex(function (q, i) { return isTyped(q) && !canRead(q, mem.picks[i]); });
         if (odd >= 0) {
-          return 'Check answer ' + (odd + 1) + '. ' + (list[odd].nums
+          return 'Check answer ' + (odd + 1) + '. ' + (strayPercent(list[odd], mem.picks[odd]) ? NO_PERCENT : list[odd].nums
             ? 'It needs ' + list[odd].nums.length + ' numbers with commas between them, like 0.5, 2.'
             : 'It needs a number, like 0.5 or 3/4.');
         }
@@ -803,6 +821,6 @@
 
   window.ijTasks = {
     mount: mount,
-    kit: { el: el, button: button, rich: rich, readNumber: readNumber, near: near, plural: plural }
+    kit: { el: el, button: button, rich: rich, readNumber: readNumber, kindOf: kindOf, strayPercent: strayPercent, NO_PERCENT: NO_PERCENT, near: near, plural: plural }
   };
 }());

@@ -34,7 +34,7 @@
 </head>
 <body>
 <script src="assets/ij27-readaloud.js?v=2"></script>
-<script src="assets/ij27-tasks.js?v=3"></script>
+<script src="assets/ij27-tasks.js?v=4"></script>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@
   ::selection{background:#C23346;color:#FFFFFF}
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
-<script src="problem-set-a-data.js?v=9"></script>
+<script src="problem-set-a-data.js?v=10"></script>
 </helmet>
 <div ref="{{ setRoot }}" style="font-family:'Inter',system-ui,sans-serif;background:#FEF3F4;color:#2A1417;line-height:1.6;overflow-x:hidden">
 
@@ -59,7 +59,7 @@
       <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px">IJAIO <span style="font-weight:600;opacity:.72;font-size:.82em">2027</span></span>
     </a>
     <a href="stage1-problem-set-b.html" style="margin-left:auto;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:transparent;border:2px solid #F36678;color:#C23346" style-hover="background:#FDE5E8">Problem Set B (Generative AI) →</a>
-    <a href="index.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:#FFFFFF;border:2px solid #FCD4D9;color:#C23346" style-hover="background:#FDE5E8">← Syllabus</a>
+    <a href="stage1-syllabus.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:#FFFFFF;border:2px solid #FCD4D9;color:#C23346" style-hover="background:#FDE5E8">← Syllabus</a>
   </nav>
 
   <header style="position:relative;padding:clamp(38px,5vw,60px) 26px clamp(30px,4vw,44px);overflow:hidden">
@@ -145,7 +145,7 @@
     <div class="tb" ref="{{ setTasks }}"></div>
 
     <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
-      <a href="index.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:11px 18px;border-radius:999px;background:#FFFFFF;border:2px solid #FCD4D9;color:#C23346" style-hover="background:#FDE5E8">← Syllabus</a>
+      <a href="stage1-syllabus.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:11px 18px;border-radius:999px;background:#FFFFFF;border:2px solid #FCD4D9;color:#C23346" style-hover="background:#FDE5E8">← Syllabus</a>
       <a href="stage1-problem-set-b.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:11px 18px;border-radius:999px;background:#FFFFFF;border:2px solid #FCDDE1;color:#C23346" style-hover="background:#FDE5E8">Problem Set B (Generative AI) →</a>
     </div>
   </main>
@@ -157,7 +157,8 @@
 class Component extends DCLogic {
   stageKey = 'stage1';
   theme = { accent: '#F36678', deep: '#C23346', line: '#FCDDE1' };
-  state = { data: null, answers: {}, teacher: false, hidePics: false };
+  saveKey = 'ij27-questions2-a1';
+  state = { data: null, answers: this.saved(), teacher: false, hidePics: false };
   setRoot = (el) => { this._root = el; };
   setTasks = (el) => { this._tasksEl = el; this.mountTasks(); };
 
@@ -176,7 +177,15 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { if (this._t) clearTimeout(this._t); }
 
-  choose(i, j) { this.setState(s => (s.answers[i] !== undefined ? null : { answers: { ...s.answers, [i]: j } })); }
+  /* answers stay in this browser tab, so a reload keeps them */
+  saved() {
+    try { return JSON.parse(sessionStorage.getItem(this.saveKey)) || {}; } catch (e) { return {}; }
+  }
+  keep(answers) {
+    try { sessionStorage.setItem(this.saveKey, JSON.stringify(answers)); } catch (e) { /* storage is off: the answers last until the page closes */ }
+    return answers;
+  }
+  choose(i, j) { this.setState(s => (s.answers[i] !== undefined ? null : { answers: this.keep({ ...s.answers, [i]: j }) })); }
   mountTasks() {
     if (this._tasksEl && this._taskData && this._tasksOn !== this._tasksEl) {
       this._tasksOn = this._tasksEl;
@@ -201,7 +210,7 @@ class Component extends DCLogic {
     this.setState({ teacher: !this.state.teacher });
   }
   reset() {
-    this.setState({ answers: {} });
+    this.setState({ answers: this.keep({}) });
     if (this._tasks) this._tasks.reset();
     window.scrollTo({ top: 0 });
   }
