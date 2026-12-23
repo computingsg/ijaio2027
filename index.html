@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/ij27.css?v=11">
 <style>
-.hero{position:relative;padding:clamp(36px,6vw,80px) 0 0;overflow:hidden}
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 clamp(48px,5.5vw,76px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
 .hero .bg1{position:absolute;width:620px;height:620px;left:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,#FFD9E2 0%,rgba(255,217,226,0) 70%)}
 .hero .bg2{position:absolute;width:720px;height:720px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(circle,#DDE3FF 0%,rgba(221,227,255,0) 70%)}
 .hero .bg3{position:absolute;width:560px;height:560px;left:35%;top:240px;border-radius:50%;background:radial-gradient(circle,#D9F7EC 0%,rgba(217,247,236,0) 70%)}
@@ -18,12 +18,7 @@
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .hero .art{position:relative}
 .hero .art img{width:100%;height:auto;border-radius:32px;box-shadow:0 2px 4px rgba(17,20,43,.04),0 40px 80px -30px rgba(60,40,120,.35);border:6px solid #fff}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,56px);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-1);position:relative}
-.stats div{padding:18px 22px;border-left:1px solid var(--line)}
-.stats div:first-child{border-left:none}
-.stats b{display:block;font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:800;letter-spacing:-.03em}
-.stats span{font-size:13.5px;color:var(--ink-2)}
-@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.hero .art{max-width:640px;margin:0 auto}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:none}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.hero .art{max-width:640px;margin:0 auto}}
 /* stage picker */
 .picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .pk{display:flex;flex-direction:column;padding:14px 14px 20px;position:relative;overflow:hidden}
@@ -182,14 +177,8 @@
     </div>
     <div class="art" data-rv><img src="assets/hero.jpg" alt="A friendly robot surrounded by building blocks, a neural network, a lightbulb and five coloured steps" width="1600" height="900"></div>
   </div>
-  <div class="stats" data-rv>
-    <div><b>5</b><span>stages, Grade 1 to pre-university</span></div>
-    <div><b>5</b><span>AI pillars, revisited in every stage</span></div>
-    <div><b>2</b><span>practice problem sets per stage</span></div>
-    <div><b>100</b><span>marks in every paper</span></div>
-  </div>
 </div></section>
-<section class="ij-sec" id="stages" style="padding-top:clamp(56px,7vw,96px)"><div class="wrap">
+<section class="ij-sec" id="stages" style="padding-top:clamp(16px,2vw,28px);scroll-margin-top:72px"><div class="wrap">
   <div class="ij-head"><span class="eyebrow"><i></i>Choose your stage</span><h2>Five stages, <span class="grad">one journey</span></h2>
     <p>Each stage has its own syllabus, a first-principles explainer, hands-on activities, stories and two practice problem sets.</p></div>
   <div class="picker"><a class="ij-card pk st1" href="stage1-syllabus.html" data-rv>
