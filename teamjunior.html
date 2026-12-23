@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the Robot Team: How AI Agents Work Together (Junior track · Stages 1–2 · Grades 1–6)</title>
+<link rel="stylesheet" href="agentjunior.css?v=2">
+<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<link rel="stylesheet" href="teamjunior.css?v=1">
+<script src="assets/ij27-a11y.js?v=2" defer></script>
+<script src="assets/ij27-readaloud.js?v=2" defer></script>
+</head>
+<body class="ijx st1">
+<div class="wrap">
+
+  <!-- SITE BREADCRUMB -->
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 18px;font-size:13.5px">
+    <a href="index.html" style="text-decoration:none;font-weight:700;color:#5B3FC4">← IJAIO 2027 overview</a>
+    <span style="color:#B6B9CE">·</span>
+    <a href="agentjunior.html" style="text-decoration:none;font-weight:600;color:#4F536C">One robot: meet Robo</a>
+    <span style="color:#B6B9CE">·</span>
+    <a href="stage1-team-lab.html" style="text-decoration:none;font-weight:600;color:#4F536C">Stage 1 Team Lab</a>
+    <span style="color:#B6B9CE">·</span>
+    <a href="stage2-team-lab.html" style="text-decoration:none;font-weight:600;color:#4F536C">Stage 2 Team Lab</a>
+  </header>
+  <main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="assets/art/team/hero.jpg" width="640" height="640" alt="Two friendly robots waving beside a picnic basket" class="teamart">
+    <div class="ijtxt">
+      <span class="tag">For young explorers · Junior track · Stages 1–2 · Grades 1–6</span>
+      <h1>Meet the <span class="hl">Robot Team</span>!</h1>
+      <p>One robot can help. A team can do more. But a team must talk, check and ask.</p>
+    </div>
+    <div class="stagepick" role="group" aria-label="Choose your stage">
+      <span>I am in</span>
+      <button type="button" data-stage="1" aria-pressed="true">Stage 1</button>
+      <button type="button" data-stage="2" aria-pressed="false">Stage 2</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav aria-label="On this page">
+    <a href="#l1"><span class="nb">1</span>A team</a>
+    <a href="#l2"><span class="nb">2</span>Who does what</a>
+    <a href="#l3"><span class="nb">3</span>Passing it on</a>
+    <a href="#l4"><span class="nb">4</span>Who checks</a>
+    <a href="#l5"><span class="nb">5</span>Who decides</a>
+    <a href="#quizbox"><span class="nb">★</span>Quiz</a>
+  </nav>
+
+  <!-- IDEA 1 -->
+  <section class="card" id="l1">
+    <span class="lessontag">Idea 1</span>
+    <h2>What is a team?</h2>
+    <div class="duo">
+      <img src="assets/art/team/team.jpg" width="640" height="640" alt="A robot with one big camera eye points at an apple in a tree, and another robot reaches up for it">
+      <div>
+        <p class="bigline">An AI agent is a helper that does jobs. In a team, each helper has its own job.</p>
+        <ul class="who">
+          <li>👀 This is <b>Spot</b>. Spot can see. It can’t pick things up.</li>
+          <li>🦾 This is <b>Grab</b>. Grab can pick things up. It can’t see.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="askline">Ada wants the apple in the tree. Who can get it?</p>
+    <div class="picopts">
+      <button type="button" class="choice" data-ok="0" data-say="Spot sees the apple. But Spot can’t pick it."><span class="em" aria-hidden="true">👀</span>only Spot</button>
+      <button type="button" class="choice" data-ok="0" data-say="Grab can pick it. But Grab can’t see where it is."><span class="em" aria-hidden="true">🦾</span>only Grab</button>
+      <button type="button" class="choice" data-ok="1" data-say="Yes! Spot says where it is. Grab picks it."><span class="em" aria-hidden="true">🤝</span>Spot and Grab</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <!-- IDEA 2 -->
+  <section class="card" id="l2">
+    <span class="lessontag s2">Idea 2</span>
+    <h2>Who does what?</h2>
+    <p class="bigline">Ada and the robots plan a picnic. There are three jobs. Some jobs can start now. One job must wait.</p>
+    <p class="askline">Which job must wait for another job?</p>
+    <div class="picopts">
+      <button type="button" class="choice" data-ok="1" data-say="Yes! The apples must be clean first. Wash, then pack."><img src="assets/art/team/pack.jpg" width="640" height="640" alt="A robot puts an apple into a picnic basket">pack the clean apples</button>
+      <button type="button" class="choice" data-ok="0" data-say="The blanket can go down now. It needs no apples."><img src="assets/art/team/rug.jpg" width="640" height="640" alt="A robot spreads a yellow blanket on the grass">lay the blanket</button>
+      <button type="button" class="choice" data-ok="0" data-say="Washing can start now. The apples are here."><img src="assets/art/team/wash.jpg" width="640" height="640" alt="A robot washes red apples in a blue bowl">wash the apples</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="card more" data-stage="2" id="l2b">
+    <span class="lessontag go">Stage 2 · Go further</span>
+    <h2>How fast is a team?</h2>
+    <p>Washing takes 3 minutes. Packing takes 2 minutes, and it must wait for washing. The blanket takes 4 minutes. Choose how many helpers work, and watch the time.</p>
+    <div class="pickrow" id="crew">
+      <button type="button" data-n="1" aria-pressed="true">1 helper</button>
+      <button type="button" data-n="2" aria-pressed="false">2 helpers</button>
+      <button type="button" data-n="3" aria-pressed="false">3 helpers</button>
+    </div>
+    <ul class="keys">
+      <li><i style="background:#1F4FC0"></i>wash</li>
+      <li><i style="background:#B02A42"></i>pack</li>
+      <li><i style="background:#0B6B57"></i>blanket</li>
+    </ul>
+    <div class="lanes" id="lanes"></div>
+    <p class="result note" id="laneSay"></p>
+    <p class="askline">Why are 3 helpers no faster than 2?</p>
+    <div class="picopts words">
+      <button type="button" class="choice" data-ok="1" data-say="Yes! Wash and pack take 3 + 2 = 5 minutes. Nobody can pack before the wash is done.">Packing still has to wait for washing</button>
+      <button type="button" class="choice" data-ok="0" data-say="The third helper isn’t slow. It has nothing that it can start.">The third helper works more slowly</button>
+      <button type="button" class="choice" data-ok="0" data-say="The blanket takes 4 minutes, so it is done before the apples.">The blanket is the last job to finish</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <!-- IDEA 3 -->
+  <section class="card" id="l3">
+    <span class="lessontag s3">Idea 3</span>
+    <h2>What gets passed on?</h2>
+    <div class="duo">
+      <img src="assets/art/team/note.jpg" width="640" height="640" alt="A robot with one big camera eye hands an envelope to another robot">
+      <div>
+        <p class="bigline">Helpers send notes. The next helper knows only what the note says.</p>
+        <p class="bigline">Ada says: <span class="said">3 cups, please.</span></p>
+        <p class="bigline">But the last helper brings 8 cups!</p>
+      </div>
+    </div>
+    <p class="askline">Tap the first note that is wrong.</p>
+    <div class="picopts">
+      <button type="button" class="choice" data-ok="0" data-say="This note says 3. Ada said 3 too."><span class="paper">3 cups</span>first helper</button>
+      <button type="button" class="choice" data-ok="1" data-say="Yes! The note changed here, from 3 to 8."><span class="paper">8 cups</span>second helper</button>
+      <button type="button" class="choice" data-ok="0" data-say="This note is wrong too. But this helper just copied. Look one note back."><span class="paper">8 cups</span>last helper</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="card more" data-stage="2" id="l3b">
+    <span class="lessontag go">Stage 2 · Go further</span>
+    <h2>One mistake can spread</h2>
+    <p>Six people are coming to the picnic. A helper writes “9 people” by mistake. Four more helpers read that note.</p>
+    <ul class="jobs">
+      <li>🥪 The cook makes 1 sandwich for each person.</li>
+      <li>🥤 The packer packs 1 cup for each person.</li>
+      <li>🗺️ The guide finds the path to the pond.</li>
+      <li>✉️ The writer makes a card for each person.</li>
+    </ul>
+    <p class="askline">How many of the four jobs go wrong?</p>
+    <div class="picopts words">
+      <button type="button" class="choice" data-ok="0" data-say="The cook does get it wrong. Who else uses the number of people?">1 job</button>
+      <button type="button" class="choice" data-ok="1" data-say="Yes! The cook, the packer and the writer all use the number. The guide doesn’t need it.">3 jobs</button>
+      <button type="button" class="choice" data-ok="0" data-say="Look at the guide. The path is the same for 6 people or 9.">4 jobs</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <!-- IDEA 4 -->
+  <section class="card" id="l4">
+    <span class="lessontag s4">Idea 4</span>
+    <h2>Who checks?</h2>
+    <p class="bigline">A note says: <span class="said">5 apples in the basket</span></p>
+    <p class="bigline">Is the note right? A checker robot wants to find out.</p>
+    <p class="askline">What should the checker do?</p>
+    <div class="picopts two">
+      <button type="button" class="choice" data-ok="0" data-say="The note still says 5. Reading it again tells us nothing new."><img src="assets/art/team/reads.jpg" width="640" height="640" alt="A robot reads a note beside a closed basket">read the note again</button>
+      <button type="button" class="choice" data-ok="1" data-say="Yes! There are only 4 apples. A good checker looks at the real thing."><img src="assets/art/team/looks.jpg" width="640" height="640" alt="A robot looks into an open basket with a magnifying glass">look in the basket</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="card more" data-stage="2" id="l4b">
+    <span class="lessontag go">Stage 2 · Go further</span>
+    <h2>Two helpers agree. Is it true?</h2>
+    <p>When does the park close? The first helper finds an old poster. It says 6 o’clock. The second helper reads the first helper’s note. It says 6 o’clock too.</p>
+    <p class="askline">What is the best next step?</p>
+    <div class="picopts words">
+      <button type="button" class="choice" data-ok="0" data-say="They agree because the second one copied the first. That is one clue, not two.">Trust it, because two helpers agree</button>
+      <button type="button" class="choice" data-ok="0" data-say="A third copy of the same note can’t show that the poster is old.">Ask a third helper to read the note</button>
+      <button type="button" class="choice" data-ok="1" data-say="Yes! The sign is the real thing. It may show a new time.">Read the sign on the park gate</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <!-- IDEA 5 -->
+  <section class="card" id="l5">
+    <span class="lessontag s5">Idea 5</span>
+    <h2>Who decides?</h2>
+    <div class="duo">
+      <img src="assets/art/team/decide.jpg" width="640" height="640" alt="A girl thinks while two robots beside her point in different directions">
+      <div>
+        <p class="bigline">One robot says: go to the pond. One robot says: go to the hill.</p>
+        <p class="bigline">Robots can give ideas. They can also be wrong.</p>
+      </div>
+    </div>
+    <p class="askline">Who should choose where to go?</p>
+    <div class="picopts">
+      <button type="button" class="choice" data-ok="0" data-say="Being first doesn’t make it right."><span class="em" aria-hidden="true">⏩</span>the robot that speaks first</button>
+      <button type="button" class="choice" data-ok="0" data-say="A loud voice doesn’t make it right."><span class="em" aria-hidden="true">📢</span>the loudest robot</button>
+      <button type="button" class="choice" data-ok="1" data-say="Yes! People choose. Ada can ask each robot why."><span class="em" aria-hidden="true">👧</span>Ada and her grown-up</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="card more" data-stage="2" id="l5b">
+    <span class="lessontag go">Stage 2 · Go further</span>
+    <h2>When must the team ask?</h2>
+    <p>Here is a rule. The team must ask a person if the answer to any of these is yes.</p>
+    <ul class="jobs">
+      <li>↩️ Is it hard to undo?</li>
+      <li>🩹 Could someone be hurt or upset?</li>
+      <li>🔒 Is it private?</li>
+      <li>💰 Does it cost money?</li>
+    </ul>
+    <div id="sorts"></div>
+  </section>
+
+  <!-- RULES -->
+  <section class="card" id="rules">
+    <span class="lessontag s2">Remember</span>
+    <h2>Four team rules</h2>
+    <ol class="rules">
+      <li>Give each helper a clear job.</li>
+      <li>Write clear notes.</li>
+      <li>Check the real thing, not the note.</li>
+      <li>Let a person decide the big things.</li>
+    </ol>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card" id="quizbox">
+    <span class="lessontag s7">★ Quiz time</span>
+    <h2>What did you learn?</h2>
+    <p class="lead">You can try until you get it!</p>
+    <div id="quiz"></div>
+    <div class="scorebar">Right first time: <span id="quizScore">0</span> / <span id="quizTotal">5</span> 🎯</div>
+  </section>
+
+  <!-- NEXT -->
+  <section class="card" id="next">
+    <h2>Now try the Team Lab! 🧪</h2>
+    <p class="bigline">Run a robot team yourself.</p>
+    <div class="teamgo">
+      <a href="stage1-team-lab.html">Stage 1 Team Lab</a>
+      <a href="stage2-team-lab.html">Stage 2 Team Lab</a>
+      <a class="plain" href="agentjunior.html">One robot: meet Robo</a>
+      <a class="plain" href="index.html">IJAIO overview</a>
+    </div>
+  </section>
+
+  </main>
+  <footer>Made for curious minds 🌍 · A friendly intro to AI agents working together</footer>
+</div>
+
+<script>
+/* ---------- tap a picture or a sentence ---------- */
+document.querySelectorAll('.picopts').forEach((group) => {
+  const fb = group.nextElementSibling;
+  const buttons = [...group.querySelectorAll('.choice')];
+  buttons.forEach((b) => {
+    b.addEventListener('click', () => {
+      const right = b.dataset.ok === '1';
+      buttons.forEach((x) => x.classList.remove('bad'));
+      b.classList.add(right ? 'good' : 'bad');
+      fb.className = 'fb show ' + (right ? 'yay' : 'nope');
+      fb.textContent = (right ? '⭐ ' : '🤔 ') + b.dataset.say;
+      if (right) {
+        buttons.forEach((x) => {
+          x.disabled = true;
+        });
+      }
+    });
+  });
+});
+
+/* ---------- how fast is a team? ---------- */
+const PLANS = {
+  1: {
+    lanes: [[['wash', 0, 3], ['pack', 3, 2], ['rug', 5, 4]]],
+    say: '1 helper: 3 + 2 + 4 = 9 minutes.',
+  },
+  2: {
+    lanes: [[['wash', 0, 3], ['pack', 3, 2]], [['rug', 0, 4]]],
+    say: '2 helpers: 5 minutes. The team is done when the last job is done.',
+  },
+  3: {
+    lanes: [[['wash', 0, 3]], [['rug', 0, 4]], [['pack', 3, 2]]],
+    say: '3 helpers: 5 minutes. The third helper must wait 3 minutes before it can pack.',
+  },
+};
+function drawLanes(n) {
+  const box = document.getElementById('lanes');
+  box.innerHTML = '';
+  PLANS[n].lanes.forEach((jobs, i) => {
+    const lane = document.createElement('div');
+    lane.className = 'lane';
+    lane.innerHTML = '<span>Helper ' + (i + 1) + '</span><div class="road"></div>';
+    jobs.forEach(([kind, from, long]) => {
+      const job = document.createElement('div');
+      job.className = 'job ' + kind;
+      job.style.left = (from / 9) * 100 + '%';
+      job.style.width = (long / 9) * 100 + '%';
+      job.textContent = long + ' min';
+      lane.lastChild.appendChild(job);
+    });
+    box.appendChild(lane);
+  });
+  document.getElementById('laneSay').textContent = PLANS[n].say;
+}
+document.querySelectorAll('#crew button').forEach((b) => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#crew button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    drawLanes(b.dataset.n);
+  });
+});
+drawLanes(1);
+
+/* ---------- ask a person, or not? ---------- */
+const CASES = [
+  ['Fold the blanket again.', true, 'It is easy to undo, and nobody is hurt.'],
+  ['Buy a new tent.', false, 'It costs money, so a person must say yes.'],
+  ['Put Ada’s address on a sign.', false, 'Where Ada lives is private.'],
+  ['Write the packing list again, in a new order.', true, 'Nothing is lost, and you can change it back.'],
+  ['Pick wild berries for lunch.', false, 'Some berries can make you ill.'],
+];
+CASES.forEach(([text, alone, why]) => {
+  const card = document.createElement('div');
+  card.className = 'sortcase';
+  card.innerHTML = '<p></p><div class="pickrow"></div><div class="fb"></div>';
+  card.firstChild.textContent = text;
+  const fb = card.lastChild;
+  [['🤖 The team can do it', true], ['🧑 Ask a person', false]].forEach(([label, value]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      const right = value === alone;
+      b.className = right ? 'good' : 'bad';
+      fb.className = 'fb show ' + (right ? 'yay' : 'nope');
+      fb.textContent = right ? '⭐ Yes! ' + why : '🤔 Try the four questions in the rule again.';
+      if (right) {
+        card.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+        });
+      }
+    });
+    card.querySelector('.pickrow').appendChild(b);
+  });
+  document.getElementById('sorts').appendChild(card);
+});
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+  {
+    q: 'One robot fills the watering can. One robot waters the plants. Who goes first?',
+    o: ['the robot that waters', 'both at the same time', 'the robot that fills the can'],
+    a: 2,
+    yes: 'Yes! The can must be full first.',
+    no: 'You can’t water plants with an empty can.',
+  },
+  {
+    q: 'Mia asks for 2 blue hats. The first note says 2 blue hats. The second note says 2 red hats. The third note says 2 red hats. Where did it go wrong?',
+    o: ['the first note', 'the second note', 'the third note'],
+    a: 1,
+    yes: 'Yes! Blue changed to red in the second note.',
+    no: 'Find the first note that says red.',
+  },
+  {
+    q: 'A note says: the window is shut. What is the best way to check?',
+    o: ['look at the window', 'read the note again', 'ask who wrote the note'],
+    a: 0,
+    yes: 'Yes! Look at the real thing.',
+    no: 'That gives you the same words again. What could you look at?',
+  },
+  {
+    stage: 2,
+    q: 'Is a bigger team always faster?',
+    o: ['yes, always', 'no, some jobs must wait', 'no, robots get tired'],
+    a: 1,
+    yes: 'Yes! A new helper can’t start a job that has to wait.',
+    no: 'Think of the apples. Could a third helper pack them before they were clean?',
+  },
+  {
+    q: 'The robots want to give away Mia’s old bike. What should they do?',
+    o: ['let the robots vote', 'give it away today', 'ask Mia first'],
+    a: 2,
+    yes: 'Yes! It is Mia’s bike, and she may not get it back.',
+    no: 'Whose bike is it? Can they get it back later?',
+  },
+];
+let score = 0;
+QUIZ.forEach((item) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'q step show';
+  if (item.stage) {
+    wrap.dataset.stage = item.stage;
+  }
+  wrap.innerHTML = '<h3 class="qq"><span class="no"></span> <span></span></h3><div class="opts"></div><div class="fb"></div>';
+  wrap.querySelector('.qq span:last-child').textContent = item.q;
+  const fb = wrap.lastChild;
+  let tries = 0;
+  item.o.forEach((text, j) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.textContent = text;
+    b.addEventListener('click', () => {
+      const right = j === item.a;
+      tries += 1;
+      b.classList.add(right ? 'correct' : 'wrong');
+      b.disabled = true;
+      fb.className = 'fb show ' + (right ? 'yay' : 'nope');
+      fb.textContent = right ? '⭐ ' + item.yes : '🤔 ' + item.no;
+      if (right) {
+        wrap.querySelectorAll('.opt').forEach((x) => {
+          x.disabled = true;
+        });
+        if (tries === 1) {
+          score += 1;
+          document.getElementById('quizScore').textContent = score;
+        }
+      }
+    });
+    wrap.querySelector('.opts').appendChild(b);
+  });
+  document.getElementById('quiz').appendChild(wrap);
+});
+
+/* ---------- Stage 1 or Stage 2 ---------- */
+function chooseStage(n) {
+  document.querySelectorAll('.stagepick button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.stage === String(n)));
+  });
+  document.querySelectorAll('.more, .q[data-stage]').forEach((el) => {
+    el.hidden = Number(el.dataset.stage) > n;
+  });
+  const shown = [...document.querySelectorAll('#quiz .q')].filter((q) => !q.hidden);
+  shown.forEach((q, i) => {
+    q.querySelector('.no').textContent = i + 1 + '.';
+  });
+  document.getElementById('quizTotal').textContent = shown.length;
+}
+document.querySelectorAll('.stagepick button').forEach((b) => {
+  b.addEventListener('click', () => chooseStage(Number(b.dataset.stage)));
+});
+chooseStage(new URLSearchParams(location.search).get('stage') === '2' ? 2 : 1);
+</script>
+</body>
+</html>

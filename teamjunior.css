@@ -1,0 +1,93 @@
+/* Junior explainer: AI agents working together. Loaded after agentjunior.css. */
+section.card{scroll-margin-top:84px}
+.lessontag{background:#5B3FC4;color:#fff}
+.lessontag.s2{background:#0B6B57}
+.lessontag.s3{background:#B02A42}
+.lessontag.s4{background:#1F4FC0}
+.lessontag.s5{background:#8A4B00;color:#fff}
+.lessontag.s7{background:#A2326A}
+nav a .nb{background:#5B3FC4;color:#fff}
+.hero .tag{color:#173F87}
+.hero .teamart{width:clamp(180px,30vw,300px);height:auto;border-radius:26px;display:block}
+.bigline{font-size:clamp(18px,2.2vw,21px);font-weight:700;line-height:1.45;margin-bottom:10px}
+.askline{font-family:var(--display);font-weight:700;font-size:clamp(18px,2.2vw,21px);margin:16px 0 12px}
+
+.duo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center;margin:14px 0}
+.duo>img,.trio img{width:100%;height:auto;border-radius:20px;display:block;border:2px solid var(--line)}
+.who{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+.who li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:#fffdf8;font-weight:700;font-size:17px}
+.who b{color:#5B3FC4}
+
+.ijx .picopts .choice img{width:100%;max-width:190px;height:auto;border-radius:14px}
+.ijx .picopts .choice{justify-content:flex-start}
+.ijx .picopts .choice:disabled{cursor:default}
+.ijx .picopts.words .choice{justify-content:center;min-height:74px;padding:12px 10px}
+.fb{border-radius:14px;padding:12px 14px;font-size:17px}
+.fb.show.yay{background:#E9F7F0;color:#135A39}
+.fb.show.nope{background:#FDEEE6;color:#8A2F10}
+
+.ijx .picopts.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+.ijx .picopts.two .choice img{max-width:220px}
+[hidden]{display:none!important}
+.q.step{display:block;opacity:1;transform:none}
+.q .qq{font-size:18px;line-height:1.4}
+.ijx .q .opt{font-size:17px;min-height:46px}
+
+/* Stage 1 or Stage 2 */
+.stagepick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800;font-size:17px;position:relative;z-index:1}
+.stagepick button{font:inherit;min-height:46px;padding:9px 22px;border-radius:999px;border:2px solid #5B3FC4;background:#fff;color:#5B3FC4;cursor:pointer}
+.stagepick button[aria-pressed="true"]{background:#5B3FC4;color:#fff}
+
+/* the Stage 2 step that follows an idea */
+section.more{background:#F3F6FF;border-color:#C9D5FA;margin-top:-14px}
+.lessontag.go{background:#173F87}
+section.more p{font-size:16.5px}
+
+/* note chain */
+.said{display:inline-block;background:#fff;border:2px solid #C9BFF2;border-radius:16px;padding:10px 16px;font-weight:800;font-size:18px}
+.ijx .picopts .choice .paper{display:block;background:#FFF6D9;border:2px solid #E9CF86;border-radius:10px;padding:10px 12px;font-size:18px;margin-bottom:6px;width:100%}
+
+/* time bars */
+.lanes{display:grid;gap:10px;margin:14px 0}
+.lane{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;font-weight:700}
+.lane .road{position:relative;height:46px;border-radius:12px;background:#fff;border:2px solid #C9D5FA;overflow:hidden}
+.lane .job{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;white-space:nowrap;border-right:2px solid #fff}
+.job.wash{background:#1F4FC0}
+.job.pack{background:#B02A42}
+.job.rug{background:#0B6B57}
+.lane .rest{position:absolute;inset:0;display:flex;align-items:center;padding-left:12px;color:#4F536C;font-size:15px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0 0 6px;padding:0;font-weight:700}
+.keys i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.result{font-weight:800;font-size:18px;margin:8px 0 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pickrow button{font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:9px 18px;border-radius:999px;border:2px solid #8EA3EA;background:#fff;color:#173F87;cursor:pointer}
+.pickrow button[aria-pressed="true"]{background:#173F87;border-color:#173F87;color:#fff}
+
+/* four jobs and sorting */
+.jobs{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jobs li{background:#fff;border:2px solid #C9D5FA;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16.5px}
+.sortcase{background:#fff;border:2px solid #C9D5FA;border-radius:16px;padding:14px 16px;margin-top:12px}
+.sortcase>p{font-weight:800;margin:0}
+.sortcase .pickrow{margin:10px 0 0}
+.sortcase .pickrow .good{background:#135A39;border-color:#135A39;color:#fff}
+.sortcase .pickrow .bad{background:#FDEEE6;border-color:#C2552B;color:#8A2F10}
+.sortcase .pickrow button:disabled{cursor:default}
+
+.rules{list-style:none;counter-reset:r;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules li{counter-increment:r;background:#FFF8EC;border:2px solid #F0D9A6;border-radius:18px;padding:16px 16px 16px 60px;position:relative;font-weight:700;font-size:17px}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:11px;background:#8A4B00;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display)}
+.teamgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.teamgo a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;background:#5B3FC4;border:2px solid #5B3FC4}
+.teamgo a.plain{background:#fff;color:#5B3FC4}
+
+@media (max-width:640px){
+  .duo{grid-template-columns:1fr}
+  .duo>img{max-width:340px;margin:0 auto}
+  .hero .teamart{margin:0 auto}
+  .jobs,.rules{grid-template-columns:1fr}
+  .stagepick{justify-content:center}
+  .ijx .picopts.words{grid-template-columns:1fr}
+  .ijx .picopts.words .choice{min-height:56px}
+  .lane{grid-template-columns:74px minmax(0,1fr);font-size:14.5px}
+}
+.wrap>header a{display:inline-flex;align-items:center;min-height:36px}
