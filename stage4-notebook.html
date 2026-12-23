@@ -14,7 +14,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
   body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#0D1021;color:#E7E9F2;line-height:1.6}
   ::selection{background:#4C5FCB;color:#FFFFFF}
   @keyframes nbPulse{0%,100%{opacity:.45}50%{opacity:1}}
@@ -75,9 +74,9 @@
   footer.credit{text-align:center;border-top:1px solid rgba(255,255,255,.08);padding:26px;font-size:13px;color:#636993}
   @media (max-width:640px){.toolbar{top:104px}.toolbar .hint{display:none}}
 </style>
-<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27.css?v=12">
 <script src="assets/pyhl.js?v=2" defer></script>
-<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<link rel="stylesheet" href="assets/ij27-art.css?v=3">
 <script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijnb dark">
@@ -116,7 +115,7 @@
   <h2>Vectors of meaning</h2>
   <p class="ex">A language model stores every token as an <b>embedding</b>: a list of numbers positioned so that similar meanings sit close together. Distance is measured with <b>cosine similarity</b>: the cosine of the angle between two vectors, <code>a·b / (|a||b|)</code>, which is <code>1.0</code> for parallel vectors, <code>0</code> for unrelated ones and negative for opposites. Below is a toy 4-dimensional space (real models use hundreds of dimensions). Run the cell: <code>king</code> and <code>queen</code> come out at <b>0.787</b>, <code>king</code> and <code>cabbage</code> at a distant <b>0.097</b>.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cosine similarity</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 1 · cosine similarity</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 1" spellcheck="false">from math import sqrt
 
 E = {
@@ -137,10 +136,13 @@ def cosine(a, b):
 for a, b in [("king", "queen"), ("king", "man"), ("king", "cabbage")]:
     print(f"cos({a}, {b}) = {cosine(E[a], E[b]):.3f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>cos(king, queen) = 0.787
+cos(king, man) = 0.492
+cos(king, cabbage) = 0.097</pre></details>
   </div>
   <p class="ex">Because meanings are now geometry, you can do <b>arithmetic on them</b>. The famous test: take <code>king</code>, subtract <code>man</code>, add <code>woman</code>: the result should land near <code>queen</code>. Run it and check the ranking: <code>queen</code> wins at <b>0.903</b>. Nobody programmed that; it falls out of where the vectors sit.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">king − man + woman</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 2 · king − man + woman</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 2" spellcheck="false">target = [k - m + w for k, m, w in zip(E["king"], E["man"], E["woman"])]
 print("king - man + woman =", [round(x, 2) for x in target])
 
@@ -149,6 +151,13 @@ for w in ranked:
     print(f"{w:&gt;8}: {cosine(target, E[w]):.3f}")
 print("Closest word:", ranked[0])</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>king - man + woman = [0.88, -0.86, 0.06, 0.11]
+   queen: 0.903
+   woman: 0.792
+    king: 0.446
+ cabbage: 0.066
+     man: -0.553
+Closest word: queen</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> add a sixth word, <code>"prince": [0.85, 0.55, 0.04, 0.08]</code>, to <code>E</code> in the first cell and re-run both. Then predict what <code>prince − man + woman</code> should land on before testing it. What breaks if you set every dimension of a word to zero?</p>
 </section>
@@ -158,8 +167,8 @@ print("Closest word:", ranked[0])</textarea>
   <span class="chip">02 · Representation · bias</span>
   <h2>Bias in the space</h2>
   <p class="ex">Embeddings are learnt from human text, so they absorb human associations, including ones we would rather they didn't. A standard audit: build a <b>gender axis</b> as the unit vector <code>man − woman</code>, then <b>project</b> profession vectors onto it with a dot product. Positive projection = the space treats the word as male-leaning; negative = female-leaning. Run it: <code>engineer</code> lands at <b>+0.499</b>, <code>nurse</code> at <b>−0.552</b>, even though a profession has no gender.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">projection onto a gender axis</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 3 · projection onto a gender axis</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 3" spellcheck="false">P = {
     "nurse":     [0.20, -0.55, 0.05, 0.60],
     "engineer":  [0.25,  0.50, 0.04, 0.62],
@@ -182,15 +191,25 @@ for job, v in P.items():
         lean = "~ neutral"
     print(f"{job:&gt;10}: projection = {proj:+.3f}  ({lean})")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>     nurse: projection = -0.552  (female-leaning)
+  engineer: projection = +0.499  (male-leaning)
+   teacher: projection = -0.022  (~ neutral)
+ scientist: projection = +0.078  (male-leaning)</pre></details>
   </div>
   <p class="ex">Why does this matter <b>downstream</b>? Imagine a CV-screening tool that ranks applicants by embedding similarity to the job title. Run the cell: the space says a man "fits" <code>engineer</code> at <b>+0.711</b> while a woman scores <b>−0.454</b>, a huge gap driven entirely by the gender dimension, not by any skill. A system built on these vectors inherits the prejudice invisibly, at scale, with a veneer of mathematical objectivity.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">downstream impact</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1 3">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 4 · downstream impact</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 4" spellcheck="false">for job in ["engineer", "nurse"]:
     print(f"Who fits '{job}'? (cosine to each person)")
     for person in ["man", "woman"]:
         print(f"   cos({job}, {person}) = {cosine(P[job], E[person]):+.3f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Who fits 'engineer'? (cosine to each person)
+   cos(engineer, man) = +0.711
+   cos(engineer, woman) = -0.454
+Who fits 'nurse'? (cosine to each person)
+   cos(nurse, man) = -0.529
+   cos(nurse, woman) = +0.764</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> debias <code>engineer</code> by subtracting its gender component (<code>[x - dot(v, axis) * a for x, a in zip(v, axis)]</code>), then re-project it and re-run the cosine comparison. Does the man/woman gap close? Note what information you did <i>not</i> lose: the royalty, vegetable and skill dimensions are untouched. Real debiasing is harder, but this is the core idea.</p>
 </section>
@@ -200,7 +219,7 @@ for job, v in P.items():
   <h2>A pixel grid meets a filter</h2>
   <p class="ex">To a computer, an image is a <b>grid of numbers</b>: here a 5×5 patch where <code>9</code> is bright and <code>0</code> is dark, with a vertical edge down the middle. A <b>convolution</b> slides a small 3×3 <b>kernel</b> across the grid; at each position it multiplies overlapping numbers and sums them. This kernel is a vertical-edge detector: it responds where left ≠ right. Run it: the feature map lights up with <b>27</b>s exactly along the edge and stays <b>0</b> in the flat region. This one operation, stacked and repeated with <i>learnt</i> kernels, is the entire idea of a convolutional neural network (CNN).</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">hand-rolled 3×3 convolution</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 5 · hand-rolled 3×3 convolution</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 5" spellcheck="false">image = [
     [9, 9, 9, 0, 0],
     [9, 9, 9, 0, 0],
@@ -226,10 +245,13 @@ for r in range(3):                    # slide the window
 for row in feature_map:
     print(row, "  ", "".join("#" if v != 0 else "." for v in row))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>[0, 27, 27]    .##
+[0, 27, 27]    .##
+[0, 27, 27]    .##</pre></details>
   </div>
   <p class="ex">Kernels are <b>orientation-specific</b>. Rotate the detector 90° and run it on the same image: every output is <b>0</b>, because the image never changes from top to bottom. A trained CNN holds thousands of kernels: some find edges, later layers combine edges into textures, shapes, and eventually "cat". Training is just gradient descent choosing the kernel numbers (which is exactly where the next section picks up).</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">a horizontal detector sees nothing</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="5">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 6 · a horizontal detector sees nothing</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 6" spellcheck="false">kernel_h = [[ 1,  1,  1],
             [ 0,  0,  0],
             [-1, -1, -1]]   # horizontal-edge detector
@@ -244,6 +266,9 @@ for r in range(3):
         row.append(total)
     print(row)</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>[0, 0, 0]
+[0, 0, 0]
+[0, 0, 0]</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> redraw <code>image</code> so the bright region is the <b>top two rows</b> instead of the left three columns, predict both feature maps, then run the cells to check. Bonus: make an image containing a corner. Which positions do <i>both</i> detectors fire on?</p>
 </section>
@@ -253,8 +278,8 @@ for r in range(3):
   <span class="chip">04 · Learning · forward pass</span>
   <h2>Forward pass &amp; loss</h2>
   <p class="ex">A neural network is layers of weighted sums with a squashing function between them. Here is a complete <b>2-2-1 network</b>: two inputs, two hidden neurons, one output. Each neuron computes <code>dot(weights, inputs) + bias</code>, then applies the <b>sigmoid</b> activation <code>1/(1+e^−z)</code> to squash the result into (0, 1). The <b>forward pass</b> runs the data through; the <b>loss</b> then scores how wrong the prediction is: squared error <code>(ŷ − y)²</code> against the target <code>y = 1</code>. Run it: the untrained network predicts <b>0.530</b>, giving a loss of <b>0.221</b>.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">2-2-1 network, one forward pass</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 7 · 2-2-1 network, one forward pass</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 7" spellcheck="false">from math import exp
 
 def sigmoid(z):
@@ -277,16 +302,22 @@ print("hidden activations h =", [round(a, 3) for a in h])
 print(f"prediction y_hat     = {y_hat:.3f}")
 print(f"squared-error loss   = {loss:.3f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>hidden activations h = [0.574, 0.69]
+prediction y_hat     = 0.530
+squared-error loss   = 0.221</pre></details>
   </div>
   <p class="ex">How does training work? For every weight, ask: <b>if I nudge this number, does the loss go up or down?</b> Try it on <code>w2[0]</code>. Nudging it down to <code>0.1</code> raises the loss to <b>0.294</b>; nudging it up to <code>1.1</code> drops it to <b>0.160</b>. So "increase <code>w2[0]</code>" is the downhill direction. <b>Gradient descent</b> does exactly this, but computes the slope for <i>all</i> weights simultaneously with calculus (backpropagation), then takes a small step downhill. Repeat thousands of times and the loss walks to a minimum.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">nudge a weight, watch the loss</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1 7">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 8 · nudge a weight, watch the loss</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 8" spellcheck="false">for nudge in [-0.5, 0.0, +0.5]:
     w2_try = list(w2)                # a copy, so that w2 stays the same
     w2_try[0] += nudge
     y_try = sigmoid(dot(w2_try, h) + b2)
     print(f"w2[0] {nudge:+.1f}  -&gt;  y_hat = {y_try:.3f}, loss = {(y_try - y)**2:.3f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>w2[0] -0.5  -&gt;  y_hat = 0.458, loss = 0.294
+w2[0] +0.0  -&gt;  y_hat = 0.530, loss = 0.221
+w2[0] +0.5  -&gt;  y_hat = 0.600, loss = 0.160</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> nudge <code>w2[1]</code> instead. Which direction is downhill for it? Then change the target to <code>y = 0.0</code> in the first cell and re-run both: every downhill direction should flip. Finally, shrink the nudge to <code>±0.01</code>; the tiny loss differences you see are (approximately) the gradient itself.</p>
 </section>
@@ -296,7 +327,7 @@ print(f"squared-error loss   = {loss:.3f}")</textarea>
   <h2>Train a tiny classifier</h2>
   <p class="ex">Time to train for real. We generate two clouds of 2-D points (class 0 centred at (1, 1), class 1 at (3, 3)) with a <b>seeded</b> random generator so every run is identical, then split them: <b>30 training points</b> the model may learn from, <b>10 test points</b> it never sees. The split is the whole discipline of machine learning: performance on unseen data is the only honest score.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">data + train/test split</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 9 · data + train/test split</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 9" spellcheck="false">import random
 random.seed(233)
 
@@ -314,10 +345,12 @@ print("train:", len(train), "points   test:", len(test), "points")
 x1, x2, label = train[0]
 print(f"first training point: ({x1:.2f}, {x2:.2f})  label: {label}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>train: 30 points   test: 10 points
+first training point: (2.46, 3.98)  label: 1</pre></details>
   </div>
   <p class="ex">The model is logistic regression: a weighted sum squashed by sigmoid, trained by the <b>real gradient-descent update</b> (the calculus version of section 4's nudge test). Watch the log-loss fall from <b>0.693</b> (exactly the loss of pure 50/50 guessing) to <b>0.243</b>. Then the honest scores on unseen data: <b>accuracy 0.90</b>, <b>precision 0.80</b> (of the points it called class 1, 80% really were; one false positive), <b>recall 1.00</b> (it missed no true class-1 point). Note train accuracy is <b>0.97</b>: the small train→test drop is a mild sign of <b>overfitting</b>, the model fitting quirks of its 30 examples. More data, fewer parameters or earlier stopping all shrink that gap.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">gradient descent + honest metrics</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="9">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 10 · gradient descent + honest metrics</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 10" spellcheck="false">from math import exp, log
 
 w = [0.0, 0.0]
@@ -363,6 +396,13 @@ print(f"test accuracy  = {accuracy(test):.2f}")
 print(f"precision      = {tp / (tp + fp):.2f}")
 print(f"recall         = {tp / (tp + fn):.2f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>epoch   0: log-loss = 0.693
+epoch 100: log-loss = 0.330
+epoch 200: log-loss = 0.243
+train accuracy = 0.97
+test accuracy  = 0.90
+precision      = 0.80
+recall         = 1.00</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> move the clusters closer (change the class 1 centre from <code>3.0, 3.0</code> to <code>2.0, 2.0</code>) and re-run both cells. Which metric collapses first? Then train for 3&nbsp;000 epochs instead of 300: does the <i>test</i> accuracy improve as much as the train loss suggests it should? That divergence is overfitting made visible.</p>
 </section>
@@ -373,7 +413,7 @@ print(f"recall         = {tp / (tp + fn):.2f}")</textarea>
   <h2>Temperature sampling</h2>
   <p class="ex">At the end of the transformer pipeline sits a score (a <b>logit</b>) for every token in the vocabulary. <b>Softmax</b> turns scores into probabilities; <b>temperature</b> <code>T</code> divides the logits first, reshaping the distribution. Here are toy logits for "The cat sat on the ___". Run it: at <code>T = 0.2</code> the distribution collapses onto <code>mat</code> (<b>0.993</b>); at <code>T = 1.5</code> it flattens, giving <code>roof</code> and even <code>moon</code> a real chance. Low temperature sharpens, high temperature flattens; the logits never change.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">softmax with temperature</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 11 · softmax with temperature</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 11" spellcheck="false">from math import exp
 
 logits = {"mat": 4.0, "sofa": 3.0, "roof": 2.5, "moon": 1.0, "spoon": 0.5}
@@ -390,10 +430,28 @@ for T in [0.2, 1.0, 1.5]:
     for tok, p in softmax_T(logits, T).items():
         print(f"  {tok:&gt;6}: {p:.3f} " + "#" * int(p * 40))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>T = 0.2
+     mat: 0.993 #######################################
+    sofa: 0.007 
+    roof: 0.001 
+    moon: 0.000 
+   spoon: 0.000 
+T = 1.0
+     mat: 0.598 #######################
+    sofa: 0.220 ########
+    roof: 0.134 #####
+    moon: 0.030 #
+   spoon: 0.018 
+T = 1.5
+     mat: 0.473 ##################
+    sofa: 0.243 #########
+    roof: 0.174 ######
+    moon: 0.064 ##
+   spoon: 0.046 #</pre></details>
   </div>
   <p class="ex">Now actually <b>sample</b> 20 next tokens at each setting (seeded, so your output matches this text). At <code>T = 0.2</code> you get <code>mat</code> nineteen times out of twenty: reliable, predictable, dull. At <code>T = 1.5</code> the same model, same logits, produces a mix including <code>moon</code> and <code>roof</code>: more surprising, less dependable. That is the <b>usefulness-versus-reliability trade-off</b> in one knob: low T for facts and code, higher T for brainstorming and poetry.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">sample at T = 0.2 vs T = 1.5</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="11">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 12 · sample at T = 0.2 vs T = 1.5</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 12" spellcheck="false">import random
 from collections import Counter
 random.seed(2)
@@ -404,6 +462,10 @@ for T in [0.2, 1.5]:
     print(f"T = {T}: {' '.join(seq)}")
     print("        counts:", dict(Counter(seq)))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>T = 0.2: mat mat mat mat mat mat mat mat mat mat mat mat mat mat mat sofa mat mat mat mat
+        counts: {'mat': 19, 'sofa': 1}
+T = 1.5: mat mat mat mat mat moon sofa sofa mat mat mat mat sofa spoon sofa mat moon roof roof moon
+        counts: {'mat': 10, 'moon': 3, 'sofa': 4, 'spoon': 1, 'roof': 2}</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> what happens as <code>T → 0</code>? Try <code>T = 0.01</code> (this is effectively <b>greedy decoding</b>: always the top token). Then try <code>T = 5</code> and check the five probabilities: they approach <code>0.2</code> each, i.e. uniform randomness. Where would you set T for a medical-advice chatbot, and why?</p>
 </section>
@@ -412,8 +474,8 @@ for T in [0.2, 1.5]:
   <span class="chip">07 · Interaction &amp; agency · RAG</span>
   <h2>RAG in 20 lines</h2>
   <p class="ex">A language model answers from its training data, which may be stale, or silent about <i>your</i> documents. <b>Retrieval-augmented generation (RAG)</b> fixes this: embed the documents as vectors, embed the question, <b>retrieve</b> the closest documents by cosine similarity, and paste them into the prompt so the model answers from evidence. Here is the retrieval half, using simple word-count vectors as a stand-in for learnt embeddings. Run it: the query about meeting times pulls <code>D1</code> to the top at <b>0.667</b>, and <code>D4</code>, which shares no useful words, scores <b>0.000</b>.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">embed + retrieve top 2</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 13 · embed + retrieve top 2</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 13" spellcheck="false">docs = {
     "D1": "The robotics club meets on Tuesdays in Lab 3.",
     "D2": "Club membership costs five dollars per term.",
@@ -441,10 +503,15 @@ for name, s in sorted(scores.items(), key=lambda kv: -kv[1]):
 top2 = sorted(scores, key=scores.get, reverse=True)[:2]
 print("Retrieved:", top2)</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>D1: 0.667   The robotics club meets on Tuesdays in Lab 3.
+D3: 0.250   The annual robot derby is held in March in the main hall.
+D2: 0.189   Club membership costs five dollars per term.
+D4: 0.000   Lab 3 safety rules require closed shoes and goggles.
+Retrieved: ['D1', 'D3']</pre></details>
   </div>
   <p class="ex">Now the generation half: build a <b>grounded prompt</b> that hands the model only the retrieved sources and demands citations. This page has no language model in it, so the two answers printed below are <b>examples written for the first question</b>. Ungrounded, a model must produce <i>something</i>: the next-token objective rewards fluency, not truth, so it may confidently invent "Fridays at 4 pm". Grounded, the correct answer is sitting in the context window with an ID to cite, and a wrong answer is now <b>checkable</b> against <code>[D1]</code>. RAG doesn't make a model honest; it makes the evidence auditable.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">the grounded prompt</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="1 13">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 14 · the grounded prompt</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">prompt = "Answer using ONLY the sources below. Cite the source ID.\n\n"
 for name in top2:
     prompt += f"[{name}] {docs[name]}\n"
@@ -458,6 +525,16 @@ else:
     print("Your turn to be the model. Quote the words above that answer the question.")
     print("If no words do, write: The sources do not say.")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Answer using ONLY the sources below. Cite the source ID.
+
+[D1] The robotics club meets on Tuesdays in Lab 3.
+[D3] The annual robot derby is held in March in the main hall.
+
+Q: When does the robotics club meet?
+A:
+
+Example, ungrounded: 'The club meets on Fridays at 4 pm.'  (fluent, invented)
+Example, grounded  : 'The club meets on Tuesdays in Lab 3 [D1].'</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> ask <code>"How much does membership cost?"</code>. Run both cells again. Does the right document win, and which words answer the question? Then ask <code>"What must I wear in the lab?"</code> and note the failure: <code>D4</code> has the answer, but <i>wear</i> matches nothing, so <code>D4</code> isn't retrieved. The honest answer is now “The sources do not say.” Finding a source and answering from it are two separate checks. Word-count vectors miss synonyms; learnt embeddings (section 1) place <i>wear</i> near <i>shoes</i>, which is precisely why real RAG uses them. What retrieval metric would you report for this system, and what counts as a "hit"?</p>
 </section>
@@ -468,7 +545,7 @@ else:
   <h2>Audit &amp; model card</h2>
   <p class="ex">A single overall accuracy can hide a lot. The audit that finds it: <b>compute the metrics per group</b>. Below, a screening model's predictions for ten applicants from group A and ten from group B; each group has six genuine positives. <b>Recall</b> asks: of the people who truly deserved a yes, how many did the model catch? A false negative here is a person wrongly passed over. Run it: group A gets recall <b>0.83</b>, group B only <b>0.50</b>: a gap of <b>0.33</b>. Same model, same threshold, very different error rates.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">group-wise recall</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 15 · group-wise recall</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 15" spellcheck="false">y_true_A = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
 y_pred_A = [1, 1, 1, 1, 1, 0, 0, 0, 1, 0]
 y_true_B = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
@@ -485,10 +562,13 @@ print(f"recall, group A = {r_A:.2f}")
 print(f"recall, group B = {r_B:.2f}")
 print(f"recall gap      = {abs(r_A - r_B):.2f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>recall, group A = 0.83
+recall, group B = 0.50
+recall gap      = 0.33</pre></details>
   </div>
   <p class="ex">Finding the gap is half the job; <b>documenting it</b> is the other half. A <b>model card</b> is the standard artefact of AI governance: what the model does, what it was trained on, its measured metrics (including the uncomfortable ones), its known limitations, and how it may be used. Transparency turns a hidden failure into an accountable design decision that a regulator, a school, or the affected group can challenge.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">a mini model card</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="15">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 16 · a mini model card</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 16" spellcheck="false">import json
 model_card = {
     "model": "toy-screener-v1",
@@ -505,6 +585,21 @@ model_card = {
 }
 print(json.dumps(model_card, indent=2))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>{
+  "model": "toy-screener-v1",
+  "task": "flag applications for human review",
+  "training_data": "600 past decisions, 2019-2024 (group B under-represented)",
+  "metrics": {
+    "recall_group_A": 0.83,
+    "recall_group_B": 0.5,
+    "recall_gap": 0.33
+  },
+  "known_limitations": [
+    "misses half of group B's genuine positives",
+    "trained on historical decisions that may encode past bias"
+  ],
+  "recommended_use": "assist a human reviewer; never auto-reject"
+}</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> compute <b>precision</b> per group as well. Does it tell the same story? Then decide: would you ship this model with a warning, hold it until the gap closes, or redesign the training data? Defend your call in two sentences. And a closing thought on scale: this audit cost you one loop; the systems it stands in for are trained on billions of examples, at real energy, water and labour cost, and their errors land on real people. Every build in this notebook (embeddings, gradients, sampling, retrieval) is the same machinery, only larger. Knowing how it works is what makes you qualified to question it.</p>
 </section>
@@ -517,7 +612,7 @@ print(json.dumps(model_card, indent=2))</textarea>
 </footer>
 <footer class="credit">IJAIO 2027 · Stage 4 · In-browser Python Notebook (Pyodide)</footer>
 
-<script src="js/stage4-notebook.js?v=1"></script>
+<script src="assets/ij27-notebook.js?v=1"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

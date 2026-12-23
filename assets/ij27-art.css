@@ -66,6 +66,15 @@
 .ijx.ijada .arrow,.ijx.ijada .page a{color:#4353B8}
 .ijx.ijnb .pill.solid,.ijx.ijnb .cell button,.ijx.ijnb .runall{background:var(--deep,#0B6F5B)}
 .ijx.ijnb .cellbar .spacer{color:#A9B0D0}
+/* the notebooks are long, so links to a build jump straight there */
+html:has(.ijnb){scroll-behavior:auto}
+.ijx.ijnb .nb-sec{scroll-margin-top:140px}
+@media (max-width:640px),(max-height:500px){.ijx.ijnb .nb-sec{scroll-margin-top:76px}}
+.ijx.ijnb pre.out .sys{color:#A9B0D0}
+.ijx.ijnb .printed{color:#DCE0F5;border-top:1px solid rgba(128,138,190,.35);font-size:14px}
+.ijx.ijnb .printed summary{cursor:pointer;padding:10px 16px;min-height:44px;font-weight:600}
+.ijx.ijnb .printed summary:focus-visible{outline:3px solid currentColor;outline-offset:-4px;border-radius:10px}
+.ijx.ijnb .printed pre{margin:0;padding:0 16px 14px;font:12.8px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .ijx.ijnb.dark .credit,.ijx.ijnb.dark .hint{color:#A9B0D0}
 /* wide tables scroll inside their own box on a phone */
 @media (max-width:640px){.ijx.ijstory .evtable,.ijx.ijstory .mtx{display:block;overflow-x:auto;max-width:100%}}

@@ -12,7 +12,7 @@
 <meta name="description" content="IJAIO 2027 Stage 4 syllabus (Grades 9–10): learning outcomes, assessment format and practice.">
 <meta name="theme-color" content="#FBF8F3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27.css?v=12">
 <style>
 .sh{position:relative;padding:clamp(30px,5vw,64px) 0 0;overflow:hidden}
 .sh .glow1{position:absolute;width:680px;height:680px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,var(--accs) 0%,rgba(255,255,255,0) 70%)}
@@ -134,12 +134,37 @@
 .more > small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
 .more a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1)}
 .more a:hover{background:var(--accs);color:var(--accd)}
+.sh .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.route li{display:grid;grid-template-columns:56px minmax(0,1.25fr) minmax(0,1fr);gap:8px 22px;align-items:center;padding:20px 24px}
+.route .no{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:23px;color:#fff;background:linear-gradient(135deg,var(--ga),var(--gb))}
+.route small{font-size:13px;font-weight:700;color:var(--accd)}
+.route h3{font-size:20px;letter-spacing:-.02em;margin:1px 0 4px;line-height:1.25}
+.route h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--acc)}
+.route h3 a:hover{color:var(--accd)}
+.route p{margin:0;color:var(--ink-2);font-size:15.5px}
+.route .do{background:var(--accs);border-radius:16px;padding:14px 18px}
+.route .do small{display:block}
+.route .do p{color:var(--ink)}
+.route p a,.warm p a{color:var(--accd);font-weight:600}
+.warm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px 34px;padding:24px;margin-bottom:12px}
+.warm h3,.ready h3{font-size:20px}
+.warm p{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.warm ol,.ready ul{margin:0;padding-left:22px;display:grid;gap:10px}
+.warm li::marker{font-weight:700;color:var(--accd)}
+.warm pre{margin:8px 0 0;padding:12px 16px;border-radius:14px;background:#14172B;color:#E7E9F2;font:14px/1.6 var(--mono);overflow-x:auto}
+.warm summary{cursor:pointer;font-weight:700;color:var(--accd);padding:10px 0;min-height:44px}
+.warm summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.ready{display:grid;grid-template-columns:minmax(0,1.6fr) auto;gap:18px 34px;align-items:center;padding:26px;margin-top:12px;box-shadow:0 0 0 2px var(--acc),var(--sh-2)}
+.ready ul{margin-top:10px}
+.ready p{margin:12px 0 0;color:var(--ink-2);font-size:15.5px}
+@media (max-width:860px){.route li{grid-template-columns:48px minmax(0,1fr);padding:18px;align-items:start}.route .no{width:44px;height:44px;border-radius:14px;font-size:20px}.route .do{grid-column:1/-1}.warm,.ready{grid-template-columns:minmax(0,1fr)}.ready .ij-btn{justify-self:start}}
 .pn-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(44px,6vw,72px)}
 </style>
 </head>
 <body class="ij st4">
 <header class="ij-top"><div class="wrap">
-  <a class="ij-mark" href="index.html" aria-label="IJAIO 2027 overview"><i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.1 5.6 5.9.4-4.6 3.8 1.5 5.8L12 14.9l-4.9 3.2 1.5-5.8L4 8.5l5.9-.4z" fill="#fff"/></svg></i><b>IJAIO</b><span>2027</span></a>
+  <a class="ij-mark" href="index.html" aria-label="IJAIO 2027 overview"><i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.1 5.6 5.9.4-4.6 3.8 1.5 5.8L12 14.9l-4.9 3.2 1.5-5.8L4 8.5l5.9-.4z" fill="#fff"/></svg></i><b>IJAIO</b> <span>2027</span></a>
   <nav class="ij-nav" aria-label="Site"><a href="index.html">Overview</a><a href="index.html#stages">Stages</a><a href="genaispiral.html">The spiral</a><a href="index.html#library">Library</a></nav>
   <div class="ij-stages"><small>Stage</small><a class="s1" href="stage1-syllabus.html" title="Stage 1 · Grades 1–3" aria-label="Stage 1">1</a><a class="s2" href="stage2-syllabus.html" title="Stage 2 · Grades 4–6" aria-label="Stage 2">2</a><a class="s3" href="stage3-syllabus.html" title="Stage 3 · Grades 7–8" aria-label="Stage 3">3</a><a class="s4 on" href="stage4-syllabus.html" title="Stage 4 · Grades 9–10" aria-label="Stage 4">4</a><a class="s5" href="stage5-syllabus.html" title="Stage 5 · Grades 11–12 &amp; pre-university" aria-label="Stage 5">5</a></div>
 </div></header>
@@ -152,6 +177,7 @@
       <div class="kick sgrad">Implement and evaluate</div>
       <p class="lede">Implementation and evaluation: how a transformer turns tokens into text, sampling and temperature, embeddings and bias, diffusion, and grounded agent and RAG design.</p>
       <div class="chips"><span class="ij-chip">Grades 9–10</span><span class="ij-chip">Ages 14–16</span><span class="ij-chip">5 pillars + 2027 focus · 28 outcomes</span></div>
+      <div class="cta"><a class="ij-btn dark" href="#start">Start here ↓</a><a class="ij-btn" href="#outcomes">Read the syllabus</a></div>
     </div>
     <div class="art" data-rv><img src="assets/stage4.jpg" alt="" width="720" height="720">
       <div class="badge"><b>4</b><span><strong>90 min · 100 marks</strong>Detailed syllabus</span></div></div>
@@ -163,7 +189,15 @@
   </div>
 </div></section>
 
-<section class="ij-sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap"><div class="three">
+<section class="ij-sec" id="start" style="padding-top:clamp(48px,6vw,80px);scroll-margin-top:40px"><div class="wrap">
+  <div class="ij-head"><span class="eyebrow"><i></i>New to Stage 4?</span><h2>Start <span class="sgrad">here</span></h2><p>A quick check, then five steps to your first questions. Stop after any step and come back later.</p></div>
+  <div class="ij-card warm" data-rv><div><h3>Check first</h3><p>If these are hard, start with Confusion-Matrix Builder in the <a href="stage4-lab.html">Stage 4 lab</a>.</p></div>
+    <div><ol><li>A model checks 12 applications, and 5 of them should get a yes. It says yes to 6, and 4 of those are right. How many does it miss?</li><li>Precision is the share of its yes answers that are right. Recall is the share of the real yes cases that it finds. What are they here?</li></ol><details><summary>Show the answers</summary><ol><li>1. It finds 4 of the 5.</li><li>Precision is 4 ÷ 6, about 0.67. Recall is 4 ÷ 5 = 0.80.</li></ol></details></div></div>
+  <ol class="route"><li class="ij-card" data-rv><span class="no" aria-hidden="true">1</span><div><small>Learn</small><h3><a href="basicssenior.html#g3">Steps 3 to 6: from a neuron to embeddings</a></h3><p>Look back at Steps 1 and 2 if a word is new. Steps 7 to 9 can wait.</p></div><div class="do"><small>Now you</small><p>Draw a network with two inputs and two hidden neurons. Run one input through it by hand.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">2</span><div><small>Try</small><h3><a href="stage4-lab.html">Stage 4 lab: Precision vs Recall</a></h3><p>Move the threshold until it meets the goal. Then tap Try another for a different goal.</p></div><div class="do"><small>Now you</small><p>Say who gains and who may be harmed when the threshold moves.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">3</span><div><small>Build</small><h3><a href="stage4-notebook.html#s8">Notebook, Build 8: audit and model card</a></h3><p>Work out each group’s recall by hand from the lists in cell 15. Then run it to check.</p></div><div class="do"><small>Now you</small><p>Work out each group’s precision too. The notebook doesn’t give that answer.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">4</span><div><small>Team</small><h3><a href="teamsenior.html?stage=4">AI agents working together</a></h3><p>See how mistakes travel between agents. Then do <a href="stage4-team-lab.html">“One agent or a team?”</a> in the Team Lab.</p></div><div class="do"><small>Now you</small><p>Describe a job where one agent is the better choice, and say why.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">5</span><div><small>Questions</small><h3><a href="stage4-problem-set-a.html">Set A, questions 1 to 3</a></h3><p>Use paper, and take about two minutes for each. Stop after question 3.</p></div><div class="do"><small>Now you</small><p>Keep your working. If an answer is wrong, find the step that went wrong.</p></div></li></ol>
+  <div class="ij-card ready" data-rv><div><h3>Ready for the whole paper?</h3><ul><li>Work out precision and recall from a small table, for two groups.</li><li>Run one input through a small network by hand.</li><li>Explain why the data used to choose a model can’t also give its final score.</li></ul><p>When you can do these with no help, do all of Set A. Keep Set B for another day, so that every question is new.</p></div><a class="ij-btn dark" href="stage4-problem-set-a.html">Open Set A →</a></div>
+</div></section>
+
+<section class="ij-sec"><div class="wrap"><div class="three">
   <div class="ij-card" data-rv><div class="ico">👥</div><h3>Who it’s for</h3><p>Students, teachers and coaches preparing for Stage 4 of IJAIO, including learners in equivalent applied and vocational pathways.</p></div>
   <div class="ij-card" data-rv><div class="ico">🎯</div><h3>What success looks like</h3><p>Learners explain end-to-end generative-AI systems, evaluate models with explicit metrics and trade-offs, and present defensible design choices for agentic or retrieval-grounded systems.</p></div>
   <div class="ij-card focus" data-rv><div class="ico">✦</div><h3>Focus of this stage</h3><p>Implementation and evaluation: judging quality, fairness and design trade-offs against explicit criteria.</p></div>

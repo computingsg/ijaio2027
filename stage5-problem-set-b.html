@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Stage 5 · Problem Set B · IJAIO 2027</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="assets/ij27.css?v=11">
-<link rel="stylesheet" href="assets/ij27-tasks.css?v=4">
+<link rel="stylesheet" href="assets/ij27.css?v=12">
+<link rel="stylesheet" href="assets/ij27-tasks.css?v=5">
 <script src="assets/pyhl.js?v=2" defer></script>
 </head>
 <body>
@@ -28,78 +28,75 @@
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
 <script src="problem-set-b-data.js?v=11"></script>
-<script src="assets/ij27-tasks.js?v=4"></script>
-<script src="assets/ij27-mcq.js?v=3"></script>
+<script src="assets/ij27-tasks.js?v=5"></script>
+<script src="assets/ij27-mcq.js?v=4"></script>
 </helmet>
-<div ref="{{ setRoot }}" style="font-family:'Inter',system-ui,sans-serif;background:#F6F4FC;color:#180F2E;line-height:1.6;overflow-x:hidden">
+<div ref="{{ setRoot }}" class="ps-page" style="font-family:'Inter',system-ui,sans-serif;background:#F6F4FC;color:#180F2E;line-height:1.6;--ps-deep:#471DA8;--ps-soft:#EAE3FB;--ps-line:#D4C6F6;--ps-bar:#180F2E;--ps-lit:#AE8FF5;--ps-grad:#642FDE,#AE8FF5">
 
   <div style="height:7px;width:100%;background:linear-gradient(90deg,#F36678,#FAB743,#16C4A1,#7A8EF0,#642FDE)"></div>
 
-  <nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 26px;background:rgba(254,243,244,.9);backdrop-filter:blur(14px);border-bottom:2px solid #D4C6F6">
+  <nav class="ps-nav" style="display:flex;align-items:center;gap:12px;padding:12px 26px;background:rgba(254,243,244,.9);backdrop-filter:blur(14px);border-bottom:2px solid #D4C6F6">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#180F2E">
       <span style="width:28px;height:28px;border-radius:9px;background:linear-gradient(120deg,#FF7A8A 0%,#FFB347 26%,#2FD3A4 50%,#5B8CFF 74%,#9B5CFF 100%);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:#FFFFFF;font-size:12px">AI</span>
       <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px">IJAIO <span style="font-weight:600;opacity:.72;font-size:.82em">2027</span></span>
     </a>
-    <a href="stage5-problem-set-a.html" style="margin-left:auto;margin-right:8px;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:transparent;border:2px solid #642FDE;color:#471DA8">Problem Set A (Foundations) →</a><a href="stage5-syllabus.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:#FFFFFF;border:2px solid #D4C6F6;color:#471DA8" style-hover="background:#EAE3FB">← Syllabus</a>
+    <a href="stage5-problem-set-a.html" style="margin-left:auto;margin-right:8px;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:transparent;border:2px solid #642FDE;color:#471DA8"><span class="ps-long">Problem Set A (Foundations)</span><span class="ps-short">Set A</span> →</a><a href="stage5-syllabus.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 15px;border-radius:999px;background:#FFFFFF;border:2px solid #D4C6F6;color:#471DA8" style-hover="background:#EAE3FB">← Syllabus</a>
   </nav>
 
-  <!-- HERO -->
-  <header style="position:relative;padding:clamp(38px,5vw,60px) 26px clamp(30px,4vw,44px);overflow:hidden">
-    <div style="max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <div style="flex:1;min-width:260px">
-        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#471DA8;background:#EAE3FB;border:2px solid #D4C6F6;padding:6px 13px;border-radius:999px;margin-bottom:16px">★ Problem Set B · Transformers &amp; Systems</div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:0 0 10px">Stage 5</h1>
-        <div style="font-size:15px;color:#4E5375;margin-bottom:14px">Grades 11–12 &amp; pre-university · 120 minutes · Total 100 marks (full paper)</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #DED3F7;color:#471DA8">Section A · 10 questions [40]</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #DED3F7;color:#471DA8">Section B · 3 tasks including practical work [60]</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #DED3F7;color:#471DA8">Includes Python / design</span>
-        </div>
-      </div>
-      <div style="flex:1 1 380px;max-width:460px"><img src="assets/art/practice.jpg" width="1280" height="720" alt="A friendly white robot practising with an open workbook, a sand timer and a trophy" style="display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 20px 44px -26px rgba(40,30,60,.55)"></div>
+  <header class="ps-head">
+    <img src="assets/art/practice.jpg" width="1280" height="720" alt="A friendly white robot practising with an open workbook, a sand timer and a trophy">
+    <div>
+      <div class="ps-kind">Problem Set B · Transformers &amp; Systems</div>
+      <h1>Stage 5</h1>
+      <p class="ps-lead">Work out each answer, then check it. Keep some paper near you.</p>
+      <p class="ps-facts">Grades 11–12 &amp; pre-university · 120 minutes · 100 marks</p>
     </div>
   </header>
 
-  <main style="max-width:1080px;margin:0 auto;padding:0 26px 60px">
+  <main class="ps-main">
 
-    <!-- SCORE BAR -->
-    <div style="position:sticky;top:60px;z-index:30;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#180F2E;color:#FFFFFF;border-radius:20px;padding:16px 22px;box-shadow:0 16px 34px rgba(42,20,23,.18)">
-      <b style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px">Section A score</b>
-      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:#AE8FF5">{{ scoreTxt }}</span>
-      <div style="flex:1;min-width:120px;height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden"><span style="display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#642FDE,#AE8FF5);transition:width .5s ease;width:{{ scorePct }}%"></span></div>
-      <button onClick="{{ reset }}" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#FFFFFF;border:1px solid rgba(255,255,255,.2);cursor:pointer" style-hover="background:rgba(255,255,255,.22)">Start again</button>
+    <div class="ps-bar">
+      <b><span class="ps-long">Section A score</span><span class="ps-short">Section A</span></b>
+      <span class="ps-score">{{ scoreTxt }}</span>
+      <div class="ps-track"><span style="width:{{ scorePct }}%"></span></div>
+      <button class="ps-next" onClick="{{ jump }}">{{ jumpLabel }}</button>
     </div>
 
-    <!-- HOW TO -->
-    <div style="margin-top:20px;background:#FFFFFF;border:2px solid #DED3F7;border-radius:20px;padding:18px 22px;font-size:14px;color:#4E5375">
-      <b style="color:#471DA8;font-family:'Plus Jakarta Sans',sans-serif">How to use this problem set.</b> In Section A, some questions have one right choice, some ask you to select all that apply, and some ask for a number. The page shows if you are right, and why. Section B has three longer tasks. Answer a part, then tap <b>“Check my answer”</b>. The page marks some parts. For the others, it shows how to earn each mark and two example answers. Your answers stay on this computer until you close the tab.
+    <div class="ps-more">
+      <details>
+        <summary>How this paper works</summary>
+        <div>
+          <p><b>Section A</b> has 10 short questions, worth 40 marks. Some questions have one right choice, some ask you to select all that apply, and some ask for a number. The page shows if you are right, and why.</p>
+          <p><b>Section B</b> has three longer tasks, worth 60 marks. Answer a part, then tap <b>“Check my answer”</b>. The page marks some parts. For the others, it shows how to earn each mark and two example answers. Some parts use Python or ask for a design.</p>
+          <p>Your answers stay on this computer until you close the tab.</p>
+        </div>
+      </details>
+      <details>
+        <summary>For teachers</summary>
+        <div>
+          <p><button onClick="{{ teacherBtn }}" style="{{ teacherBtnStyle }}">{{ teacherLabel }}</button></p>
+          <p>Maps each question to its syllabus learning outcome. Every question also has a topic label:</p>
+          <p class="ps-tags">
+            <sc-for list="{{ legend }}" as="t" hint-placeholder-count="4">
+              <span style="{{ t.style }}">{{ t.label }}</span>
+            </sc-for>
+          </p>
+        </div>
+      </details>
     </div>
 
-    <!-- LEGEND -->
-    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-      <sc-for list="{{ legend }}" as="t" hint-placeholder-count="4">
-        <span style="{{ t.style }}">{{ t.label }}</span>
-      </sc-for>
-    </div>
-
-    <!-- SECTION A -->
-        <!-- TEACHER TOGGLE -->
-    <div style="margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <button onClick="{{ teacherBtn }}" style="{{ teacherBtnStyle }}">{{ teacherLabel }}</button>
-      <span style="font-size:12.5px;color:#5F6488">Maps each question to its syllabus learning outcome.</span>
-    </div>
-
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section A · Short Questions</h2>
+    <h2 class="ps-h2">Section A · Short Questions</h2>
     <p style="font-size:14px;color:#4E5375;margin:0 0 20px">There are 10 questions, each worth 4 marks. Allow about two minutes for each. You may use paper for your working. There is no penalty for a wrong try.</p>
     <div class="tb" ref="{{ setQuestions }}"></div>
 
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section B · Structured Tasks</h2>
+    <h2 class="ps-h2" id="section-b">Section B · Structured Tasks</h2>
     <p style="font-size:15.5px;color:#434865;margin:0 0 20px;max-width:46em">There are three tasks, each worth 20 marks. Every part shows its marks and what earns them.</p>
     <div class="tb" ref="{{ setTasks }}"></div>
 
     <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
       <a href="stage5-syllabus.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:11px 18px;border-radius:999px;background:#FFFFFF;border:2px solid #D4C6F6;color:#471DA8" style-hover="background:#EAE3FB">← Syllabus</a>
       <a href="stage5-problem-set-a.html" style="text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:11px 18px;border-radius:999px;background:#FFFFFF;border:2px solid #DED3F7;color:#471DA8" style-hover="background:#EAE3FB">Problem Set A (Foundations) →</a>
+      <button class="ps-again" onClick="{{ reset }}">Start again (clears this page)</button>
     </div>
   </main>
 
@@ -108,7 +105,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:900}}">
 class Component extends DCLogic {
-  state = { data: null, earned: 0, max: 0, teacher: false };
+  state = { data: null, earned: 0, max: 0, next: 0, teacher: false };
   look = { deep: '#471DA8', line: '#DED3F7' };
   setRoot = (el) => { this._root = el; };
   setQuestions = (el) => { this._questionsEl = el; this.mountAll(); };
@@ -135,7 +132,7 @@ class Component extends DCLogic {
     if (this._questionsEl && this._questionsOn !== this._questionsEl) {
       this._questionsOn = this._questionsEl;
       this._questions = window.ijMcq.mount(this._questionsEl, d.mcqs, {
-        id: 'b5', marks: d.marks, ...this.look, onScore: (earned, max) => this.setState({ earned, max }),
+        id: 'b5', marks: d.marks, ...this.look, onScore: (earned, max, next) => this.setState({ earned, max, next }),
       });
     }
     if (this._tasksEl && this._tasksOn !== this._tasksEl) {
@@ -147,6 +144,10 @@ class Component extends DCLogic {
     document.body.classList.toggle('tb-teacher', !this.state.teacher);
     this.setState({ teacher: !this.state.teacher });
   }
+  jump() {
+    if (this.state.next < 0) window.ijTasks.kit.show(document.getElementById('section-b'));
+    else if (this._questions) this._questions.show(this.state.next);
+  }
   reset() {
     if (this._questions) this._questions.reset();
     if (this._tasks) this._tasks.reset();
@@ -154,7 +155,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const { data, earned, max, teacher } = this.state;
+    const { data, earned, max, next, teacher } = this.state;
     const legend = (data ? window.ijMcq.tagsIn(data.mcqs) : []).map(([label, color, background]) => ({
       label,
       style: `font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:${background};color:${color}`,
@@ -163,6 +164,8 @@ class Component extends DCLogic {
       legend,
       scoreTxt: earned + ' / ' + max,
       scorePct: max ? Math.round(earned / max * 100) : 0,
+      jump: () => this.jump(),
+      jumpLabel: next < 0 ? 'Go to Section B' : 'Go to question ' + (next + 1),
       reset: () => this.reset(),
       setQuestions: this.setQuestions,
       setTasks: this.setTasks,

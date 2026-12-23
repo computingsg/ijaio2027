@@ -14,7 +14,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
   body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#0D1021;color:#E7E9F2;line-height:1.6}
   ::selection{background:#642FDE;color:#FFFFFF}
   @keyframes nbPulse{0%,100%{opacity:.45}50%{opacity:1}}
@@ -48,6 +47,15 @@
   .runall{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:10px 18px;border-radius:999px;background:#642FDE;color:#FFFFFF;border:none;cursor:pointer;transition:.15s}
   .runall:hover:not(:disabled){transform:translateY(-1px);background:#5324C0}
   .runall:disabled{opacity:.45;cursor:not-allowed}
+  .runall.every{background:transparent!important;color:#C9B8F8;box-shadow:inset 0 0 0 2px #642FDE}
+  .builds{display:grid;gap:10px;margin-top:18px}
+  .builds div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .builds b{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;width:72px}
+  .builds a{font-size:14px;font-weight:600;text-decoration:none;color:#E7E9F2;padding:8px 14px;min-height:40px;border-radius:12px;background:rgba(100,47,222,.45)}
+  .builds div+div a{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+  .builds a:hover{background:#642FDE}
+  .builds a:focus-visible{outline:3px solid #C9B8F8;outline-offset:2px}
+  .chip.core{color:#7FE3CC;background:rgba(22,196,161,.12);border-color:rgba(22,196,161,.45);margin-left:8px}
   .toolbar .hint{font-size:12.5px;color:#5F6488;margin-left:auto}
   main{max-width:980px;margin:0 auto;padding:34px 26px 60px}
   .nb-sec{background:#111429;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:clamp(22px,3vw,32px);margin-bottom:26px}
@@ -78,9 +86,9 @@
   footer.credit{text-align:center;border-top:1px solid rgba(255,255,255,.08);padding:26px;font-size:13px;color:#636993}
   @media (max-width:640px){.toolbar{top:104px}.toolbar .hint{display:none}}
 </style>
-<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27.css?v=12">
 <script src="assets/pyhl.js?v=2" defer></script>
-<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<link rel="stylesheet" href="assets/ij27-art.css?v=3">
 <script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijnb dark">
@@ -100,14 +108,19 @@
   <div class="inner">
     <div class="kicker"><span class="dot"></span>Interactive Notebook · Grades 11–12 &amp; pre-university</div>
     <h1>Build it,<br><span class="vio">from scratch</span></h1>
-    <p class="lede">A real Python notebook that runs entirely in your browser: nothing to install. <b>Builds 4, 5, 6 and 8 use plain Python</b>, with small helper functions such as <code>dot</code> and <code>softmax</code> written out, as in the Stage 5 paper. <b>Builds 1, 2, 3 and 7 are optional enrichment</b>, with calculus, matrix products or NumPy. Together they take you from the mathematics to working code: tensor shapes, gradients checked numerically, backpropagation through a small network, softmax and cross-entropy, scaled dot-product attention with a causal mask, a bigram language model scored by perplexity, learning curves and cross-validation, and a retriever measured with recall@k. Every cell shares one Python memory; edit anything and run it again.</p>
+    <p class="lede">A Python notebook that runs in your browser. There is nothing to install. <b>Start with the four core builds.</b> They use plain Python, like the Stage 5 paper. The other four are optional and use calculus, matrix products or NumPy. All the cells share one Python memory, so you can edit anything and run it again.</p>
+    <nav class="builds" aria-label="Builds in this notebook">
+      <div><b>Core</b><a href="#s4">4 · Softmax and loss</a><a href="#s5">5 · Attention</a><a href="#s6">6 · Language model</a><a href="#s8">8 · Test a retriever</a></div>
+      <div><b>Optional</b><a href="#s1">1 · Matrix shapes</a><a href="#s2">2 · Gradients</a><a href="#s3">3 · Backpropagation</a><a href="#s7">7 · Overfitting</a></div>
+    </nav>
   </div>
 </header>
 
 <div class="toolbar">
   <div class="box">
-    <span class="kchip" id="kchip"><span class="kdot"></span><span id="kmsg">Kernel: loading Python + numpy…</span></span>
-    <button class="runall" id="runall" disabled>▶▶ Run all</button>
+    <span class="kchip" id="kchip"><span class="kdot"></span><span id="kmsg">Kernel: loading Python…</span></span>
+    <button class="runall" id="runcore" disabled>▶▶ Run core</button>
+    <button class="runall every" id="runall" disabled>Run all</button>
     <span class="hint">Tip: press <b>Shift + Enter</b> inside a cell to run it</span>
   </div>
 </div>
@@ -117,10 +130,10 @@
 <section class="nb-sec" id="s1">
   <span class="chip">01 · Representation · tensors</span><span class="chip optchip">Optional · NumPy</span>
   <h2>Shapes &amp; matrix products</h2>
-  <p class="opt"><b>Optional enrichment.</b> The first cell uses NumPy, a library for fast work with many numbers. The Stage 5 paper does not need it. The second cell is plain Python.</p>
+  <p class="opt"><b>Optional enrichment.</b> The first cell uses NumPy, a library for fast work with many numbers. It loads when you run that cell. The Stage 5 paper does not need it. The second cell is plain Python.</p>
   <p class="ex">The first step of a dense layer is a <b>matrix product plus a bias</b>: <code>X @ W + b</code>. An activation such as ReLU then changes each number by itself, and that step is not a matrix product. A mini-batch <code>X</code> holds one example per row. If <code>X</code> has shape <code>(n, d_in)</code> and <code>W</code> has shape <code>(d_in, d_out)</code>, the result has shape <code>(n, d_out)</code>, and the bias of shape <code>(d_out,)</code> is <b>broadcast</b> to every row. Most bugs in from-scratch code are shape bugs, so print shapes early and often.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">one dense layer on a batch</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 1 · one dense layer on a batch</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 1" spellcheck="false">import numpy as np
 rng = np.random.default_rng(0)
 
@@ -133,9 +146,15 @@ print("X", X.shape, " W", W.shape, " b", b.shape, " ->  H", H.shape)
 print("parameters in this layer:", W.size + b.size)
 print(np.round(H, 3))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>X (4, 3)  W (3, 2)  b (2,)  -&gt;  H (4, 2)
+parameters in this layer: 8
+[[ 0.024 -0.633]
+ [ 0.727 -0.245]
+ [-3.329 -1.256]
+ [ 4.196  0.22 ]]</pre></details>
   </div>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">count a whole network</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 2 · count a whole network</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 2" spellcheck="false">layers = [784, 128, 64, 10]     # e.g. 28x28 image -> 10 digit classes
 total = 0
 for d_in, d_out in zip(layers, layers[1:]):
@@ -144,6 +163,10 @@ for d_in, d_out in zip(layers, layers[1:]):
     print(f"{d_in:>4} -> {d_out:<4} weights {d_in*d_out:>7,}  biases {d_out:>4}  = {n:>7,}")
 print(f"total parameters: {total:,}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre> 784 -&gt; 128  weights 100,352  biases  128  = 100,480
+ 128 -&gt; 64   weights   8,192  biases   64  =   8,256
+  64 -&gt; 10   weights     640  biases   10  =     650
+total parameters: 109,386</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> change <code>W</code> to shape <code>(2, 3)</code> and read the error message: it tells you exactly which dimensions disagree. Then add a 256-unit layer to <code>layers</code> and predict the new total before you run it.</p>
 </section>
@@ -155,7 +178,7 @@ print(f"total parameters: {total:,}")</textarea>
   <p class="opt"><b>Optional enrichment.</b> This build is plain Python, but it uses calculus, which the Stage 5 paper does not need. To see learning without calculus, run the second cell and watch the loss shrink.</p>
   <p class="ex">A linear neuron <code>ŷ = w·x + b</code> with loss <code>L = (ŷ − y)²</code>. The <b>chain rule</b> gives <code>∂L/∂w = 2(ŷ − y)·x</code> and <code>∂L/∂b = 2(ŷ − y)</code>. Before trusting any hand-derived gradient, compare it with a <b>numerical estimate</b> <code>(L(w + h) − L(w − h)) / 2h</code>. If the two disagree, the derivation or the code is wrong.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">analytic vs numerical gradient</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 3 · analytic vs numerical gradient</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 3" spellcheck="false">def loss(w, b, x=2.0, y=5.0):
     y_hat = w * x + b
     return (y_hat - y) ** 2
@@ -172,15 +195,23 @@ nb = (loss(w, b + h) - loss(w, b - h)) / (2 * h)
 print(f"dL/dw  analytic {gw:+.5f}   numerical {nw:+.5f}")
 print(f"dL/db  analytic {gb:+.5f}   numerical {nb:+.5f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>dL/dw  analytic -10.00000   numerical -10.00000
+dL/db  analytic -5.00000   numerical -5.00000</pre></details>
   </div>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">gradient descent, step by step</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="3">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 4 · gradient descent, step by step</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 4" spellcheck="false">w, b, lr = 1.0, 0.5, 0.05
 for step in range(6):
     print(f"step {step}:  w={w:.4f}  b={b:.4f}  loss={loss(w, b):.4f}")
     gw, gb = grads(w, b)
     w, b = w - lr * gw, b - lr * gb</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>step 0:  w=1.0000  b=0.5000  loss=6.2500
+step 1:  w=1.5000  b=0.7500  loss=1.5625
+step 2:  w=1.7500  b=0.8750  loss=0.3906
+step 3:  w=1.8750  b=0.9375  loss=0.0977
+step 4:  w=1.9375  b=0.9688  loss=0.0244
+step 5:  w=1.9688  b=0.9844  loss=0.0061</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> set <code>lr = 0.3</code> and run the descent again. The loss now grows every step: each update overshoots the minimum. Find the largest learning rate that still converges.</p>
 </section>
@@ -192,7 +223,7 @@ for step in range(6):
   <p class="opt"><b>Optional enrichment.</b> This build uses NumPy, which the Stage 5 paper does not need. The network has 17 numbers to learn, so NumPy keeps the code short.</p>
   <p class="ex">XOR (output 1 when exactly one input is 1) cannot be separated by a single straight line, so logistic regression fails on it. A <b>2-layer network</b> with a hidden layer can learn it. Below is the whole thing in NumPy: a forward pass, a <b>backward pass</b> that applies the chain rule layer by layer, and gradient-descent updates. No framework, no magic.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">2-4-1 network, trained from scratch</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 5 · 2-4-1 network, trained from scratch</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 5" spellcheck="false">import numpy as np
 
 X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
@@ -223,17 +254,25 @@ for epoch in range(3001):
 
 print("predictions:", np.round(p.ravel(), 3), " targets:", y.ravel())</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>epoch    0  loss 0.6712
+epoch  500  loss 0.0114
+epoch 1000  loss 0.0051
+epoch 1500  loss 0.0033
+epoch 2000  loss 0.0024
+epoch 2500  loss 0.0019
+epoch 3000  loss 0.0016
+predictions: [0.    0.998 0.998 0.003]  targets: [0. 1. 1. 0.]</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> shrink the hidden layer to 1 unit (shapes <code>(2, 1)</code> and <code>(1, 1)</code>). Can it still learn XOR? Then change the seed: some starting points train faster than others, which is why real training uses careful initialisation.</p>
 </section>
 
 <!-- Section 4 · Softmax & cross-entropy · Outcomes: S5.P2.3 -->
 <section class="nb-sec" id="s4">
-  <span class="chip">04 · Learning · loss functions</span>
+  <span class="chip">04 · Learning · loss functions</span><span class="chip core">Core</span>
   <h2>Softmax &amp; cross-entropy</h2>
   <p class="ex">For classification with many classes the network outputs raw scores (<b>logits</b>). The <b>softmax</b> turns them into probabilities, and the <b>cross-entropy</b> loss is <code>−ln p(true class)</code>. Subtracting the largest logit before <code>exp</code> changes nothing mathematically but stops overflow. <b>For enrichment,</b> the second cell checks a neat fact that makes training simple: the gradient of the loss with respect to the logits is just <code>p − one_hot(true)</code>.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">stable softmax and the loss</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 6 · stable softmax and the loss</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 6" spellcheck="false">from math import exp, log
 
 def softmax(scores):
@@ -254,9 +293,13 @@ for name, logits in examples:
 
 print(softmax([1000.0, 999.0]))         # no overflow, thanks to the shift</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>confident &amp; right  p=[0.936, 0.047, 0.017]  loss=0.066
+unsure             p=[0.355, 0.355, 0.29]  loss=1.036
+confident &amp; wrong  p=[0.017, 0.936, 0.047]  loss=4.066
+[0.7310585786300049, 0.2689414213699951]</pre></details>
   </div>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">optional: gradient = p − one_hot</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="6">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 7 · optional: gradient = p − one_hot</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 7" spellcheck="false">z = [1.0, 2.0, 0.5]
 true = 0
 h = 1e-5
@@ -278,17 +321,19 @@ for i in range(3):
 print("analytic", [round(x, 5) for x in analytic])
 print("numeric ", [round(x, 5) for x in numeric])</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>analytic [-0.76878, 0.62853, 0.14024]
+numeric  [-0.76878, 0.62853, 0.14024]</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> divide every logit by a temperature before the softmax, for example <code>[x / 0.5 for x in logits]</code> and then <code>[x / 2 for x in logits]</code>. How do the probabilities and the loss change? This is the same temperature used when sampling from a language model.</p>
 </section>
 
 <!-- Section 5 · Scaled dot-product attention · Outcomes: S5.P3.1 -->
 <section class="nb-sec" id="s5">
-  <span class="chip">05 · Generation · attention</span>
+  <span class="chip">05 · Generation · attention</span><span class="chip core">Core</span>
   <h2>Scaled dot-product attention</h2>
   <p class="ex">Each token produces a <b>query</b>, a <b>key</b> and a <b>value</b> by multiplying its embedding by three learned matrices. Attention is <code>softmax(Q Kᵀ / √d_k) V</code>: every query scores every key, the scores become weights, and the output mixes the values. A <b>causal mask</b> sets the scores for future tokens to <code>−∞</code>, so a language model cannot peek at the word it must predict. The queries, keys and values are given here, and the code handles one token at a time, so plain Python is enough.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">one attention head, causal</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 8 · one attention head, causal</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 8" spellcheck="false">from math import exp, inf, sqrt
 
 def dot(a, b):
@@ -320,9 +365,13 @@ for t, token in enumerate(tokens):
     output, weights = attention(t, Q, K, V)
     print(f"{token:&gt;6}  weights {[round(w, 3) for w in weights]}  output {[round(x, 2) for x in output]}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>   the  weights [1.0, 0.0, 0.0, 0.0]  output [1.0, 0.0]
+ robot  weights [0.182, 0.818, 0.0, 0.0]  output [0.18, 3.27]
+ fixed  weights [0.154, 0.691, 0.154, 0.0]  output [0.46, 2.92]
+    it  weights [0.055, 0.667, 0.033, 0.245]  output [0.37, 2.95]</pre></details>
   </div>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">why divide by √d_k?</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="8" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 9 · why divide by √d_k?</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 9" spellcheck="false">import random
 import statistics
 random.seed(3)
@@ -335,17 +384,20 @@ for d in [4, 64, 1024]:
     spread = statistics.pstdev(raw)
     print(f"d={d:5d}  std of raw scores {spread:6.2f}   after / sqrt(d): {spread / sqrt(d):.2f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>d=    4  std of raw scores   2.07   after / sqrt(d): 1.04
+d=   64  std of raw scores   7.55   after / sqrt(d): 0.94
+d= 1024  std of raw scores  30.30   after / sqrt(d): 0.95</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> call <code>attention(t, Q, K, V, causal=False)</code> in the loop and compare the first row: without the mask, “the” can now attend to later words. Then remove <code>/ sqrt(d_k)</code>, make the numbers in <code>Q</code> ten times bigger, and watch each row collapse towards a single 1.</p>
 </section>
 
 <!-- Section 6 · A bigram language model · Outcomes: S5.P3.2 -->
 <section class="nb-sec" id="s6">
-  <span class="chip">06 · Generation · language models</span>
+  <span class="chip">06 · Generation · language models</span><span class="chip core">Core</span>
   <h2>A bigram language model &amp; perplexity</h2>
   <p class="ex">The simplest language model predicts each word from the one before it, using counts. It is tiny, but it has the same interface as a transformer: <b>P(next | context)</b>. We score it with <b>perplexity</b>, <code>exp(average −ln p)</code>: roughly, how many words the model is choosing between at each step. Unseen pairs get probability 0, so we add <b>add-one smoothing</b>.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">count, smooth, score</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 10 · count, smooth, score</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 10" spellcheck="false">import math
 from collections import Counter, defaultdict
 
@@ -375,9 +427,13 @@ print("vocabulary size:", len(vocab))
 for s in ["the robot read the map .", "the lamp fixed the girl .", "map the . robot read the"]:
     print(f"{perplexity(s):6.2f}  {s}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>vocabulary size: 9
+  5.25  the robot read the map .
+  7.21  the lamp fixed the girl .
+  8.52  map the . robot read the</pre></details>
   </div>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">generate with temperature</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="10" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 11 · generate with temperature</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 11" spellcheck="false">import random
 random.seed(14)
 
@@ -394,6 +450,9 @@ def generate(start="the", T=1.0, n=8):
 for T in [0.3, 1.0, 2.0]:
     print(f"T={T}:", generate(T=T))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>T=0.3: the girl read the robot .
+T=1.0: the girl read the girl read the robot .
+T=2.0: the girl robot fixed girl read robot .</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> predict the score of “the lamp fixed the girl .” without smoothing, then run <code>print(perplexity("the lamp fixed the girl .", smooth=0))</code>. The text never has <i>fixed</i> after <i>lamp</i>, so that step has probability 0 and the perplexity is infinite. One unseen pair spoils the whole score, which is why we smooth. Only compare perplexities on the same text, split into words in the same way. A transformer replaces these counts with a network that reads the whole context, which is why its perplexity on real text is far lower.</p>
 </section>
@@ -405,7 +464,7 @@ for T in [0.3, 1.0, 2.0]:
   <p class="opt"><b>Optional enrichment.</b> The code uses NumPy to fit curves, and the Stage 5 paper does not need it. The idea does matter for the paper: read the table that the first cell prints, and find where the validation error starts to rise.</p>
   <p class="ex">Fit polynomials of growing degree to 15 noisy points from a smooth curve. Training error always falls as the model gets more flexible, but error on <b>held-out validation data</b> falls and then rises: the <b>bias-variance trade-off</b>. Model choices are made on the validation set; the test set is kept for one final, honest number.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">train vs validation error by degree</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 12 · train vs validation error by degree</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 12" spellcheck="false">import numpy as np
 
 rng = np.random.default_rng(42)
@@ -419,9 +478,15 @@ for deg in [1, 3, 5, 9, 12]:
     coef = np.polyfit(x_tr, y_tr, deg)
     print(f"{deg:6d}   {mse(np.polyval(coef, x_tr), y_tr):9.4f}   {mse(np.polyval(coef, x_va), y_va):9.4f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>degree   train MSE   valid MSE
+     1      0.1857      0.1900
+     3      0.0150      0.0410
+     5      0.0128      0.0425
+     9      0.0027    883.4017
+    12      0.0003   13435287.8509</pre></details>
   </div>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">5-fold cross-validation picks the degree</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="12">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 13 · 5-fold cross-validation picks the degree</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 13" spellcheck="false">x_all = np.concatenate([x_tr, x_va]); y_all = np.concatenate([y_tr, y_va])
 idx = rng.permutation(len(x_all)); folds = np.array_split(idx, 5)
 
@@ -433,17 +498,22 @@ for deg in [1, 3, 5, 9, 12]:
         scores.append(mse(np.polyval(coef, x_all[va]), y_all[va]))
     print(f"degree {deg:2d}: mean CV error {np.mean(scores):.4f}")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>degree  1: mean CV error 0.1950
+degree  3: mean CV error 0.0342
+degree  5: mean CV error 0.0288
+degree  9: mean CV error 0.0384
+degree 12: mean CV error 0.0616</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> increase the training set from 15 to 150 points and re-run the first cell. The high-degree models stop overfitting so badly: more data is one of the most reliable cures for variance.</p>
 </section>
 
 <!-- Section 8 · Evaluating retrieval · Outcomes: S5.P4.1 -->
 <section class="nb-sec" id="s8">
-  <span class="chip">08 · Interaction &amp; Agency · RAG evaluation</span>
+  <span class="chip">08 · Interaction &amp; Agency · RAG evaluation</span><span class="chip core">Core</span>
   <h2>Measure a retriever: recall@k &amp; MRR</h2>
   <p class="ex">A RAG system can only be as good as what it retrieves. For a test set of questions where we know the passage holding the answer, <b>recall@k</b> is the share of questions whose passage appears in the top k, and <b>mean reciprocal rank (MRR)</b> averages 1 / (rank of that passage). Below, a word-count embedding retriever is scored, then improved with a small synonym map, and scored again. Measure, change one thing, measure again. But the map was written after reading the six questions, so its score on them is only a <b>development result</b>. New questions give the fair test.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">score a bag-of-words retriever</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 14 · score a bag-of-words retriever</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">import re
 from math import sqrt
 
@@ -494,9 +564,16 @@ def evaluate(questions, k=1):
 
 evaluate(tests)</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>  rank 1  How many books can I borrow?
+  rank 5  What is the penalty for returning late?
+  rank 1  When does the library close?
+  rank 1  Can I take a laptop home?
+  rank 1  I lost my card, what do I do?
+  rank 4  What are the opening hours?
+recall@1 = 0.67   MRR = 0.74</pre></details>
   </div>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">change one thing, measure again</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="14" data-core>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 15 · change one thing, measure again</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 15" spellcheck="false">fresh = [("How long can I keep a book?", "P1"),
          ("How much do I pay for an overdue item?", "P2"),
          ("What time do you shut?", "P3"),
@@ -517,6 +594,36 @@ evaluate(tests)
 print("\nNew questions, same map")
 evaluate(fresh)</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>New questions, no map
+  rank 3  How long can I keep a book?
+  rank 3  How much do I pay for an overdue item?
+  rank 3  What time do you shut?
+  rank 2  May I use a laptop outside?
+  rank 5  Where do I get a new card?
+  rank 1  Is there a fine if I bring a book back late?
+  rank 1  What time does the library open?
+  rank 2  Can I borrow a computer?
+recall@1 = 0.25   MRR = 0.53
+
+The six questions that the map was written for
+  rank 1  How many books can I borrow?
+  rank 1  What is the penalty for returning late?
+  rank 1  When does the library close?
+  rank 1  Can I take a laptop home?
+  rank 1  I lost my card, what do I do?
+  rank 1  What are the opening hours?
+recall@1 = 1.00   MRR = 1.00
+
+New questions, same map
+  rank 3  How long can I keep a book?
+  rank 3  How much do I pay for an overdue item?
+  rank 3  What time do you shut?
+  rank 2  May I use a laptop outside?
+  rank 5  Where do I get a new card?
+  rank 1  Is there a fine if I bring a book back late?
+  rank 1  What time does the library open?
+  rank 2  Can I borrow a computer?
+recall@1 = 0.25   MRR = 0.53</pre></details>
   </div>
   <p class="ex">The map lifts the six questions from <b>0.67</b> to <b>1.00</b>, but the new questions stay at <b>0.25</b>. It learnt those six questions, not the library. Look at the new questions that fail: which words would a better embedding have to connect?</p>
   <p class="try">💡 <b>Try it:</b> add a test question that no passage answers, such as “Is there a café?”. Retrieval still returns a “best” passage, so the system also needs an <b>abstention rule</b> (for example a minimum similarity). What threshold would you choose, and how would you measure whether it abstains correctly?</p>
@@ -530,7 +637,7 @@ evaluate(fresh)</textarea>
 </footer>
 <footer class="credit">IJAIO 2027 · Stage 5 · In-browser Python Notebook (Pyodide + numpy)</footer>
 
-<script src="js/stage5-notebook.js?v=1"></script>
+<script src="assets/ij27-notebook.js?v=1"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

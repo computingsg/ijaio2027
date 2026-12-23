@@ -5,7 +5,8 @@
      num       type a number (tol = how far off is still right); with the unit %, 36, 36% and 0.36 are the same;
                with share, 0.21, 21/100 and 21% are the same; any other number may not have a % sign
    w[i] says what mistake leads to option i. slips = [[number, mistake], ...] does the same for typed numbers.
-   Answers stay in this browser tab only. */
+   Answers stay in this browser tab only.
+   onScore(earned, max, next) runs after every answer; next is the first question with no answer yet, or -1. */
 (function () {
   'use strict';
 
@@ -64,7 +65,8 @@
       var right = list.filter(function (q, i) {
         return state[i] !== undefined && isRight(q, state[i]);
       }).length;
-      options.onScore(right * options.marks, list.length * options.marks);
+      var next = list.findIndex(function (q, i) { return state[i] === undefined; });
+      options.onScore(right * options.marks, list.length * options.marks, next);
     }
 
     function answer(i, given) {
@@ -196,6 +198,7 @@
 
     draw();
     return {
+      show: function (i) { kit.show(host.children[i]); },
       reset: function () {
         state = {};
         save();

@@ -14,7 +14,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
   body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#F9F5EE;color:#0F1226;line-height:1.6}
   ::selection{background:#0B7A64;color:#FFFFFF}
   @keyframes nbPulse{0%,100%{opacity:.45}50%{opacity:1}}
@@ -73,16 +72,16 @@
   footer.credit{text-align:center;border-top:1px solid #DDDEE8;padding:26px;font-size:13px;color:#5F6488}
   @media (max-width:640px){.toolbar{top:104px}.toolbar .hint{display:none}}
 </style>
-<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27.css?v=12">
 <script src="assets/pyhl.js?v=2" defer></script>
-<link rel="stylesheet" href="assets/ij27-art.css?v=2">
+<link rel="stylesheet" href="assets/ij27-art.css?v=3">
 <script src="assets/ij27-a11y.js?v=3" defer></script>
 </head>
 <body class="ijx ijnb">
 <div class="bar"></div>
 
 <nav class="top">
-  <a class="brand" href="index.html"><span class="logo">AI</span><b>IJAIO <span style="font-weight:600;opacity:.55;font-size:.82em">2027</span></b></a>
+  <a class="brand" href="index.html"><span class="logo">AI</span><b>IJAIO <span style="font-weight:600;opacity:.7;font-size:.82em">2027</span></b></a>
   <a class="pill" href="stage3-syllabus.html">← Back to syllabus</a>
   <a class="pill" href="stage3-lab.html">Practice Lab</a>
   <a class="pill solid" href="stage3-problem-set-b.html">Problem sets →</a>
@@ -113,7 +112,7 @@
   <h2>Tokens &amp; numbers</h2>
   <p class="ex">A language model never sees words; it sees <b>numbers</b>. First the text is chopped into <b>tokens</b>, then each token is swapped for an ID from a vocabulary. Run the cell to tokenise a sentence yourself. Notice that <code>the</code> appears twice but gets <b>one</b> ID: same token, same number, every time.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">tokenise → IDs</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 1 · tokenise → IDs</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 1" spellcheck="false">sentence = "the robot reads the book"
 tokens = sentence.split()
 print("Tokens:", tokens)
@@ -127,10 +126,13 @@ print("Vocabulary:", vocab)
 ids = [vocab[t] for t in tokens]
 print("Token IDs:", ids)</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Tokens: ['the', 'robot', 'reads', 'the', 'book']
+Vocabulary: {'the': 0, 'robot': 1, 'reads': 2, 'book': 3}
+Token IDs: [0, 1, 2, 0, 3]</pre></details>
   </div>
   <p class="ex">Now the famous gotcha. Ask a chatbot how many r&rsquo;s are in <code>strawberry</code> and it may say two. Why? A real tokeniser often stores a rare word as a few <b>chunks</b>, so the model receives about three chunk-IDs; it never sees the ten individual letters at all. Python, counting letters directly, gets it right: <b>3</b>.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">the letter-count gotcha</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 2 · the letter-count gotcha</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 2" spellcheck="false">word = "strawberry"
 print("Letters we see:", list(word))
 
@@ -142,6 +144,9 @@ print("What the model sees:", chunks)
 # so counting letters inside a word is genuinely hard for it.
 print("Actual number of r's:", word.count("r"))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Letters we see: ['s', 't', 'r', 'a', 'w', 'b', 'e', 'r', 'r', 'y']
+What the model sees: ['str', 'aw', 'berry']
+Actual number of r's: 3</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> change the sentence to <code>"the cat and the dog and the bird"</code> and predict the ID list before you run. Then count the s&rsquo;s in <code>"mississippi"</code> with <code>.count("s")</code>.</p>
 </section>
@@ -152,7 +157,7 @@ print("Actual number of r's:", word.count("r"))</textarea>
   <h2>Pictures as numbers</h2>
   <p class="ex">Images get the same treatment as text: they become numbers. Here a 5×5 picture is just a list of rows, where <code>1</code> means a dark pixel and <code>0</code> means a light one. The print loop redraws the numbers as squares. Run it and a diamond appears, made of 13 dark pixels.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">a 5×5 image</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 3 · a 5×5 image</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 3" spellcheck="false">image = [
     [0,0,1,0,0],
     [0,1,1,1,0],
@@ -166,14 +171,25 @@ for row in image:
 
 print("Dark pixels:", sum(sum(row) for row in image))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>⬜⬜⬛⬜⬜
+⬜⬛⬛⬛⬜
+⬛⬛⬛⬛⬛
+⬜⬛⬛⬛⬜
+⬜⬜⬛⬜⬜
+Dark pixels: 13</pre></details>
   </div>
   <p class="ex">Because the picture <b>is</b> numbers, editing the picture means doing maths. One line of Python computes <code>1 - p</code> for every pixel, and the whole image inverts, like a photo negative. Every filter on your phone is number-crunching like this, just on millions of pixels with more shades than 0 and 1.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">maths on pixels = image editing</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="3">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 4 · maths on pixels = image editing</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 4" spellcheck="false">inverted = [[1 - p for p in row] for row in image]
 for row in inverted:
     print("".join("⬛" if p == 1 else "⬜" for p in row))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>⬛⬛⬜⬛⬛
+⬛⬜⬜⬜⬛
+⬜⬜⬜⬜⬜
+⬛⬜⬜⬜⬛
+⬛⬛⬜⬛⬛</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> edit the 0s and 1s to draw your own initial, then re-run both cells. (The second cell reuses <code>image</code> from the first; that&rsquo;s the shared notebook memory at work.)</p>
 </section>
@@ -184,7 +200,7 @@ for row in inverted:
   <h2>Embeddings lite</h2>
   <p class="ex">Once words are IDs, models go one better: each word gets a <b>position in space</b>, called an embedding. Words with similar meanings sit close together. Real models use hundreds of dimensions; ours uses two, <i>furriness</i> and <i>love of water</i>, so you can picture it. The distance formula is just Pythagoras: <code>cat</code> to <code>dog</code> comes out at 1.41, while <code>cat</code> to <code>shark</code> is a distant 9.22.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">words as coordinates</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 5 · words as coordinates</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 5" spellcheck="false">words = {
     "cat":   (9, 2),   # (furriness, love of water)
     "dog":   (8, 3),
@@ -199,10 +215,12 @@ def distance(a, b):
 print("cat to dog:  ", round(distance(words["cat"], words["dog"]), 2))
 print("cat to shark:", round(distance(words["cat"], words["shark"]), 2))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>cat to dog:   1.41
+cat to shark: 9.22</pre></details>
   </div>
   <p class="ex">This is exactly how AI answers &ldquo;which word is most similar?&rdquo;: it finds the <b>nearest neighbour</b> in the space. Run it and check the pairs make sense. Then look at <code>towel</code>: its nearest neighbour is <code>dog</code>! With only two dimensions there is nowhere sensible for a towel to sit, one reason real embeddings need so many dimensions.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">nearest neighbour = most similar</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="5">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 6 · nearest neighbour = most similar</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 6" spellcheck="false">def closest(word):
     best, best_d = None, 999
     for other, vec in words.items():
@@ -216,6 +234,11 @@ print("cat to shark:", round(distance(words["cat"], words["shark"]), 2))</textar
 for w in words:
     print(w, "->", closest(w))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>cat -&gt; ('dog', 1.41)
+dog -&gt; ('cat', 1.41)
+fish -&gt; ('shark', 1.41)
+shark -&gt; ('fish', 1.41)
+towel -&gt; ('dog', 3.61)</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> add <code>"otter": (7, 8)</code> to the dictionary and re-run both cells. Who is otter&rsquo;s nearest neighbour, and whose nearest neighbour does otter <i>steal</i>?</p>
 </section>
@@ -226,7 +249,7 @@ for w in words:
   <h2>A single neuron</h2>
   <p class="ex">Every neural network, including the giant ones behind chatbots, is stacked from one tiny building block. A <b>neuron</b> multiplies each input by a <b>weight</b>, adds a <b>bias</b>, then an <b>activation</b> decides whether to fire. Ours uses the simplest activation there is: a step. Total ≥ 0 → output 1; otherwise → 0. With weights <code>1, 1</code> and bias <code>-0.5</code>, this neuron computes OR: it fires if <i>either</i> input is 1.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">weighted sum + bias + step</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 7 · weighted sum + bias + step</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 7" spellcheck="false">def neuron(x1, x2, w1, w2, bias):
     total = x1*w1 + x2*w2 + bias
     return 1 if total >= 0 else 0   # step activation: fire or stay quiet
@@ -236,6 +259,10 @@ for x1 in (0, 1):
     for x2 in (0, 1):
         print(x1, x2, "->", neuron(x1, x2, w1, w2, bias))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>0 0 -&gt; 0
+0 1 -&gt; 1
+1 0 -&gt; 1
+1 1 -&gt; 1</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> without touching the function, change only the numbers on the <code>w1, w2, bias = …</code> line so the neuron computes <b>AND</b>, firing only for <code>1 1</code>. (Hint: keep the weights, make the bias more negative, e.g. <code>-1.5</code>.) When a network <i>learns</i>, this is all that changes: the weights and biases get nudged until the outputs come out right.</p>
 </section>
@@ -246,7 +273,7 @@ for x1 in (0, 1):
   <h2>Learn from data</h2>
   <p class="ex">Time to build a real classifier. This is <b>supervised learning</b>: every training example comes with a label. Each animal is a point, <code>(weight, ear length)</code>, labelled <code>rabbit</code> or <code>capybara</code>. Our learner is <b>1-nearest-neighbour</b>: to classify a new animal, find the closest training point and copy its label. Note the golden rule: the <b>test</b> animals are kept separate, so we can check the model on data it has never seen.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">data → train/test split → model</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 8 · data → train/test split → model</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 8" spellcheck="false">train = [
     (2, 9, "rabbit"), (3, 8, "rabbit"), (2, 7, "rabbit"), (4, 9, "rabbit"),
     (9, 2, "capybara"), (8, 3, "capybara"), (9, 4, "capybara"), (7, 2, "capybara"),
@@ -263,10 +290,12 @@ def predict(w, e):
 print(predict(2, 8))
 print(predict(8, 2))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>rabbit
+capybara</pre></details>
   </div>
   <p class="ex">Now <b>evaluate</b>: run every test animal through the model and tally the results. Accuracy comes out at <b>3 / 4 = 0.75</b>, and the confusion counts show exactly <i>where</i> it went wrong: one real rabbit was called a capybara. Look at the culprit: <code>(6, 4)</code> is an unusually big, small-eared rabbit sitting in capybara territory. Real models fail on unusual cases in exactly this way.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">accuracy + confusion counts</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="8">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 9 · accuracy + confusion counts</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 9" spellcheck="false">correct = 0
 confusion = {}
 for w, e, actual in test:
@@ -280,6 +309,12 @@ for w, e, actual in test:
 print("Accuracy:", correct, "/", len(test), "=", correct / len(test))
 print("Confusion counts:", confusion)</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>(3,9) actual=rabbit   guess=rabbit   ✓
+(8,1) actual=capybara guess=capybara ✓
+(2,8) actual=rabbit   guess=rabbit   ✓
+(6,4) actual=rabbit   guess=capybara ✗
+Accuracy: 3 / 4 = 0.75
+Confusion counts: {('rabbit', 'rabbit'): 2, ('capybara', 'capybara'): 1, ('rabbit', 'capybara'): 1}</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> add a fifth training rabbit at <code>(6, 5)</code> and re-run both cells. Does the accuracy reach 1.0? More (good) data is often worth more than a cleverer algorithm.</p>
 </section>
@@ -290,7 +325,7 @@ print("Confusion counts:", confusion)</textarea>
   <h2>Be the LLM</h2>
   <p class="ex">A language model is, at heart, a next-word predictor. Training means reading text and remembering <b>what tends to follow what</b>. This cell builds a <b>bigram</b> model from a four-sentence story: for each word, it collects every word that ever came next. Repeats matter: <code>cat</code> appears twice in the followers of <code>the</code>, so it is twice as likely to be picked.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">training = counting followers</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 10 · training = counting followers</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 10" spellcheck="false">story = ("the cat sat on the mat . the cat ate a fish . "
          "the dog sat on the rug . the dog ate a bone .")
 story_words = story.split()
@@ -302,10 +337,12 @@ for a, b in zip(story_words, story_words[1:]):
 print("After 'the':", follows["the"])
 print("After 'sat':", follows["sat"])</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>After 'the': ['cat', 'mat', 'cat', 'dog', 'rug', 'dog']
+After 'sat': ['on', 'on']</pre></details>
   </div>
   <p class="ex">Generating is just predicting on repeat: pick a next word, then a next word after that. The first loop picks <b>at random from the follower list</b>: common followers win more often, but anything can happen. That randomness is the intuition behind an LLM&rsquo;s <b>temperature</b> setting. The second loop is temperature-zero: always take the most common follower, which here gives the same sentence every time: <code>the cat ate a bone .</code></p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">generate: sampled vs greedy</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="10">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 11 · generate: sampled vs greedy</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 11" spellcheck="false">import random
 random.seed(7)          # change the seed for a different sentence
 
@@ -324,6 +361,8 @@ while word != "." and len(greedy) &lt; 12:
     greedy.append(word)
 print("Greedy: ", " ".join(greedy))</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Sampled: the cat sat on the cat sat on the rug .
+Greedy:  the cat ate a bone .</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> change the seed and re-run a few times: the sampled sentence changes, the greedy one never does. Then add a sentence of your own to the story (keep the <code>.</code> spaced out) and watch the model pick up your words. Notice the model has no idea what a cat <i>is</i>; it only knows what follows what.</p>
 </section>
@@ -334,7 +373,7 @@ print("Greedy: ", " ".join(greedy))</textarea>
   <h2>Attention, tiny</h2>
   <p class="ex">Our bigram model only ever looked at <b>one</b> previous word. Modern transformers use <b>attention</b>: for each new token they look back at <i>all</i> the earlier words and blend their meanings, giving more <b>weight</b> to the relevant ones. Take <i>&ldquo;the fish saw the net and <b>it</b> hid&rdquo;</i>: what does <code>it</code> mean? Below, each context word has a tiny meaning-vector, and the attention weights (which always sum to 1) say how much of each to mix in. With 0.7 on <code>fish</code>, the blend lands near fish&rsquo;s vector.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">a weighted mix of context</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 12 · a weighted mix of context</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 12" spellcheck="false">context = {
     "fish": [9, 1],   # tiny meaning-vectors, like Section 3
     "saw":  [2, 5],
@@ -350,10 +389,12 @@ for word, vec in context.items():
         mix[i] += attention[word] * vec[i]
 print("Blended meaning of 'it':", [round(v, 2) for v in mix])</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Weights sum to: 1.0
+Blended meaning of 'it': [7.1, 2.8]</pre></details>
   </div>
   <p class="ex">Now shift the attention to <code>net</code> and the very same sentence &ldquo;means&rdquo; something different: the blend <code>[3.5, 7.0]</code> sits right next to net&rsquo;s own vector <code>[3, 8]</code>. Which word the model attends to changes what it thinks <code>it</code> refers to, and therefore which token it predicts next. (Real attention <i>computes</i> these weights from the vectors themselves; here we set them by hand to see the effect.)</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">re-weight → new meaning</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="12">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 13 · re-weight → new meaning</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 13" spellcheck="false">attention = {"fish": 0.1, "saw": 0.1, "net": 0.8}
 
 mix = [0, 0]
@@ -363,6 +404,8 @@ for word, vec in context.items():
 print("Blended meaning of 'it':", [round(v, 2) for v in mix])
 print("net's own vector:       ", context["net"])</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>Blended meaning of 'it': [3.5, 7.0]
+net's own vector:        [3, 8]</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> set the weights to a perfectly even <code>1/3</code> each. Where does the blend land? Then invent weights that make <code>it</code> mean <code>saw</code>. Remember the rule: the weights must sum to 1.</p>
 </section>
@@ -373,7 +416,7 @@ print("net's own vector:       ", context["net"])</textarea>
   <h2>A tiny agent</h2>
   <p class="ex">Finally, put it together. A plain chatbot just predicts text, and Section 6 showed that predicting-what-sounds-right is a risky way to do arithmetic. An <b>agent</b> runs a loop: <b>think</b> about the goal, <b>act</b> by calling a <b>tool</b>, <b>observe</b> the result, then answer. Here the tool is a percentage calculator, so &ldquo;17% of 240&rdquo; comes back as exactly <code>40.8</code>: computed, not guessed.</p>
   <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">the loop, hard-wired</span><button class="runbtn">▶ Run</button></div>
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 14 · the loop, hard-wired</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">def calculator(part, whole):
     """A TOOL the agent can call. It only does percentages."""
     return whole * part / 100
@@ -388,10 +431,15 @@ def agent(question):
 
 agent("What is 17% of 240?")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>QUESTION: What is 17% of 240?
+THINK:   this needs exact maths - I should not guess.
+ACT:     calling calculator(17, 240)
+OBSERVE: the tool returned 40.8
+ANSWER:  17% of 240 is 40.8</pre></details>
   </div>
   <p class="ex">A better agent also knows its <b>limits</b>. This version checks whether the question fits its one tool: if yes, it parses out the numbers, calls the tool, and, crucially, <b>verifies</b> the observation with a sanity check before answering. If not, it <b>refuses</b> rather than bluffing. That final habit is the whole of Pillar 5 in one line: a confident-sounding answer is not evidence: check before you trust, whether the answerer is an AI or you.</p>
-  <div class="cell">
-    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">scope check + verify + refusal</span><button class="runbtn">▶ Run</button></div>
+  <div class="cell" data-needs="14">
+    <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 15 · scope check + verify + refusal</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 15" spellcheck="false">def agent2(question):
     print("QUESTION:", question)
     print("THINK:   is this a percentage question?")
@@ -411,6 +459,17 @@ agent2("What is 17% of 240?")
 print("-" * 30)
 agent2("What is the capital of Peru?")</textarea>
     <pre class="out" hidden></pre>
+    <details class="printed" hidden><summary>What this cell prints</summary><pre>QUESTION: What is 17% of 240?
+THINK:   is this a percentage question?
+ACT:     calling calculator( 17.0 , 240.0 )
+OBSERVE: the tool returned 40.8
+VERIFY:  a percentage under 100 should shrink the number: True
+ANSWER:  40.8
+------------------------------
+QUESTION: What is the capital of Peru?
+THINK:   is this a percentage question?
+ANSWER:  Sorry, that is outside my scope.
+         My only tool is a percentage calculator.</pre></details>
   </div>
   <p class="try">💡 <b>Try it:</b> ask <code>agent2("What is 35% of 80?")</code>. Check the answer by hand (it should be 28.0). Then find a question shaped like <code>"What is X% of Y?"</code> that fools the crude parser, and suggest one line that would fix it. Congratulations, you have now built every layer of a modern AI system in miniature: representation, learning, generation, attention and agency.</p>
 </section>
@@ -424,7 +483,7 @@ agent2("What is the capital of Peru?")</textarea>
 </footer>
 <footer class="credit">IJAIO 2027 · Stage 3 · In-browser Python Notebook (Pyodide)</footer>
 
-<script src="js/stage3-notebook.js?v=1"></script>
+<script src="assets/ij27-notebook.js?v=1"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* IJAIO 2027 design system: "Aurora"
    Light, airy surfaces; Plus Jakarta Sans + Inter; one soft gradient per stage. */
 :root{
-  --bg:#FBF8F3; --bg-2:#F3EEE6; --card:#FFFFFF; --ink:#11142B; --ink-2:#4A4F6B; --ink-3:#868BA6;
+  --bg:#FBF8F3; --bg-2:#F3EEE6; --card:#FFFFFF; --ink:#11142B; --ink-2:#4A4F6B; --ink-3:#61667F;
   --line:rgba(17,20,43,.08); --line-2:rgba(17,20,43,.14);
   --s1a:#FF8A7A; --s1b:#F2546B; --s1:#F2546B; --s1d:#B8304A; --s1s:#FFEDEF;
   --s2a:#FFCC4D; --s2b:#FF9B3D; --s2:#F59E0B; --s2d:#A85A06; --s2s:#FFF4DE;

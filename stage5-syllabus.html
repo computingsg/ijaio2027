@@ -12,7 +12,7 @@
 <meta name="description" content="IJAIO 2027 Stage 5 syllabus (Grades 11–12 & pre-university): learning outcomes, assessment format and practice.">
 <meta name="theme-color" content="#FBF8F3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ij27.css?v=11">
+<link rel="stylesheet" href="assets/ij27.css?v=12">
 <style>
 .sh{position:relative;padding:clamp(30px,5vw,64px) 0 0;overflow:hidden}
 .sh .glow1{position:absolute;width:680px;height:680px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,var(--accs) 0%,rgba(255,255,255,0) 70%)}
@@ -134,12 +134,37 @@
 .more > small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
 .more a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1)}
 .more a:hover{background:var(--accs);color:var(--accd)}
+.sh .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.route li{display:grid;grid-template-columns:56px minmax(0,1.25fr) minmax(0,1fr);gap:8px 22px;align-items:center;padding:20px 24px}
+.route .no{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:23px;color:#fff;background:linear-gradient(135deg,var(--ga),var(--gb))}
+.route small{font-size:13px;font-weight:700;color:var(--accd)}
+.route h3{font-size:20px;letter-spacing:-.02em;margin:1px 0 4px;line-height:1.25}
+.route h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--acc)}
+.route h3 a:hover{color:var(--accd)}
+.route p{margin:0;color:var(--ink-2);font-size:15.5px}
+.route .do{background:var(--accs);border-radius:16px;padding:14px 18px}
+.route .do small{display:block}
+.route .do p{color:var(--ink)}
+.route p a,.warm p a{color:var(--accd);font-weight:600}
+.warm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px 34px;padding:24px;margin-bottom:12px}
+.warm h3,.ready h3{font-size:20px}
+.warm p{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.warm ol,.ready ul{margin:0;padding-left:22px;display:grid;gap:10px}
+.warm li::marker{font-weight:700;color:var(--accd)}
+.warm pre{margin:8px 0 0;padding:12px 16px;border-radius:14px;background:#14172B;color:#E7E9F2;font:14px/1.6 var(--mono);overflow-x:auto}
+.warm summary{cursor:pointer;font-weight:700;color:var(--accd);padding:10px 0;min-height:44px}
+.warm summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.ready{display:grid;grid-template-columns:minmax(0,1.6fr) auto;gap:18px 34px;align-items:center;padding:26px;margin-top:12px;box-shadow:0 0 0 2px var(--acc),var(--sh-2)}
+.ready ul{margin-top:10px}
+.ready p{margin:12px 0 0;color:var(--ink-2);font-size:15.5px}
+@media (max-width:860px){.route li{grid-template-columns:48px minmax(0,1fr);padding:18px;align-items:start}.route .no{width:44px;height:44px;border-radius:14px;font-size:20px}.route .do{grid-column:1/-1}.warm,.ready{grid-template-columns:minmax(0,1fr)}.ready .ij-btn{justify-self:start}}
 .pn-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(44px,6vw,72px)}
 </style>
 </head>
 <body class="ij st5">
 <header class="ij-top"><div class="wrap">
-  <a class="ij-mark" href="index.html" aria-label="IJAIO 2027 overview"><i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.1 5.6 5.9.4-4.6 3.8 1.5 5.8L12 14.9l-4.9 3.2 1.5-5.8L4 8.5l5.9-.4z" fill="#fff"/></svg></i><b>IJAIO</b><span>2027</span></a>
+  <a class="ij-mark" href="index.html" aria-label="IJAIO 2027 overview"><i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.1 5.6 5.9.4-4.6 3.8 1.5 5.8L12 14.9l-4.9 3.2 1.5-5.8L4 8.5l5.9-.4z" fill="#fff"/></svg></i><b>IJAIO</b> <span>2027</span></a>
   <nav class="ij-nav" aria-label="Site"><a href="index.html">Overview</a><a href="index.html#stages">Stages</a><a href="genaispiral.html">The spiral</a><a href="index.html#library">Library</a></nav>
   <div class="ij-stages"><small>Stage</small><a class="s1" href="stage1-syllabus.html" title="Stage 1 · Grades 1–3" aria-label="Stage 1">1</a><a class="s2" href="stage2-syllabus.html" title="Stage 2 · Grades 4–6" aria-label="Stage 2">2</a><a class="s3" href="stage3-syllabus.html" title="Stage 3 · Grades 7–8" aria-label="Stage 3">3</a><a class="s4" href="stage4-syllabus.html" title="Stage 4 · Grades 9–10" aria-label="Stage 4">4</a><a class="s5 on" href="stage5-syllabus.html" title="Stage 5 · Grades 11–12 &amp; pre-university" aria-label="Stage 5">5</a></div>
 </div></header>
@@ -152,6 +177,7 @@
       <div class="kick sgrad">From the maths up</div>
       <p class="lede">Foundations and engineering: how models learn, short programs in plain Python, attention and transformers in full, and the design, evaluation and red-teaming of grounded agentic systems.</p>
       <div class="chips"><span class="ij-chip">Grades 11–12 &amp; pre-university</span><span class="ij-chip">Ages 16–19</span><span class="ij-chip">5 pillars + 2027 focus · 27 outcomes</span></div>
+      <div class="cta"><a class="ij-btn dark" href="#start">Start here ↓</a><a class="ij-btn" href="#outcomes">Read the syllabus</a></div>
     </div>
     <div class="art" data-rv><img src="assets/stage5.jpg" alt="" width="720" height="720">
       <div class="badge"><b>5</b><span><strong>120 min · 100 marks</strong>Detailed syllabus</span></div></div>
@@ -163,7 +189,15 @@
   </div>
 </div></section>
 
-<section class="ij-sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap"><div class="three">
+<section class="ij-sec" id="start" style="padding-top:clamp(48px,6vw,80px);scroll-margin-top:40px"><div class="wrap">
+  <div class="ij-head"><span class="eyebrow"><i></i>New to Stage 5?</span><h2>Start <span class="sgrad">here</span></h2><p>A quick check, then five steps to your first questions. Stop after any step and come back later.</p></div>
+  <div class="ij-card warm" data-rv><div><h3>Check first</h3><p>If these are hard, start with Steps 1 to 6 of <a href="basicssenior.html#g1">the nine-step explainer</a>.</p></div>
+    <div><ol><li>Work out the dot product of [1, 2, 0] and [3, −1, 4].</li><li>A search puts the right passage 1st, 3rd and 2nd for three questions. Recall@2 is the share of questions with the right passage in the top two. What is it?</li></ol><details><summary>Show the answers</summary><ol><li>1, because 1 × 3 + 2 × (−1) + 0 × 4 = 1.</li><li>2 out of 3, about 0.67.</li></ol></details></div></div>
+  <ol class="route"><li class="ij-card" data-rv><span class="no" aria-hidden="true">1</span><div><small>Learn</small><h3><a href="basicssenior.html#g7">Steps 7 to 9: attention to writing</a></h3><p>Look back at the earlier steps if a word is new. The NumPy panels are optional.</p></div><div class="do"><small>Now you</small><p>Work out one set of Attention Weights in the <a href="stage5-lab.html">Stage 5 lab</a>, on paper.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">2</span><div><small>Build</small><h3><a href="stage5-notebook.html#s4">Notebook, Builds 4 and 5: loss and attention</a></h3><p>Read cell 6 before you run it. It scores three examples, one by one.</p></div><div class="do"><small>Now you</small><p>Before you run it, write down which example has the largest loss, and why.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">3</span><div><small>Test</small><h3><a href="stage5-notebook.html#s8">Notebook, Build 8: test a retriever</a></h3><p>Before you change anything, write two new questions: one that the passages answer and one that they don’t.</p></div><div class="do"><small>Now you</small><p>Write an answer that names its passage, an honest “I don’t know”, and why one search failed.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">4</span><div><small>Team</small><h3><a href="teamsenior.html?stage=5">AI agents working together</a></h3><p>Trace errors and hidden orders through a team. Then do <a href="stage5-team-lab.html">“Which agent caused it?”</a> in the Team Lab.</p></div><div class="do"><small>Now you</small><p>Name the agent at fault, and give the evidence from your runs.</p></div></li><li class="ij-card" data-rv><span class="no" aria-hidden="true">5</span><div><small>Questions</small><h3><a href="stage5-problem-set-a.html">Set A, questions 1 to 3</a></h3><p>Use paper, and take about two minutes for each. Stop after question 3.</p></div><div class="do"><small>Now you</small><p>Keep your working. If an answer is wrong, find the step that went wrong.</p></div></li></ol>
+  <div class="ij-card ready" data-rv><div><h3>Ready for the whole paper?</h3><ul><li>Work out softmax weights for three scores, with a calculator.</li><li>Say why a good score on questions you tuned for proves little.</li><li>Trace a hidden order through a team of agents, and say where to stop it.</li></ul><p>When you can do these with no help, do all of Set A. Keep Set B for another day, so that every question is new.</p></div><a class="ij-btn dark" href="stage5-problem-set-a.html">Open Set A →</a></div>
+</div></section>
+
+<section class="ij-sec"><div class="wrap"><div class="three">
   <div class="ij-card" data-rv><div class="ico">👥</div><h3>Who it’s for</h3><p>Learners aged about 16–19 in the last two years of school or in pre-university, college, technical or vocational pathways, with the teachers and coaches who prepare them for Stage 5 of IJAIO.</p></div>
   <div class="ij-card" data-rv><div class="ico">🎯</div><h3>What success looks like</h3><p>Learners work out by hand what a model does (weighted sums, attention, loss), read and write short programs in plain Python, and design, measure and red-team complete AI systems, defending every choice with evidence.</p></div>
   <div class="ij-card focus" data-rv><div class="ico">✦</div><h3>Focus of this stage</h3><p>From first principles to working systems: working out, building and stress-testing models with care and evidence.</p></div>

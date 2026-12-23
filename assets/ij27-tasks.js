@@ -138,6 +138,13 @@
   }
 
   /* el('p.big', {title: 'x'}, [child, 'text']) */
+  /* scrolls to a question or heading, and moves the keyboard there too */
+  function show(node) {
+    node.tabIndex = -1;
+    node.focus({ preventScroll: true });
+    node.scrollIntoView();
+  }
+
   function el(spec, attrs, children) {
     var bits = spec.split('.');
     var node = document.createElement(bits[0]);
@@ -821,6 +828,6 @@
 
   window.ijTasks = {
     mount: mount,
-    kit: { el: el, button: button, rich: rich, readNumber: readNumber, kindOf: kindOf, strayPercent: strayPercent, NO_PERCENT: NO_PERCENT, near: near, plural: plural }
+    kit: { el: el, button: button, rich: rich, readNumber: readNumber, kindOf: kindOf, strayPercent: strayPercent, NO_PERCENT: NO_PERCENT, near: near, plural: plural, show: show }
   };
 }());
