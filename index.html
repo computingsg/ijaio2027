@@ -76,6 +76,8 @@
 .sr h3{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05;margin-top:6px}
 .sr .ages{display:flex;gap:6px;flex-wrap:wrap}
 .sr .tag{margin:14px 0 0;color:var(--ink-2);max-width:64ch}
+.tlab{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:22px}
+.tlab>b{font-size:17px}.tlab>span{display:flex;gap:10px;flex-wrap:wrap}
 .sr .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .sr .links a{text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--bg-2);color:var(--ink);transition:background .15s,color .15s}
 .sr .links a:hover{background:var(--accs);color:var(--accd)}
@@ -92,6 +94,19 @@
 .pillars p{margin:0;font-size:14.5px;color:var(--ink-2)}
 @media (max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:540px){.pillars{grid-template-columns:1fr}}
+/* focus */
+.fq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fq .ij-card{padding:22px 22px 24px}
+.fq b{font-family:var(--display);font-size:19px;letter-spacing:-.02em}
+.fq p{margin:8px 0 0;color:var(--ink-2);font-size:15px}
+.yrs{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:16px}
+.yrs div{border-radius:18px;padding:16px 20px;background:var(--bg-2)}
+.yrs small{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.yrs b{font-family:var(--display);font-size:18px}
+.yrs .on{background:linear-gradient(150deg,#141834 0%,#272052 60%,#3B2470 100%);color:#fff}
+.yrs .on small{color:#C9CCE6}
+@media (max-width:900px){.fq{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fq,.yrs{grid-template-columns:1fr}}
 /* thinking */
 .think{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .think > div{padding:clamp(24px,3.4vw,38px);border-radius:28px}
@@ -163,13 +178,13 @@
       <span class="eyebrow"><i></i>Syllabus 2027 · SIMCC</span>
       <h1>International Junior <span class="grad">AI</span> Olympiad</h1>
       <p class="lede">The accessible first rung of the AI olympiad ladder. Five stages take learners from Grade 1 to pre-university, so they learn to think <b>computationally</b> and <b>about AI</b>.</p>
-      <div class="cta"><a class="ij-btn dark" href="#stages">Find your stage →</a><a class="ij-btn" href="#format">See the paper format</a></div>
+      <div class="cta"><a class="ij-btn dark" href="#stages">Find your stage →</a><a class="ij-btn" href="#focus">See the 2027 focus</a></div>
     </div>
     <div class="art" data-rv><img src="assets/hero.jpg" alt="A friendly robot surrounded by building blocks, a neural network, a lightbulb and five coloured steps" width="1600" height="900"></div>
   </div>
   <div class="stats" data-rv>
     <div><b>5</b><span>stages, Grade 1 to pre-university</span></div>
-    <div><b>5</b><span>AI pillars, revisited every year</span></div>
+    <div><b>5</b><span>AI pillars, revisited in every stage</span></div>
     <div><b>2</b><span>practice problem sets per stage</span></div>
     <div><b>100</b><span>marks in every paper</span></div>
   </div>
@@ -237,7 +252,7 @@
   <div class="body">
     <div class="top"><div><span class="kicker">Play and notice</span><h3>Stage 1</h3></div><div class="ages"><span class="ij-chip">Grades 1–3</span><span class="ij-chip">Ages 6–9</span><span class="ij-chip">45 min</span></div></div>
     <p class="tag">A gentle, playful, mostly-unplugged start: recognise AI, follow rules and patterns by hand, and meet generative AI safely.</p>
-    <div class="links"><a href="stage1-ai-in-pictures.html">AI in pictures</a><a href="stage1-lab.html">Learning activities lab</a><a href="stage1-story-ada-adventure.html">Ada's adventure story</a><a href="stage1-play-robo-pet.html">Robo-pet trainer</a><a href="stage1-play-explorables.html">How scientists explore</a><a href="stage1-play-build-a-bot.html">Build-a-Bot workshop</a><a href="stage1-play-how-sure.html">How sure are you?</a></div>
+    <div class="links"><a href="stage1-ai-in-pictures.html">AI in pictures</a><a href="stage1-lab.html">Learning activities lab</a><a href="stage1-team-lab.html">Team lab: AI agents together</a><a href="stage1-story-ada-adventure.html">Ada's adventure story</a><a href="stage1-play-robo-pet.html">Robo-pet trainer</a><a href="stage1-play-explorables.html">How scientists explore</a><a href="stage1-play-build-a-bot.html">Build-a-Bot workshop</a><a href="stage1-play-how-sure.html">How sure are you?</a></div>
     <div class="foot"><a class="ij-btn acc" href="stage1-syllabus.html">Stage 1 syllabus →</a><div class="sets">Problem sets <a href="stage1-problem-set-a.html" aria-label="Problem set A">A</a><a href="stage1-problem-set-b.html" aria-label="Problem set B">B</a></div></div>
   </div>
 </article><article class="ij-card sr st2" data-rv>
@@ -245,7 +260,7 @@
   <div class="body">
     <div class="top"><div><span class="kicker">Rules versus data</span><h3>Stage 2</h3></div><div class="ages"><span class="ij-chip">Grades 4–6</span><span class="ij-chip">Ages 9–12</span><span class="ij-chip">60 min</span></div></div>
     <p class="tag">Rules vs learning from data, first generative-AI mechanics (next-word prediction, prompting, proto-embeddings) and fair evaluation.</p>
-    <div class="links"><a href="basicsjunior.html">First principles of AI</a><a href="stage2-lab.html">Learning activities lab</a><a href="stage2-story-ada-adventure.html">Ada's adventure story</a><a href="stage2-play-doodle-classifier.html">Doodle classifier</a><a href="stage2-play-you-are-the-ai.html">You are the AI</a><a href="stage2-play-fix-the-robot.html">Fix the robot</a><a href="stage2-play-prompt-duel.html">Prompt duel (2 players)</a></div>
+    <div class="links"><a href="basicsjunior.html">First principles of AI</a><a href="stage2-lab.html">Learning activities lab</a><a href="stage2-team-lab.html">Team lab: AI agents together</a><a href="stage2-story-ada-adventure.html">Ada's adventure story</a><a href="stage2-play-doodle-classifier.html">Doodle classifier</a><a href="stage2-play-you-are-the-ai.html">You are the AI</a><a href="stage2-play-fix-the-robot.html">Fix the robot</a><a href="stage2-play-prompt-duel.html">Prompt duel (2 players)</a></div>
     <div class="foot"><a class="ij-btn acc" href="stage2-syllabus.html">Stage 2 syllabus →</a><div class="sets">Problem sets <a href="stage2-problem-set-a.html" aria-label="Problem set A">A</a><a href="stage2-problem-set-b.html" aria-label="Problem set B">B</a></div></div>
   </div>
 </article><article class="ij-card sr st3" data-rv>
@@ -253,7 +268,7 @@
   <div class="body">
     <div class="top"><div><span class="kicker">Build it by hand</span><h3>Stage 3</h3></div><div class="ages"><span class="ij-chip">Grades 7–8</span><span class="ij-chip">Ages 12–14</span><span class="ij-chip">90 min</span></div></div>
     <p class="tag">Hands-on mechanics by hand and in simple Python: n-gram models, tokenisation, a single neuron, the ML pipeline and AI agents.</p>
-    <div class="links"><a href="basicssenior.html">First principles of AI</a><a href="stage3-lab.html">Learning activities lab</a><a href="stage3-notebook.html">Practical notebook</a><a href="stage3-story-ada-adventure.html">Ada's adventure story</a><a href="stage3-story-novel-family-ties.html">Novel · Family Ties</a><a href="stage3-story-novel-friendship.html">Novel · Friendship</a></div>
+    <div class="links"><a href="basicssenior.html">First principles of AI</a><a href="stage3-lab.html">Learning activities lab</a><a href="stage3-team-lab.html">Team lab: AI agents together</a><a href="stage3-notebook.html">Practical notebook</a><a href="stage3-story-ada-adventure.html">Ada's adventure story</a><a href="stage3-story-novel-family-ties.html">Novel · Family Ties</a><a href="stage3-story-novel-friendship.html">Novel · Friendship</a></div>
     <div class="foot"><a class="ij-btn acc" href="stage3-syllabus.html">Stage 3 syllabus →</a><div class="sets">Problem sets <a href="stage3-problem-set-a.html" aria-label="Problem set A">A</a><a href="stage3-problem-set-b.html" aria-label="Problem set B">B</a></div></div>
   </div>
 </article><article class="ij-card sr st4" data-rv>
@@ -261,7 +276,7 @@
   <div class="body">
     <div class="top"><div><span class="kicker">Implement and evaluate</span><h3>Stage 4</h3></div><div class="ages"><span class="ij-chip">Grades 9–10</span><span class="ij-chip">Ages 14–16</span><span class="ij-chip">90 min</span></div></div>
     <p class="tag">Implementation and evaluation: how a transformer generates text, sampling, embeddings and bias, diffusion and grounded agent / RAG design.</p>
-    <div class="links"><a href="basicssenior.html">First principles of AI</a><a href="stage4-lab.html">Learning activities lab</a><a href="stage4-notebook.html">Practical notebook</a><a href="stage4-story-ada-adventure.html">Ada's adventure story</a><a href="stage4-story-deepfake-detectives.html">Story · Deepfake Detectives</a><a href="stage4-story-novel-friendship.html">Novel · Friendship</a></div>
+    <div class="links"><a href="basicssenior.html">First principles of AI</a><a href="stage4-lab.html">Learning activities lab</a><a href="stage4-team-lab.html">Team lab: AI agents together</a><a href="stage4-notebook.html">Practical notebook</a><a href="stage4-story-ada-adventure.html">Ada's adventure story</a><a href="stage4-story-deepfake-detectives.html">Story · Deepfake Detectives</a><a href="stage4-story-novel-friendship.html">Novel · Friendship</a></div>
     <div class="foot"><a class="ij-btn acc" href="stage4-syllabus.html">Stage 4 syllabus →</a><div class="sets">Problem sets <a href="stage4-problem-set-a.html" aria-label="Problem set A">A</a><a href="stage4-problem-set-b.html" aria-label="Problem set B">B</a></div></div>
   </div>
 </article><article class="ij-card sr st5" data-rv>
@@ -269,7 +284,7 @@
   <div class="body">
     <div class="top"><div><span class="kicker">From the maths up</span><h3>Stage 5</h3></div><div class="ages"><span class="ij-chip">Grades 11–12 &amp; pre-university</span><span class="ij-chip">Ages 16–19</span><span class="ij-chip">120 min</span></div></div>
     <p class="tag">Foundations and engineering: how models learn, short programs in plain Python, attention in full, and grounded systems that are measured and red-teamed.</p>
-    <div class="links"><a href="basicssenior.html">First principles of AI</a><a href="stage5-lab.html">Learning activities lab</a><a href="stage5-notebook.html">Practical notebook</a><a href="agentsenior.html">Build an AI agent from scratch</a><a href="stage5-story-novel-family-ties.html">Novel · Family Ties</a><a href="stage5-enrichment.html">Optional enrichment</a></div>
+    <div class="links"><a href="basicssenior.html">First principles of AI</a><a href="stage5-lab.html">Learning activities lab</a><a href="stage5-team-lab.html">Team lab: AI agents together</a><a href="stage5-notebook.html">Practical notebook</a><a href="agentsenior.html">Build an AI agent from scratch</a><a href="stage5-story-novel-family-ties.html">Novel · Family Ties</a><a href="stage5-enrichment.html">Optional enrichment</a></div>
     <div class="foot"><a class="ij-btn acc" href="stage5-syllabus.html">Stage 5 syllabus →</a><div class="sets">Problem sets <a href="stage5-problem-set-a.html" aria-label="Problem set A">A</a><a href="stage5-problem-set-b.html" aria-label="Problem set B">B</a></div></div>
   </div>
 </article></div>
@@ -278,6 +293,13 @@
   <div class="ij-head"><span class="eyebrow"><i></i>The five AI pillars</span><h2>One spine, <span class="grad">from first principles</span></h2>
     <p>Five pillars spiral across every stage, each led by a disposition and deepening from play to design. Generative AI sits at their heart, because the aim is to grow learners from <em>users of AI</em> into <em>creators of it</em>.</p></div>
   <div class="pillars"><div class="ij-card st1" data-rv><div class="num">1</div><h3>Representation</h3><p>Turning the world - words and images - into numbers AI can work with.</p></div><div class="ij-card st2" data-rv><div class="num">2</div><h3>Learning</h3><p>Finding patterns in data, from simple rules to neural networks.</p></div><div class="ij-card st3" data-rv><div class="num">3</div><h3>Generation</h3><p>Predicting and creating new things, the heart of generative AI.</p></div><div class="ij-card st4" data-rv><div class="num">4</div><h3>Interaction &amp; Agency</h3><p>Directing AI and how it acts: prompting, agents, tools, retrieval.</p></div><div class="ij-card st5" data-rv><div class="num">5</div><h3>Responsibility</h3><p>Truth, fairness, safety and human impact, woven through every stage.</p></div></div>
+</div></section>
+<section class="ij-sec" id="focus"><div class="wrap">
+  <div class="ij-head"><span class="eyebrow"><i></i>The 2027 focus</span><h2>AI agents, <span class="grad">working together</span></h2>
+    <p>An AI agent is a program that works towards a goal in steps and can use tools. When several agents share a job, new questions appear. These four run through all five stages, and every paper has one task about them, worth 20 of the 100 marks.</p></div>
+  <div class="fq"><div class="ij-card" data-rv><b>Who does what?</b><p>Sharing out the work, and what has to wait.</p></div><div class="ij-card" data-rv><b>What gets passed on?</b><p>Following a message, and finding where it went wrong.</p></div><div class="ij-card" data-rv><b>Who checks?</b><p>Looking at the source, not at another agent’s note.</p></div><div class="ij-card" data-rv><b>Who decides?</b><p>When an agent must stop and ask a person.</p></div></div>
+  <div class="yrs" data-rv><div><small>2026</small><b>One AI agent</b></div><div class="on"><small>2027</small><b>Teams of agents</b></div><div><small>2028 · preview only this year</small><b>World models</b></div></div>
+  <div class="tlab" data-rv><b>Practise in the Team Labs</b><span><a class="ij-btn" href="stage1-team-lab.html">Stage 1</a><a class="ij-btn" href="stage2-team-lab.html">Stage 2</a><a class="ij-btn" href="stage3-team-lab.html">Stage 3</a><a class="ij-btn" href="stage4-team-lab.html">Stage 4</a><a class="ij-btn" href="stage5-team-lab.html">Stage 5</a></span></div>
 </div></section>
 <section class="ij-sec" id="thinking"><div class="wrap">
   <div class="ij-head"><span class="eyebrow"><i></i>The thinking model</span><h2>Computational thinking <span class="grad">+ AI thinking</span></h2>
@@ -303,8 +325,8 @@
 </div></section>
 <section class="ij-sec" id="format"><div class="wrap">
   <div class="ij-head"><span class="eyebrow"><i></i>Format at a glance</span><h2>Knowledge, skills, <span class="grad">dispositions</span></h2>
-    <p>Every paper is out of 100 marks. Multiple-choice questions check understanding; structured, practical and design tasks check reasoning and judgement.</p></div>
-  <div class="ij-card fmt" data-rv><div class="r"><span>Stage</span><span>Time</span><span>Paper</span></div><div class="r st1"><div class="b"><i></i><div>Stage 1<small>Grades 1–3</small></div></div><div class="d">45 min</div><div class="p">20 MCQ [60] + 2 structured tasks [40] · 100 marks</div></div><div class="r st2"><div class="b"><i></i><div>Stage 2<small>Grades 4–6</small></div></div><div class="d">60 min</div><div class="p">30 MCQ [60] + 2 structured tasks [40] · 100 marks</div></div><div class="r st3"><div class="b"><i></i><div>Stage 3<small>Grades 7–8</small></div></div><div class="d">90 min</div><div class="p">20 MCQ [40] + 3 structured / practical tasks [60] · 100 marks</div></div><div class="r st4"><div class="b"><i></i><div>Stage 4<small>Grades 9–10</small></div></div><div class="d">90 min</div><div class="p">20 MCQ [40] + 3 structured / design / practical tasks [60] · 100 marks</div></div><div class="r st5"><div class="b"><i></i><div>Stage 5<small>Grades 11–12 &amp; pre-university</small></div></div><div class="d">120 min</div><div class="p">20 MCQ [40] + 3 tasks [60]: mathematical, implementation, system design · 100 marks</div></div></div>
+    <p>Every paper is out of 100 marks. Section A has short questions, and most give you a rule and ask you to work something out. Section B has longer tasks that check reasoning, design and judgement.</p></div>
+  <div class="ij-card fmt" data-rv><div class="r"><span>Stage</span><span>Time</span><span>Paper</span></div><div class="r st1"><div class="b"><i></i><div>Stage 1<small>Grades 1–3</small></div></div><div class="d">45 min</div><div class="p">20 questions [60] + 2 structured tasks [40] · 100 marks</div></div><div class="r st2"><div class="b"><i></i><div>Stage 2<small>Grades 4–6</small></div></div><div class="d">60 min</div><div class="p">30 questions [60] + 2 structured tasks [40] · 100 marks</div></div><div class="r st3"><div class="b"><i></i><div>Stage 3<small>Grades 7–8</small></div></div><div class="d">90 min</div><div class="p">10 questions [40] + 3 structured / practical tasks [60] · 100 marks</div></div><div class="r st4"><div class="b"><i></i><div>Stage 4<small>Grades 9–10</small></div></div><div class="d">90 min</div><div class="p">10 questions [40] + 3 structured / design / practical tasks [60] · 100 marks</div></div><div class="r st5"><div class="b"><i></i><div>Stage 5<small>Grades 11–12 &amp; pre-university</small></div></div><div class="d">120 min</div><div class="p">10 questions [40] + 3 tasks [60]: mathematical, implementation, system design · 100 marks</div></div></div>
 </div></section>
 <section class="ij-sec"><div class="wrap">
   <div class="road" data-rv>

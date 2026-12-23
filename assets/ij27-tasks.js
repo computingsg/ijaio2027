@@ -52,6 +52,7 @@
     node.innerHTML = escapeHtml(text)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/~([^~]+)~/g, '<sub>$1</sub>')
+      .replace(/\^([^^]+)\^/g, '<sup>$1</sup>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     return node;
   }
@@ -534,7 +535,7 @@
         ]));
       } else {
         var typed = (part.questions || []).some(isTyped);
-        box.append(el('p.tb-tip', null, ['2 marks for each answer.' + (typed ? ' If a number is wrong but your method is right, you can still get 1.' : '')]));
+        box.append(el('p.tb-tip', null, [(part.prove ? '2 marks for this answer.' : '2 marks for each answer.') + (typed ? ' If a number is wrong but your method is right, you can still get 1.' : '')]));
       }
 
       (part.questions || []).forEach(function (q, i) {
@@ -629,6 +630,13 @@
         var field = typeof f === 'string' ? { label: f } : f;
         return el('label.tb-field' + (field.code || field.wide ? '.is-wide' : ''), null, [rich(field.label), area(i, field.rows, field.code)]);
       }));
+      if (part.prove) {
+        box.append(el('div.tb-prove', null, [
+          el('p', null, [el('b', null, ['Show why (2 marks)'])]),
+          el('p', null, [rich(part.prove.text)]),
+          el('p.tb-tip', null, [el('b', null, ['To get the marks: ']), rich(part.prove.goal + '.')])
+        ]));
+      }
       if (part.pad) {
         var pad = drawingPad(name, mem.ops, save);
         if (part.pad === 'open') {
@@ -793,5 +801,8 @@
     };
   }
 
-  window.ijTasks = { mount: mount };
+  window.ijTasks = {
+    mount: mount,
+    kit: { el: el, button: button, rich: rich, readNumber: readNumber, near: near, plural: plural }
+  };
 }());

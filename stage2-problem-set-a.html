@@ -6,7 +6,7 @@
 <title>Stage 2 · Problem Set A · IJAIO 2027</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/ij27.css?v=11">
-<link rel="stylesheet" href="assets/ij27-tasks.css?v=2">
+<link rel="stylesheet" href="assets/ij27-tasks.css?v=4">
 </head>
 <body>
 <x-dc>
@@ -21,8 +21,9 @@
   ::selection{background:#8A5A04;color:#FFFFFF}
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
-<script src="problem-set-a-data.js?v=6"></script>
-<script src="assets/ij27-tasks.js?v=2"></script>
+<script src="problem-set-a-data.js?v=9"></script>
+<script src="assets/ij27-tasks.js?v=3"></script>
+<script src="assets/ij27-mcq.js?v=1"></script>
 </helmet>
 <div ref="{{ setRoot }}" style="font-family:'Inter',system-ui,sans-serif;background:#FFFAF2;color:#2A2112;line-height:1.6;overflow-x:hidden">
 
@@ -44,7 +45,7 @@
         <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:0 0 10px">Stage 2</h1>
         <div style="font-size:15px;color:#434865;margin-bottom:14px">Grades 4–6 · 60 minutes · Total 100 marks (full paper)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #F3E4CB;color:#805303">Section A · 30 MCQ [60]</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #F3E4CB;color:#805303">Section A · 30 questions [60]</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #F3E4CB;color:#805303">Section B · 2 Structured [40]</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #F3E4CB;color:#805303">Prompting & fairness</span>
         </div>
@@ -63,7 +64,7 @@
     </div>
 
     <div style="margin-top:20px;background:#FFFFFF;border:2px solid #F3E4CB;border-radius:20px;padding:18px 22px;font-size:14px;color:#5A4B30">
-      <b style="color:#805303;font-family:'Plus Jakarta Sans',sans-serif">How to use this problem set.</b> Section A questions are interactive - tap an answer to check it and read a short reason. Section B has two longer tasks. Answer a part, then tap <b>“Check my answer”</b>. The page marks some parts. Mark the rest with a partner, teacher or parent, using the list it shows. Your answers stay on this computer until you close the tab.
+      <b style="color:#805303;font-family:'Plus Jakarta Sans',sans-serif">How to use this problem set.</b> In Section A, tap an answer to see if it is right and why. Section B has two longer tasks. Answer a part, then tap <b>“Check my answer”</b>. The page marks some parts. Mark the rest with a partner, teacher or parent, using the list it shows. Your answers stay on this computer until you close the tab.
     </div>
 
     <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
@@ -78,37 +79,9 @@
       <span style="font-size:12.5px;color:#5F6488">Maps each question to its syllabus learning outcome.</span>
     </div>
 
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section A · Multiple Choice</h2>
-    <p style="font-size:14px;color:#434865;margin:0 0 20px">Choose the one best answer. There is no penalty for a wrong try.</p>
-    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
-      <div style="padding:40px;text-align:center;font-family:'JetBrains Mono',monospace;color:#7A5F2C">Loading problem set…</div>
-    </sc-if>
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <sc-for list="{{ questions }}" as="q" hint-placeholder-count="4">
-        <div style="background:#FFFFFF;border:2px solid #F3E4CB;border-radius:24px;padding:22px 24px">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;color:#805303">Q{{ q.num }}</span><sc-for list="{{ q.tags }}" as="tg" hint-placeholder-count="1"><span style="{{ tg.style }}">{{ tg.label }}</span></sc-for></div>
-            <div style="display:flex;align-items:center;gap:8px"><span style="{{ q.loStyle }}"><sc-for list="{{ q.lo }}" as="l" hint-placeholder-count="1"><span style="{{ l.style }}">{{ l.id }}</span></sc-for></span><span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#7A5F2C">{{ q.marksTxt }}</span></div>
-          </div>
-          <div style="font-size:16px;font-weight:500;margin-bottom:8px">{{ q.qHtml }}</div>
-          <sc-if value="{{ q.hasByhand }}" hint-placeholder-val="{{ false }}">
-            <div style="font-size:22px;text-align:center;background:#FEF3E1;border:2px dashed #F0D5A6;border-radius:14px;padding:14px;margin-bottom:12px">{{ q.byhandHtml }}</div>
-          </sc-if>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="4">
-              <button onClick="{{ o.click }}" style="{{ o.style }}">
-                <span style="{{ o.badgeStyle }}">{{ o.label }}</span>
-                <span style="flex:1">{{ o.text }}</span>
-                <span style="font-weight:700;font-size:15px;color:{{ o.markColor }}">{{ o.mark }}</span>
-              </button>
-            </sc-for>
-          </div>
-          <div style="{{ q.explainStyle }}">
-            <div style="margin-top:12px;background:#FEF3E1;border-left:4px solid #E8970C;border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;color:#7A571A"><b style="color:#805303">Why:</b> {{ q.explainHtml }}</div>
-          </div>
-        </div>
-      </sc-for>
-    </div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section A · Short Questions</h2>
+    <p style="font-size:14px;color:#434865;margin:0 0 20px">There are 30 questions, each worth 2 marks. Choose the one best answer. There is no penalty for a wrong try.</p>
+    <div class="tb" ref="{{ setQuestions }}"></div>
 
     <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section B · Structured Tasks</h2>
     <p style="font-size:17px;color:#434865;margin:0 0 20px;max-width:46em">There are two tasks. Each part shows its marks and how to get them. You can draw, write, or say your answer while someone writes it down.</p>
@@ -125,19 +98,19 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:900}}">
 class Component extends DCLogic {
-  band = 'stage2';
-  theme = { accent: '#E8970C', deep: '#986204', line: '#F3E4CB' };
-  state = { data: null, answers: {}, teacher: false };
+  state = { data: null, earned: 0, max: 0, teacher: false };
+  look = { deep: '#986204', line: '#F3E4CB' };
   setRoot = (el) => { this._root = el; };
-  setTasks = (el) => { this._tasksEl = el; this.mountTasks(); };
+  setQuestions = (el) => { this._questionsEl = el; this.mountAll(); };
+  setTasks = (el) => { this._tasksEl = el; this.mountAll(); };
 
   componentDidMount() {
     const init = () => {
-      const S = (typeof window !== 'undefined') && window.SPECIMENS_STD;
-      if (S && S[this.band]) {
-        this.setState({ data: S[this.band] });
-        this._taskData = S[this.band].structured;
-        this.mountTasks();
+      const S = window.SPECIMENS_STD;
+      if (S && S.stage2) {
+        this._data = S.stage2;
+        this.setState({ data: this._data });
+        this.mountAll();
       } else {
         this._t = setTimeout(init, 60);
       }
@@ -146,11 +119,18 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { if (this._t) clearTimeout(this._t); }
 
-  choose(i, j) { this.setState(s => (s.answers[i] !== undefined ? null : { answers: { ...s.answers, [i]: j } })); }
-  mountTasks() {
-    if (this._tasksEl && this._taskData && this._tasksOn !== this._tasksEl) {
+  mountAll() {
+    const d = this._data;
+    if (!d) return;
+    if (this._questionsEl && this._questionsOn !== this._questionsEl) {
+      this._questionsOn = this._questionsEl;
+      this._questions = window.ijMcq.mount(this._questionsEl, d.mcqs, {
+        id: 'a2', marks: d.marks, ...this.look, onScore: (earned, max) => this.setState({ earned, max }),
+      });
+    }
+    if (this._tasksEl && this._tasksOn !== this._tasksEl) {
       this._tasksOn = this._tasksEl;
-      this._tasks = window.ijTasks.mount(this._tasksEl, this._taskData, { id: 'a2', stage: 2, deep: '#986204', line: '#F3E4CB' });
+      this._tasks = window.ijTasks.mount(this._tasksEl, d.structured, { id: 'a2', stage: 2, ...this.look });
     }
   }
   toggleTeacher() {
@@ -158,67 +138,28 @@ class Component extends DCLogic {
     this.setState({ teacher: !this.state.teacher });
   }
   reset() {
-    this.setState({ answers: {} });
+    if (this._questions) this._questions.reset();
     if (this._tasks) this._tasks.reset();
     window.scrollTo({ top: 0 });
   }
 
-  tagInfo(cls) {
-    const m = {
-      't-genai': ['#4353B8', '#ECEFFD'], 't-fp': ['#0A6B57', '#E0F4F0'], 't-agent': ['#805303', '#FDEBCB'],
-      't-ethics': ['#A01A5D', '#FCE8F2'], 't-code': ['#5429B8', '#EEE7FE'],
-    };
-    return m[cls] || ['#575C7B', '#F2EFEA'];
-  }
-  chip(label, cls) {
-    const [c, bg] = this.tagInfo(cls);
-    return { label, style: `font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:${bg};color:${c}` };
-  }
-  legacyTag(key) {
-    const m = { genai: ['Generative AI', 't-genai'], agent: ['AI Agent', 't-agent'], byhand: ['First Principles', 't-fp'], ethics: ['AI Ethics', 't-ethics'], code: ['Python', 't-code'], fp: ['First Principles', 't-fp'] };
-    const t = m[key] || [key, 't-fp'];
-    return this.chip(t[0], t[1]);
-  }
-  loChip(id) { const bc = ({stage1:'S1',stage2:'S2',stage3:'S3',stage4:'S4'})[this.band]; const m = String(id).match(/^([A-Z][A-Z0-9])\.P(\d+)\.(\d+)$/); const label = m ? (m[1] === bc ? (m[2] + '.' + m[3]) : (m[1] + ' ' + m[2] + '.' + m[3])) : id; const style = `font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:2px 6px;border-radius:6px;background:#ECEFFD;color:#3C53C7;border:1px solid #D0D6F5;white-space:nowrap`; return { id: label, style }; }
-  H(html, tag) { return React.createElement(tag || 'span', { dangerouslySetInnerHTML: { __html: String(html == null ? '' : html) } }); }
-
   renderVals() {
-    const d = this.state.data;
-    const teacher = this.state.teacher;
-    const tLabel = teacher ? '👁  Outcome tags: ON (teacher view)' : '🏫  Show outcome tags (teacher)';
-    const tBtnStyle = `font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;cursor:pointer;border:2px solid ${teacher?'#3C53C7':'#D4D8EE'};background:${teacher?'#3C53C7':'#FFFFFF'};color:${teacher?'#FFFFFF':'#3C53C7'}`;
-    const LABELS = ['A', 'B', 'C', 'D', 'E'];
-    const legend = [['Generative AI', 't-genai'], ['AI Agent', 't-agent'], ['First Principles', 't-fp'], ['AI Ethics', 't-ethics']].map(([l, c]) => this.chip(l, c));
-    if (!d) return { loading: true, questions: [], legend, scoreTxt: '0 / 0', scorePct: 0, reset: () => this.reset(), setTasks: this.setTasks, teacher, teacherLabel: tLabel, teacherBtnStyle: tBtnStyle, teacherBtn: () => this.toggleTeacher() };
-
-    const marks = d.marks;
-    const max = d.mcqs.length * marks;
-    let earned = 0;
-    const questions = d.mcqs.map((m, i) => {
-      const chosen = this.state.answers[i];
-      const answered = chosen !== undefined;
-      if (answered && chosen === m.a) earned += marks;
-      const options = m.o.map((text, j) => {
-        let bg = '#FFFFFF', bc = this.theme.line, col = '#2A2112', badgeBg = '#FCEDD2', badgeCol = this.theme.deep, mark = '', markColor = 'transparent';
-        if (answered) {
-          if (j === m.a) { bg = '#E9F7F0'; bc = '#1F8A58'; badgeBg = '#1F8A58'; badgeCol = '#FFFFFF'; mark = '✓'; markColor = '#1F8A58'; }
-          else if (j === chosen) { bg = '#FDEAED'; bc = '#D63385'; badgeBg = '#D63385'; badgeCol = '#FFFFFF'; mark = '✕'; markColor = '#D63385'; }
-          else { bg = '#FAF6EE'; col = '#7A5F2C'; badgeBg = '#F2EFEA'; badgeCol = '#A5A6AF'; }
-        }
-        const style = `display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:'Inter',sans-serif;font-size:14.5px;padding:13px 15px;border-radius:14px;background:${bg};border:2px solid ${bc};color:${col};cursor:${answered ? 'default' : 'pointer'}`;
-        const badgeStyle = `flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;background:${badgeBg};color:${badgeCol}`;
-        return { label: LABELS[j], text, style, badgeStyle, mark, markColor, click: answered ? (() => {}) : (() => this.choose(i, j)) };
-      });
-      return {
-        num: i + 1, marksTxt: marks + (marks === 1 ? ' mark' : ' marks'),
-        tags: m.tag ? [this.legacyTag(m.tag)] : [],
-        qHtml: this.H(m.q), hasByhand: !!m.byhand, byhandHtml: this.H(m.byhand),
-        options, explainHtml: this.H(m.e),
-        explainStyle: answered ? 'display:block' : 'display:none',
-        lo: (m.lo || []).map(id => this.loChip(id)), loStyle: (teacher ? 'display:inline-flex' : 'display:none') + ';gap:4px;align-items:center',
-      };
-    });
-    return { loading: false, legend, questions, scoreTxt: earned + ' / ' + max, scorePct: max ? Math.round(earned / max * 100) : 0, reset: () => this.reset(), setTasks: this.setTasks, teacher, teacherLabel: tLabel, teacherBtnStyle: tBtnStyle, teacherBtn: () => this.toggleTeacher() };
+    const { data, earned, max, teacher } = this.state;
+    const legend = (data ? window.ijMcq.tagsIn(data.mcqs) : []).map(([label, color, background]) => ({
+      label,
+      style: `font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:${background};color:${color}`,
+    }));
+    return {
+      legend,
+      scoreTxt: earned + ' / ' + max,
+      scorePct: max ? Math.round(earned / max * 100) : 0,
+      reset: () => this.reset(),
+      setQuestions: this.setQuestions,
+      setTasks: this.setTasks,
+      teacherBtn: () => this.toggleTeacher(),
+      teacherLabel: teacher ? '👁  Outcome tags: ON (teacher view)' : '🏫  Show outcome tags (teacher)',
+      teacherBtnStyle: `font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;cursor:pointer;border:2px solid ${teacher ? '#3C53C7' : '#D4D8EE'};background:${teacher ? '#3C53C7' : '#FFFFFF'};color:${teacher ? '#FFFFFF' : '#3C53C7'}`,
+    };
   }
 }
 </script>

@@ -6,9 +6,10 @@
 <title>Stage 1 · Problem Set A · IJAIO 2027</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/ij27.css?v=11">
-<link rel="stylesheet" href="assets/ij27-tasks.css?v=2">
+<link rel="stylesheet" href="assets/ij27-tasks.css?v=4">
 <style>
 .mq-top{display:flex;align-items:center;gap:20px;margin-bottom:16px}
+.mq-lines{display:inline-block;text-align:left;letter-spacing:0;font-size:20px;line-height:1.7}
 .mq-scene{flex:none;width:210px;border-radius:20px;overflow:hidden;background:#FBF1E6}
 .mq-text{flex:1;font-size:21px;line-height:1.45;font-weight:600}
 .mq-scene img,.mq-pic img{display:block;width:100%;height:auto;aspect-ratio:1/1}
@@ -19,16 +20,16 @@
 .mq-cap{display:flex;align-items:flex-start;gap:9px;padding:11px 11px 13px;width:100%;box-sizing:border-box;overflow-wrap:break-word}.mq-cap>span:nth-child(2){min-width:0}
 @media (max-width:760px){.mq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.mq-top{flex-direction:column;align-items:stretch;gap:12px}.mq-scene{width:min(240px,100%);margin:0 auto}.mq-text{font-size:19px}.mq-cap{flex-wrap:wrap;justify-content:space-between;padding:9px 9px 11px;gap:6px;font-size:16px}.mq-cap>span:nth-child(2){order:3;flex:0 0 100%!important}}
-body.nopics .mq-scene,body.nopics .mq-pic{display:none}
-body.nopics .mq-grid{grid-template-columns:minmax(0,1fr);gap:8px}
-body.nopics .mq-cap{flex-wrap:nowrap;align-items:center;padding:12px 14px;gap:12px}
-body.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
+.nopics .mq-scene,.nopics .mq-pic{display:none}
+.nopics .mq-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.nopics .mq-cap{flex-wrap:nowrap;align-items:center;padding:12px 14px;gap:12px}
+.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
 @media print{.mq-top,.mq-opt{break-inside:avoid}}
 </style>
 </head>
 <body>
 <script src="assets/ij27-readaloud.js?v=2"></script>
-<script src="assets/ij27-tasks.js?v=2"></script>
+<script src="assets/ij27-tasks.js?v=3"></script>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +42,7 @@ body.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
   ::selection{background:#C23346;color:#FFFFFF}
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
-<script src="problem-set-a-data.js?v=6"></script>
+<script src="problem-set-a-data.js?v=9"></script>
 </helmet>
 <div ref="{{ setRoot }}" style="font-family:'Inter',system-ui,sans-serif;background:#FEF3F4;color:#2A1417;line-height:1.6;overflow-x:hidden">
 
@@ -63,7 +64,7 @@ body.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
         <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:0 0 10px">Stage 1</h1>
         <div style="font-size:15px;color:#4A4F6F;margin-bottom:14px">Grades 1–3 · 45 minutes · Total 100 marks (full paper)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #FCDDE1;color:#C23346">Section A · 20 MCQ [60]</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #FCDDE1;color:#C23346">Section A · 20 questions [60]</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #FCDDE1;color:#C23346">Section B · 2 Structured [40]</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:2px solid #FCDDE1;color:#C23346">Mostly unplugged</span>
         </div>
@@ -98,14 +99,14 @@ body.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
       <button onClick="{{ picsBtn }}" style="{{ picsBtnStyle }}">{{ picsLabel }}</button>
     </div>
 
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section A · Multiple Choice</h2>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:clamp(34px,5vw,54px) 0 6px">Section A · Short Questions</h2>
     <p style="font-size:14px;color:#4A4F6F;margin:0 0 20px">Choose the one best answer. There is no penalty for a wrong try.</p>
     <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
       <div style="padding:40px;text-align:center;font-family:'JetBrains Mono',monospace;color:#5F6488">Loading problem set…</div>
     </sc-if>
     <div style="display:flex;flex-direction:column;gap:16px">
       <sc-for list="{{ questions }}" as="q" hint-placeholder-count="4">
-        <div style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:24px;padding:22px 24px">
+        <div class="{{ q.cardClass }}" style="background:#FFFFFF;border:2px solid #FCDDE1;border-radius:24px;padding:22px 24px">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;color:#C23346">Q{{ q.num }}</span><sc-for list="{{ q.tags }}" as="tg" hint-placeholder-count="1"><span style="{{ tg.style }}">{{ tg.label }}</span></sc-for></div>
             <div style="display:flex;align-items:center;gap:8px"><span style="{{ q.loStyle }}"><sc-for list="{{ q.lo }}" as="l" hint-placeholder-count="1"><span style="{{ l.style }}">{{ l.id }}</span></sc-for></span><span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#5F6488">{{ q.marksTxt }}</span></div>
@@ -128,7 +129,7 @@ body.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
             </sc-for>
           </div>
           <div style="{{ q.explainStyle }}">
-            <div style="margin-top:12px;background:#FEEEF0;border-left:4px solid #F36678;border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;color:#7A323C"><b style="color:#C23346">Why:</b> {{ q.explainHtml }}</div>
+            <div style="margin-top:12px;background:#FEEEF0;border-left:4px solid #F36678;border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;color:#7A323C"><sc-if value="{{ q.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom:8px"><b style="color:#C23346">Your answer:</b> {{ q.noteHtml }}</div></sc-if><b style="color:#C23346">Why:</b> {{ q.explainHtml }}</div>
           </div>
         </div>
       </sc-for>
@@ -149,7 +150,7 @@ body.nopics .mq-cap>span:nth-child(2){order:0;flex:1!important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:900}}">
 class Component extends DCLogic {
-  band = 'stage1';
+  stageKey = 'stage1';
   theme = { accent: '#F36678', deep: '#C23346', line: '#FCDDE1' };
   state = { data: null, answers: {}, teacher: false, hidePics: false };
   setRoot = (el) => { this._root = el; };
@@ -159,9 +160,9 @@ class Component extends DCLogic {
     try { if (localStorage.getItem('ij27-hide-pics') === '1') this.setPics(true); } catch (e) { /* storage is off */ }
     const init = () => {
       const S = (typeof window !== 'undefined') && window.SPECIMENS_STD;
-      if (S && S[this.band]) {
-        this.setState({ data: S[this.band] });
-        this._taskData = S[this.band].structured;
+      if (S && S[this.stageKey]) {
+        this.setState({ data: S[this.stageKey] });
+        this._taskData = S[this.stageKey].structured;
         this.mountTasks();
       }
       else { this._t = setTimeout(init, 60); }
@@ -203,7 +204,7 @@ class Component extends DCLogic {
   tagInfo(cls) {
     const m = {
       't-genai': ['#4353B8', '#ECEFFD'], 't-fp': ['#0A6B57', '#E0F4F0'], 't-agent': ['#805303', '#FDEBCB'],
-      't-ethics': ['#A01A5D', '#FCE8F2'], 't-code': ['#5429B8', '#EEE7FE'],
+      't-ethics': ['#A01A5D', '#FCE8F2'], 't-code': ['#5429B8', '#EEE7FE'], 't-test': ['#1F6A3A', '#E3F5E8'],
     };
     return m[cls] || ['#575C7B', '#F2EFEA'];
   }
@@ -212,11 +213,11 @@ class Component extends DCLogic {
     return { label, style: `font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:${bg};color:${c}` };
   }
   legacyTag(key) {
-    const m = { genai: ['Generative AI', 't-genai'], agent: ['AI Agent', 't-agent'], byhand: ['First Principles', 't-fp'], ethics: ['AI Ethics', 't-ethics'], code: ['Python', 't-code'], fp: ['First Principles', 't-fp'] };
+    const m = { genai: ['Generative AI', 't-genai'], agent: ['AI Agent', 't-agent'], byhand: ['First Principles', 't-fp'], ethics: ['AI Ethics', 't-ethics'], code: ['Python', 't-code'], test: ['Fair Testing', 't-test'], fp: ['First Principles', 't-fp'] };
     const t = m[key] || [key, 't-fp'];
     return this.chip(t[0], t[1]);
   }
-  loChip(id) { const bc = ({stage1:'S1',stage2:'S2',stage3:'S3',stage4:'S4'})[this.band]; const m = String(id).match(/^([A-Z][A-Z0-9])\.P(\d+)\.(\d+)$/); const label = m ? (m[1] === bc ? (m[2] + '.' + m[3]) : (m[1] + ' ' + m[2] + '.' + m[3])) : id; const style = `font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:2px 6px;border-radius:6px;background:#ECEFFD;color:#3C53C7;border:1px solid #D0D6F5;white-space:nowrap`; return { id: label, style }; }
+  loChip(id) { const bc = ({stage1:'S1',stage2:'S2',stage3:'S3',stage4:'S4'})[this.stageKey]; const m = String(id).match(/^([A-Z][A-Z0-9])\.P(\d+)\.(\d+)$/); const label = m ? (m[1] === bc ? (m[2] + '.' + m[3]) : (m[1] + ' ' + m[2] + '.' + m[3])) : id; const style = `font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:2px 6px;border-radius:6px;background:#ECEFFD;color:#3C53C7;border:1px solid #D0D6F5;white-space:nowrap`; return { id: label, style }; }
   H(html, tag) { return React.createElement(tag || 'span', { dangerouslySetInnerHTML: { __html: String(html == null ? '' : html) } }); }
 
   pic(i, part) {
@@ -236,7 +237,7 @@ class Component extends DCLogic {
       picsLabel: hide ? '🖼  Show pictures' : '🙈  Hide pictures',
       picsBtnStyle: `font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;cursor:pointer;border:2px solid ${hide ? '#C23346' : '#FCD4D9'};background:${hide ? '#C23346' : '#FFFFFF'};color:${hide ? '#FFFFFF' : '#C23346'}`,
     };
-    const legend = [['Generative AI', 't-genai'], ['AI Agent', 't-agent'], ['First Principles', 't-fp'], ['AI Ethics', 't-ethics']].map(([l, c]) => this.chip(l, c));
+    const legend = [['Generative AI', 't-genai'], ['AI Agent', 't-agent'], ['First Principles', 't-fp'], ['AI Ethics', 't-ethics'], ['Fair Testing', 't-test']].map(([l, c]) => this.chip(l, c));
     if (!d) return { loading: true, questions: [], legend, scoreTxt: '0 / 0', scorePct: 0, reset: () => this.reset(), setTasks: this.setTasks, teacher, teacherLabel: tLabel, teacherBtnStyle: tBtnStyle, teacherBtn: () => this.toggleTeacher(), ...pics };
 
     const marks = d.marks;
@@ -246,6 +247,7 @@ class Component extends DCLogic {
       const chosen = this.state.answers[i];
       const answered = chosen !== undefined;
       if (answered && chosen === m.a) earned += marks;
+      const note = answered && m.w ? m.w[chosen] : '';
       const options = m.o.map((text, j) => {
         let bg = '#FFFFFF', bc = this.theme.line, col = '#2A1417', badgeBg = '#FDE5E8', badgeCol = this.theme.deep, mark = '', markColor = 'transparent';
         if (answered) {
@@ -255,15 +257,15 @@ class Component extends DCLogic {
         }
         const style = `font-family:'Inter',sans-serif;background:${bg};border:3px solid ${bc};color:${col};cursor:${answered ? 'default' : 'pointer'}`;
         const badgeStyle = `flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;background:${badgeBg};color:${badgeCol}`;
-        return { pic: this.pic(i, LABELS[j].toLowerCase()), label: LABELS[j], text, style, badgeStyle, mark, markColor, click: answered ? (() => {}) : (() => this.choose(i, j)) };
+        return { pic: m.np ? null : this.pic(i, LABELS[j].toLowerCase()), label: LABELS[j], text, style, badgeStyle, mark, markColor, click: answered ? (() => {}) : (() => this.choose(i, j)) };
       });
       return {
         speakLabel: 'Listen to question ' + (i + 1),
-        speak: () => this.read([m.q, m.byhand ? 'Look at the box.' : ''].concat(answered ? ['The answer is ' + LABELS[m.a] + ', ' + m.o[m.a], m.e] : m.o.map((o, j) => LABELS[j] + ', ' + o))),
-        pic: this.pic(i, 'q'), num: i + 1, marksTxt: marks + (marks === 1 ? ' mark' : ' marks'),
+        speak: () => this.read([m.q, m.say || (m.byhand ? 'Look at the box.' : '')].concat(answered ? [note, 'The answer is ' + LABELS[m.a] + ', ' + m.o[m.a], m.e] : m.o.map((o, j) => LABELS[j] + ', ' + o))),
+        cardClass: m.np ? 'mq-card nopics' : 'mq-card', pic: m.np ? null : this.pic(i, 'q'), num: i + 1, marksTxt: marks + (marks === 1 ? ' mark' : ' marks'),
         tags: m.tag ? [this.legacyTag(m.tag)] : [],
         qHtml: this.H(m.q), hasByhand: !!m.byhand, byhandHtml: this.H(m.byhand),
-        options, explainHtml: this.H(m.e),
+        options, explainHtml: this.H(m.e), hasNote: !!note, noteHtml: this.H(note),
         explainStyle: answered ? 'display:block' : 'display:none',
         lo: (m.lo || []).map(id => this.loChip(id)), loStyle: (teacher ? 'display:inline-flex' : 'display:none') + ';gap:4px;align-items:center',
       };
