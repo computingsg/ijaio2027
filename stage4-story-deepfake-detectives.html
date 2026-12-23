@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ijaio27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://ijaio27.goatcounter.com; base-uri 'none'; form-action 'none'; script-src-elem 'self' https://static.cloudflareinsights.com">
+<!-- /guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -469,29 +472,7 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
 
 </div>
 
-<script>
-  // reading progress bar
-  addEventListener('scroll',()=>{
-    const h=document.documentElement;
-    document.getElementById('rp').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-  });
-
-  // copy a code block
-  function copyCode(btn){
-    const pre=btn.closest('.codewrap').querySelector('pre');
-    navigator.clipboard.writeText(pre.innerText).then(()=>{
-      const t=btn.textContent; btn.textContent='copied!';
-      setTimeout(()=>btn.textContent=t,1400);
-    });
-  }
-
-  // checkpoint answer: mark feedback span good/bad
-  function answer(fbId, ok, okMsg, badMsg){
-    const fb=document.getElementById(fbId);
-    fb.className='fb '+(ok?'good':'bad');
-    fb.textContent=(ok?'✔ ':'✘ ')+(ok?okMsg:badMsg);
-  }
-</script>
-<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="js/stage4-story-deepfake-detectives.js?v=1"></script>
+<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ijaio27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://ijaio27.goatcounter.com; base-uri 'none'; form-action 'none'">
+<!-- /guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -218,8 +221,7 @@
   <div><h4>Explore</h4><a href="index.html">Overview</a><a href="genaispiral.html">The generative-AI spiral</a><a href="basicsjunior.html">First principles · junior</a><a href="basicssenior.html">First principles · senior</a><a href="agentsenior.html">Build an AI agent</a><a href="teamjunior.html">Agent teams · junior</a><a href="teamsenior.html">Agent teams · senior</a></div>
   <div class="small"><span>IJAIO 2027 · SIMCC · ComputingSG</span><span>For practice and illustration.</span></div>
 </div></footer>
-<script>(function(){var els=[].slice.call(document.querySelectorAll('[data-rv]'));if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)});})();</script>
-<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="js/stage1-syllabus.js?v=1"></script>
+<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

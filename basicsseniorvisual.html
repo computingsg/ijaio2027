@@ -2,6 +2,9 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ijaio27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://ijaio27.goatcounter.com; base-uri 'none'; form-action 'none'">
+<!-- /guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -511,20 +514,7 @@
 <footer>IJAIO 2027 · First-Principles Foundation Series · Senior track (Stages 3–5) · Infographic edition<br>
 <a href="index.html">Back to overview</a> · <a href="basicssenior.html">Hands-on interactive series</a></footer>
 
-<script>
-(function(){
-  if(!('IntersectionObserver' in window)){
-    document.querySelectorAll('.pre').forEach(function(el){el.classList.add('in');});
-    return;
-  }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-    });
-  },{threshold:0.12});
-  document.querySelectorAll('.pre').forEach(function(el){io.observe(el);});
-})();
-</script>
-<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="js/basicsseniorvisual.js?v=1"></script>
+<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

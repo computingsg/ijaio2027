@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<html lang="en"><head><meta charset="UTF-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ijaio27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://ijaio27.goatcounter.com; base-uri 'none'; form-action 'none'; script-src-elem 'self' https://static.cloudflareinsights.com">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>IJAIO 2027 · AI in Pictures · Stage 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,22 +117,7 @@
   <a class="link" href="index.html">🏠 IJAIO overview</a>
 </footer>
 
-<script>
-function tap(button, right) {
-  const card = button.closest('.picbody');
-  const fb = card.querySelector('.fb');
-  card.querySelectorAll('.choice').forEach((b) => b.classList.remove('bad'));
-  button.classList.add(right ? 'good' : 'bad');
-  if (right) {
-    fb.className = 'fb';
-    fb.textContent = '⭐ ' + fb.dataset.yes;
-    card.querySelectorAll('.choice').forEach((b) => { b.disabled = true; });
-  } else {
-    fb.className = 'fb no';
-    fb.textContent = 'Not ' + button.lastChild.textContent + '. Try again!';
-  }
-}
-</script>
-<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="js/stage1-ai-in-pictures.js?v=1"></script>
+<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

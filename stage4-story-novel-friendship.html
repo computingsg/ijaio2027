@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ijaio27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://ijaio27.goatcounter.com; base-uri 'none'; form-action 'none'; script-src-elem 'self' https://static.cloudflareinsights.com">
+<!-- /guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -473,38 +476,7 @@ ren_hyping  = [<span class="s">-0.20, 0.88, 0.35, -0.10</span>] <span class="c">
 
 </div>
 
-<script>
-  // reading progress bar
-  const rp = document.getElementById('rp');
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
-    rp.style.width = (p * 100) + '%';
-  }, { passive: true });
-
-  // checkpoint answers
-  function answer(fbId, ok, msg){
-    const fb = document.getElementById(fbId);
-    fb.textContent = (ok ? '✔ ' : '✘ ') + msg;
-    fb.className = 'fb ' + (ok ? 'good' : 'bad');
-  }
-
-  // story choices: both paths converge
-  function choice(outId, msg){
-    const out = document.getElementById(outId);
-    out.textContent = msg;
-    out.style.display = 'block';
-  }
-
-  // copy code
-  function copyCode(btn, preId){
-    const txt = document.getElementById(preId).innerText;
-    navigator.clipboard.writeText(txt).then(() => {
-      const old = btn.textContent; btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = old; }, 1400);
-    });
-  }
-</script>
-<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="js/stage4-story-novel-friendship.js?v=1"></script>
+<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

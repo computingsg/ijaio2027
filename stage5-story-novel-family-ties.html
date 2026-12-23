@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ijaio27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://ijaio27.goatcounter.com; base-uri 'none'; form-action 'none'; script-src-elem 'self' https://static.cloudflareinsights.com">
+<!-- /guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -590,37 +593,7 @@ rate = 0.05
 
 </div>
 
-<script>
-  // reading progress bar
-  var rp = document.getElementById('rp');
-  window.addEventListener('scroll', function(){
-    var h = document.documentElement;
-    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
-    rp.style.width = (p * 100) + '%';
-  }, {passive:true});
-
-  // checkpoint feedback
-  function answer(fbId, ok, msg){
-    var fb = document.getElementById(fbId);
-    fb.className = 'fb ' + (ok ? 'good' : 'bad');
-    fb.textContent = (ok ? '✔ ' : '✘ ') + msg;
-  }
-
-  // story choices: reveal the chosen path, hide the buttons
-  function pick(boxId, rowId){
-    document.getElementById(boxId).style.display = 'block';
-    document.getElementById(rowId).style.display = 'none';
-  }
-
-  // copy code blocks
-  function copyCode(btn){
-    var pre = btn.closest('.codewrap').querySelector('pre');
-    var txt = pre.innerText;
-    function done(){ var o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function(){ btn.textContent = o; }, 1400); }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done); }
-    else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); }
-  }
-</script>
-<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="js/stage5-story-novel-family-ties.js?v=1"></script>
+<script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>
