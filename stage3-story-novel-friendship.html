@@ -248,9 +248,9 @@
     <p>They took over the computing room at lunch. Tariq wrote <b>95% ACCURATE</b> on the whiteboard, then underlined <i>accurate</i> so hard the marker squeaked.</p>
 
     <div class="scene"><span class="who">Tariq · marker in hand</span>
-      <p>&ldquo;First: the detector doesn't say yes or no. Underneath, it computes a <b>score</b>: it weighs up its signals, adds them together, and if the total crosses a <b>threshold</b>, it fires: <i>flagged</i>. Like a single neuron: weighted sum in, decision out. Our 92% is just how far past the threshold my essay landed.&rdquo;</p>
+      <p>&ldquo;First: the detector doesn't say yes or no. Underneath, it computes a <b>score</b>: it weighs up its signals, adds them together, and if the total crosses a <b>threshold</b>, it fires: <i>flagged</i>. Like a single neuron: weighted sum in, decision out. Our 92 is just the score my essay got.&rdquo;</p>
       <p>&ldquo;So 92% isn't <i>92% chance you cheated</i>?&rdquo; asked Dev.</p>
-      <p>&ldquo;No. It's the machine's internal enthusiasm. Whether the flag is likely to be <i>right</i> depends on something the score doesn't show you at all.&rdquo; He wrote two words: <b>BASE RATE</b>.</p>
+      <p>&ldquo;No. 92 is the detector's score. To know how often a score like that is right, you'd need the results for lots of essays with similar scores. And whether a flag is likely to be <i>right</i> also depends on something the score doesn't show you at all.&rdquo; He wrote two words: <b>BASE RATE</b>.</p>
     </div>
 
     <p>Here was the whole trick, the thing nobody at the school had done: <b>every test result has four possible fates</b>, and you have to count all four. They drew the table, the <b>confusion matrix</b>, for their school's actual situation. Year 9's spring essays: <span class="num">520</span> in total. Suppose, generously, <span class="num">20</span> really were machine-written and <span class="num">500</span> were honest.</p>
@@ -287,7 +287,7 @@
         <button class="btn" onclick="answer('fb3b',false,'','475 is the number of honest essays correctly left alone (the true negatives): the lucky ones.')">475</button>
       </div>
       <span class="fb" id="fb3b"></span>
-      <div class="labnote">Now the killer question: of all <b>43</b> flagged essays (18 + 25), how many flags point at a guilty essay? 18 ÷ 43 ≈ <b>42%</b>. When cheating is rare, most flags are wrong, even from a &ldquo;95% accurate&rdquo; tool. That's the base-rate trap.</div>
+      <div class="labnote">Now the killer question: of all <b>43</b> flagged essays (18 + 25), how many flags point at a guilty essay? 18 ÷ 43 ≈ <b>42%</b>. When cheating is rare, most flags are wrong, even from a &ldquo;95% accurate&rdquo; tool. That's the base-rate trap. (The 42% is for all the flags together, not only for essays that scored 92.)</div>
     </div>
 
     <div class="scene"><span class="who">Dev · very quietly</span>
@@ -301,7 +301,7 @@
 
     <div class="take"><h3>What Dev and Tariq learned</h3>
       <ul>
-        <li><b>Score + threshold:</b> underneath, the detector computes a weighted score and &ldquo;fires&rdquo; when it crosses a threshold, like a single neuron. 92% is enthusiasm, not evidence.</li>
+        <li><b>Score + threshold:</b> underneath, the detector computes a weighted score and &ldquo;fires&rdquo; when it crosses a threshold, like a single neuron. 92% is a score, not the chance that the flag is right.</li>
         <li><b>Confusion matrix:</b> every result is a TP, FP, TN or FN. You must count all four cells.</li>
         <li><b>Base rates:</b> when real cheating is rare, false positives outnumber true ones: 25 innocent vs 18 guilty flags, so a flag is right only ~42% of the time here.</li>
         <li><b>False positives have faces:</b> &ldquo;5%&rdquo; is an abstraction; twenty-five wrongly accused classmates are not.</li>

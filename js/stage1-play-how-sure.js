@@ -41,9 +41,10 @@ function lockIn(bet){
     else { fb.className='fb ok';
       fb.textContent='✔ Correct! You won '+bet+'⭐.'; }
   } else {
-    stars=Math.max(0,stars-bet);
+    const lost=Math.min(bet,stars);
+    stars-=lost;
     fb.className='fb no';
-    fb.textContent='✘ It was the '+R.opts[R.ans][1]+'! You lost '+bet+'⭐.'+(shown===1?' Next time, get more clues first!':' That was tricky!');
+    fb.textContent='✘ It was the '+R.opts[R.ans][1]+'! '+(lost?'You lost '+lost+'⭐.':'You had no stars to lose.')+(shown===1?' Next time, get more clues first!':' That was tricky!');
   }
   document.getElementById('stars').textContent=stars;
   document.getElementById('confbox').style.display='none';

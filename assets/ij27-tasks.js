@@ -69,9 +69,10 @@
   }
 
   /* Reads "3/4", "0.75", "0,75", "75%" and "−2". Gives every value that the text can mean for that kind of answer.
-     A % sign is only read once, and only where a percentage makes sense: 6% is not 6 things, and 0.36% is not 36%. */
+     A % sign is only read once, and only where a percentage makes sense: 6% is not 6 things, and 0.36% is not 36%.
+     Spaces are fine around / and before %, but "1 2" is not 12. */
   function readNumber(text, kind) {
-    var t = String(text).trim().replace(/[−–]/g, '-').replace(/\s/g, '');
+    var t = String(text).trim().replace(/[−–]/g, '-').replace(/\s*\/\s*/g, '/').replace(/\s+%$/, '%').replace(/^([+-])\s+/, '$1');
     var percent = /%$/.test(t);
     t = t.replace(/%$/, '').replace(/^\+/, '').replace(/^(-?\d*),(\d+)$/, '$1.$2');
     var f = t.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
@@ -91,7 +92,7 @@
   }
 
   function readList(text, kind) {
-    return String(text).replace(/[\[\]()]/g, ' ').replace(/\s+%/g, '%').trim().split(/\s*[;,]\s*|\s+/).filter(Boolean).map(function (t) {
+    return String(text).replace(/[\[\]()]/g, ' ').replace(/\s+%/g, '%').replace(/\s*\/\s*/g, '/').trim().split(/\s*[;,]\s*|\s+/).filter(Boolean).map(function (t) {
       return readNumber(t, kind);
     });
   }
@@ -101,8 +102,19 @@
     return !kindOf(q) && /%/.test(text || '') && canRead(q, String(text).replace(/%/g, ''));
   }
 
-  function near(values, target, tol) {
+  /* tol = how far off is still right. dp is for a question that asks for that many decimal places: the answer is right when
+     it rounds to the same number as the exact value, so 0.923, 0.9231 and 12/13 all match, and 0.929 does not. */
+  function near(values, target, tol, dp) {
+    if (dp !== undefined) {
+      return values.some(function (v) { return roundTo(v, dp) === roundTo(target, dp); });
+    }
     return values.some(function (v) { return Math.abs(v - target) <= (tol || 0) + 1e-9; });
+  }
+
+  /* half goes away from zero; the tiny extra stops 0.0005 from being stored just under the half */
+  function roundTo(v, dp) {
+    var size = Math.round(Math.abs(v) * Math.pow(10, dp) + 1e-7);
+    return v < 0 && size ? -size : size;
   }
 
   function isTyped(q) {
@@ -119,10 +131,10 @@
 
   function isRight(q, given) {
     if (q.num !== undefined) {
-      return near(readNumber(given, kindOf(q)), q.num, q.tol);
+      return near(readNumber(given, kindOf(q)), q.num, q.tol, q.dp);
     }
     if (q.nums !== undefined) {
-      return canRead(q, given) && readList(given, kindOf(q)).every(function (v, i) { return near(v, q.nums[i], q.tol); });
+      return canRead(q, given) && readList(given, kindOf(q)).every(function (v, i) { return near(v, q.nums[i], q.tol, q.dp); });
     }
     return given === q.a;
   }

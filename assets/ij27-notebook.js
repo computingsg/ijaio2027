@@ -223,15 +223,30 @@
       if (e.key === 'Enter' && e.shiftKey) {
         e.preventDefault();
         run([cell]);
-      } else if (e.key === 'Tab') {
-        e.preventDefault();
-        var start = box.selectionStart;
-        box.value = box.value.slice(0, start) + '    ' + box.value.slice(box.selectionEnd);
-        box.selectionStart = box.selectionEnd = start + 4;
-        box.dispatchEvent(new Event('input'));
       }
     });
-    cell.querySelector('.runbtn').addEventListener('click', function () { run([cell]); });
+    var runner = cell.querySelector('.runbtn');
+    runner.addEventListener('click', function () { run([cell]); });
+    /* Tab moves to the next control, as on any page, so indenting has its own button */
+    var indent = document.createElement('button');
+    indent.type = 'button';
+    indent.textContent = '⇥ Indent';
+    indent.title = 'Add four spaces to the start of the line, or of every selected line';
+    indent.style.cssText = 'font:700 12px "JetBrains Mono",monospace;padding:6px 12px;border-radius:8px;background:transparent;color:#E4E8F5;border:1px solid #8D94B5;cursor:pointer;white-space:nowrap';
+    indent.addEventListener('click', function () {
+      var start = box.selectionStart;
+      var end = box.selectionEnd;
+      var from = box.value.lastIndexOf('\n', start - 1) + 1;
+      var lines = box.value.slice(from, end).replace(/^/gm, '    ');
+      var added = from + lines.length - end;
+      box.value = box.value.slice(0, from) + lines + box.value.slice(end);
+      box.focus();
+      box.setSelectionRange(start + 4, end + added);
+      box.dispatchEvent(new Event('input'));
+    });
+    runner.before(indent);
+    runner.style.whiteSpace = 'nowrap';
+    runner.parentNode.style.flexWrap = 'wrap';
     fit(box);
   });
   window.addEventListener('load', function () {

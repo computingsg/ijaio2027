@@ -158,14 +158,14 @@
     <p>That wasn't a nostalgia archive. That was a <b>dataset</b>.</p>
 
     <h3>What a voice actually is</h3>
-    <p>To build anything, they first had to answer a question that sounds philosophical but is brutally practical: <b>what makes a voice a voice?</b> A microphone only records air pressure wiggling thousands of times per second: a long list of numbers. Useless to stare at. So speech systems convert audio into a <b>spectrogram</b>: a picture where time runs left to right, pitch runs bottom to top, and brightness shows how much energy sits at each frequency. Farhan's growled "oi" and his sarcastic drawl each paint a different shape.</p>
+    <p>To build anything, they first had to answer a question that sounds philosophical but is brutally practical: <b>what makes a voice a voice?</b> A microphone only records air pressure wiggling thousands of times per second: a long list of numbers. Useless to stare at. So speech systems convert audio into a <b>spectrogram</b>: a picture where time runs left to right, frequency runs from low at the bottom to high at the top, and brightness shows how much energy sits at each frequency. Farhan's growled "oi" and his sarcastic drawl each paint a different shape.</p>
     <p>And once sound is a picture, the same trick that powers computer vision applies: a <b>convolutional neural network</b> reads the spectrogram exactly the way it reads a photo: as a grid of pixels, scanning small patches for edges and textures, then combining patches into bigger patterns. The network compresses each snippet of Farhan into an <b>embedding</b>: a vector of a few hundred numbers that captures <em>how</em> he sounds (the nasal edge on his vowels, the way his pitch dips before a punchline) while throwing away <em>what</em> he happened to be saying.</p>
-    <p>Two clips of Farhan land close together in that vector space. A clip of Ren lands far away. "Close" has a precise meaning: <b>cosine similarity</b>, the angle between two vectors: <span class="num">1.0</span> means pointing the same way, <span class="num">0</span> means unrelated.</p>
+    <p>Two clips of Farhan land close together in that vector space. A clip of Ren lands far away. "Close" has a precise meaning: <b>cosine similarity</b>, the cosine of the angle between two vectors: <span class="num">1.0</span> means they point the same way, and <span class="num">0</span> means they are at right angles. How low a score must be to mean “a different person” depends on the model, so you have to test it on voices you know.</p>
 
     <div class="codewrap">
       <div class="codebar"><span>voiceprint.py · is this clip Farhan?</span><div class="acts"><button onclick="copyCode(this,'code1')">Copy</button></div></div>
       <pre id="code1"><span class="c"># A voice embedding turns "how someone sounds" into a vector.</span>
-<span class="c"># Cosine similarity measures the angle between two voices.</span>
+<span class="c"># Cosine similarity compares the directions of two voice vectors.</span>
 <span class="k">from</span> math <span class="k">import</span> sqrt
 
 <span class="k">def</span> <span class="n">dot</span>(a, b):

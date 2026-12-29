@@ -101,7 +101,7 @@
   <div class="box">
     <span class="kchip" id="kchip"><span class="kdot"></span><span id="kmsg">Kernel: loading Python…</span></span>
     <button class="runall" id="runall" disabled>▶▶ Run all</button>
-    <span class="hint">Tip: press <b>Shift + Enter</b> inside a cell to run it</span>
+    <span class="hint">Tip: press <b>Shift + Enter</b> inside a cell to run it. <b>Tab</b> moves on to the next button; <b>Indent</b> adds four spaces.</span>
   </div>
 </div>
 
@@ -293,7 +293,7 @@ print(predict(8, 2))</textarea>
     <details class="printed" hidden><summary>What this cell prints</summary><pre>rabbit
 capybara</pre></details>
   </div>
-  <p class="ex">Now <b>evaluate</b>: run every test animal through the model and tally the results. Accuracy comes out at <b>3 / 4 = 0.75</b>, and the confusion counts show exactly <i>where</i> it went wrong: one real rabbit was called a capybara. Look at the culprit: <code>(6, 4)</code> is an unusually big, small-eared rabbit sitting in capybara territory. Real models fail on unusual cases in exactly this way.</p>
+  <p class="ex">Now <b>evaluate</b>: run every test animal through the model and tally the results. We will look closely at the mistakes and try to fix them, so treat these four as <b>development examples</b>. Accuracy comes out at <b>3 / 4 = 0.75</b>, and the confusion counts show exactly <i>where</i> it went wrong: one real rabbit was called a capybara. Look at the culprit: <code>(6, 4)</code> is an unusually big, small-eared rabbit sitting in capybara territory. Real models fail on unusual cases in exactly this way.</p>
   <div class="cell" data-needs="8">
     <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 9 · accuracy + confusion counts</span><button class="runbtn">▶ Run</button></div>
     <textarea class="code" aria-label="Python code, cell 9" spellcheck="false">correct = 0
@@ -316,7 +316,7 @@ print("Confusion counts:", confusion)</textarea>
 Accuracy: 3 / 4 = 0.75
 Confusion counts: {('rabbit', 'rabbit'): 2, ('capybara', 'capybara'): 1, ('rabbit', 'capybara'): 1}</pre></details>
   </div>
-  <p class="try">💡 <b>Try it:</b> add a fifth training rabbit at <code>(6, 5)</code> and re-run both cells. Does the accuracy reach 1.0? More (good) data is often worth more than a cleverer algorithm.</p>
+  <p class="try">💡 <b>Try it:</b> add a fifth training rabbit at <code>(6, 5)</code> and re-run both cells. The accuracy reaches 1.0, but you chose that rabbit <b>after</b> seeing the mistake, so these four animals can no longer give a fair test. Swap the list called <code>test</code> for animals the model has not met: <code>(5, 6, "rabbit"), (7, 5, "capybara"), (3, 7, "rabbit"), (9, 3, "capybara")</code>. Predict the score, then run both cells with your extra rabbit and without it. Did it really make the model better?</p>
 </section>
 
 <!-- Section 6 · Be the LLM · Outcomes: S3.P3.1 (LLM predicts next token from learned probabilities), S3.P3.2 (build a bigram predictor and generate text) -->
@@ -483,7 +483,7 @@ ANSWER:  Sorry, that is outside my scope.
 </footer>
 <footer class="credit">IJAIO 2027 · Stage 3 · In-browser Python Notebook (Pyodide)</footer>
 
-<script src="assets/ij27-notebook.js?v=1"></script>
+<script src="assets/ij27-notebook.js?v=2"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

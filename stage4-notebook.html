@@ -104,7 +104,7 @@
   <div class="box">
     <span class="kchip" id="kchip"><span class="kdot"></span><span id="kmsg">Kernel: loading Python…</span></span>
     <button class="runall" id="runall" disabled>▶▶ Run all</button>
-    <span class="hint">Tip: press <b>Shift + Enter</b> inside a cell to run it</span>
+    <span class="hint">Tip: press <b>Shift + Enter</b> inside a cell to run it. <b>Tab</b> moves on to the next button; <b>Indent</b> adds four spaces.</span>
   </div>
 </div>
 
@@ -495,12 +495,18 @@ def embed(text):                      # toy embedding: word counts
 query = "When does the robotics club meet?"
 q = embed(query)
 
-# cosine() comes from the first cell
-scores = {name: cosine(q, embed(text)) for name, text in docs.items()}
+if any(q):
+    # cosine() comes from the first cell
+    scores = {name: cosine(q, embed(text)) for name, text in docs.items()}
+else:
+    print("No known terms in the question.")
+    scores = {name: 0.0 for name in docs}
+
 for name, s in sorted(scores.items(), key=lambda kv: -kv[1]):
     print(f"{name}: {s:.3f}   {docs[name]}")
 
-top2 = sorted(scores, key=scores.get, reverse=True)[:2]
+best = sorted(scores, key=scores.get, reverse=True)[:2]
+top2 = [name for name in best if scores[name] &gt; 0]
 print("Retrieved:", top2)</textarea>
     <pre class="out" hidden></pre>
     <details class="printed" hidden><summary>What this cell prints</summary><pre>D1: 0.667   The robotics club meets on Tuesdays in Lab 3.
@@ -512,7 +518,8 @@ Retrieved: ['D1', 'D3']</pre></details>
   <p class="ex">Now the generation half: build a <b>grounded prompt</b> that hands the model only the retrieved sources and demands citations. This page has no language model in it, so the two answers printed below are <b>examples written for the first question</b>. Ungrounded, a model must produce <i>something</i>: the next-token objective rewards fluency, not truth, so it may confidently invent "Fridays at 4 pm". Grounded, the correct answer is sitting in the context window with an ID to cite, and a wrong answer is now <b>checkable</b> against <code>[D1]</code>. RAG doesn't make a model honest; it makes the evidence auditable.</p>
   <div class="cell" data-needs="1 13">
     <div class="cellbar"><span class="cno">In [ ]</span><span class="spacer">cell 14 · the grounded prompt</span><button class="runbtn">▶ Run</button></div>
-    <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">prompt = "Answer using ONLY the sources below. Cite the source ID.\n\n"
+    <textarea class="code" aria-label="Python code, cell 14" spellcheck="false">prompt = "Answer using ONLY the sources below. Cite the source ID.\n"
+prompt += "If they do not answer the question, write: The sources do not say.\n\n"
 for name in top2:
     prompt += f"[{name}] {docs[name]}\n"
 prompt += f"\nQ: {query}\nA:"
@@ -526,6 +533,7 @@ else:
     print("If no words do, write: The sources do not say.")</textarea>
     <pre class="out" hidden></pre>
     <details class="printed" hidden><summary>What this cell prints</summary><pre>Answer using ONLY the sources below. Cite the source ID.
+If they do not answer the question, write: The sources do not say.
 
 [D1] The robotics club meets on Tuesdays in Lab 3.
 [D3] The annual robot derby is held in March in the main hall.
@@ -536,7 +544,7 @@ A:
 Example, ungrounded: 'The club meets on Fridays at 4 pm.'  (fluent, invented)
 Example, grounded  : 'The club meets on Tuesdays in Lab 3 [D1].'</pre></details>
   </div>
-  <p class="try">💡 <b>Try it:</b> ask <code>"How much does membership cost?"</code>. Run both cells again. Does the right document win, and which words answer the question? Then ask <code>"What must I wear in the lab?"</code> and note the failure: <code>D4</code> has the answer, but <i>wear</i> matches nothing, so <code>D4</code> isn't retrieved. The honest answer is now “The sources do not say.” Finding a source and answering from it are two separate checks. Word-count vectors miss synonyms; learnt embeddings (section 1) place <i>wear</i> near <i>shoes</i>, which is precisely why real RAG uses them. What retrieval metric would you report for this system, and what counts as a "hit"?</p>
+  <p class="try">💡 <b>Try it:</b> ask <code>"How much does membership cost?"</code>. Run both cells again. Does the right document win, and which words answer the question? Then ask <code>"What must I wear in the lab?"</code> and note the failure: <code>D4</code> has the answer, but <i>wear</i> matches nothing, so <code>D4</code> isn't retrieved. The honest answer is now “The sources do not say.” Finding a source and answering from it are two separate checks. Last, ask <code>"Zebra?"</code>. No document contains that word, so nothing is retrieved and the prompt has no sources at all. Word-count vectors miss synonyms; learnt embeddings (section 1) place <i>wear</i> near <i>shoes</i>, which is precisely why real RAG uses them. What retrieval metric would you report for this system, and what counts as a "hit"?</p>
 </section>
 
 <!-- Section 8 · Audit & model card · Outcomes: S4.P5.1 (interpret fairness metrics and error types), S4.P5.4 (audit a model or dataset for bias and document it in a model card), S4.P5.5 (weigh the societal and environmental costs of a deployment) -->
@@ -612,7 +620,7 @@ print(json.dumps(model_card, indent=2))</textarea>
 </footer>
 <footer class="credit">IJAIO 2027 · Stage 4 · In-browser Python Notebook (Pyodide)</footer>
 
-<script src="assets/ij27-notebook.js?v=1"></script>
+<script src="assets/ij27-notebook.js?v=2"></script>
 <script data-goatcounter="https://ijaio27.goatcounter.com/count" async src="assets/count.js"></script>
 </body>
 </html>

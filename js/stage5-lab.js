@@ -83,18 +83,17 @@ function initCE(){
 
 /* ---------- 5. Convolution size & parameters (S5.P1.4) ---------- */
 function initCV(){
-  let n,k,s,p,out;
-  do{n=pick([28,32,64,224]);k=pick([3,5,7]);s=pick([1,2]);p=pick([0,1,2,3]);out=(n+2*p-k)/s+1;}while(!Number.isInteger(out)||out<1);
+  const n=pick([28,32,64,224]), k=pick([3,5,7]), s=pick([1,2]), p=pick([0,1,2,3]), steps=(n+2*p-k)/s, out=Math.floor(steps)+1;
   const cin=pick([1,3,16]), cout=pick([8,16,32,64]), params=k*k*cin*cout+cout;
   const ask=pick(['size','params']);
   if(ask==='size'){
     const w1=Math.floor((n-k)/s)+1, w2=(n+2*p-k)+1, w3=Math.floor((n+p-k)/s)+1;
     mcCard('cv',`Input ${n} × ${n}, kernel ${k} × ${k}, stride ${s}, padding ${p}.<br>Output height (and width) =`,
       [{t:String(out),ok:true},...[...new Set([w1,w2,w3,out+1,out-1,out*s,n])].filter(v=>v!==out&&v>0).slice(0,3).map(v=>({t:String(v),ok:false}))],
-      `out = (n + 2p − k) / s + 1 = (${n} + ${2*p} − ${k}) / ${s} + 1 = <b>${out}</b>. Padding adds p on <i>both</i> sides; stride divides the number of positions.`);
+      `out = ⌊(n + 2p − k) / s⌋ + 1, where ⌊ ⌋ means round down. (${n} + ${2*p} − ${k}) / ${s} = ${steps}${Number.isInteger(steps)?'':', which rounds down to '+(out-1)}, so out = ${out-1} + 1 = <b>${out}</b>. Padding adds p on <i>both</i> sides. The stride is the size of each step, and a last step that would go past the edge is not taken.`);
   } else {
     mcCard('cv',`A convolution layer with ${cin} input channel${cin>1?'s':''} and ${cout} filters of size ${k} × ${k}, one bias per filter.<br>Trainable parameters =`,
-      [{t:params.toLocaleString(),ok:true},{t:(k*k*cout+cout).toLocaleString(),ok:false},{t:(k*k*cin*cout).toLocaleString(),ok:false},{t:(k*k*cin+cout).toLocaleString(),ok:false}],
+      [{t:params.toLocaleString(),ok:true},...[...new Set([k*k*cout+cout,k*k*cin*cout,k*k*cin+cout,k*k*cin*cout+cin*cout,params+cout])].filter(v=>v!==params).slice(0,3).map(v=>({t:v.toLocaleString(),ok:false}))],
       `Each filter spans every input channel: ${k}×${k}×${cin} = ${k*k*cin} weights + 1 bias. With ${cout} filters: (${k*k*cin} + 1) × ${cout} = <b>${params.toLocaleString()}</b>. The image size does not matter: weights are shared across positions.`);
   }
 }

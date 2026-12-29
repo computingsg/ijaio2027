@@ -40,7 +40,7 @@
   };
   /* share: the answer is a probability, so 78% means 0.78. Any other answer may not have a % sign. */
   const read = (s, share) => {
-    const t = String(s).trim().replace(/,/g, '.').replace(/\s+/g, '');
+    const t = String(s).trim().replace(/,/g, '.').replace(/\s+%$/, '%').replace(/^([+-])\s+/, '$1');
     const m = t.match(/^(-?\d*\.?\d+)(%?)$/);
     if (!m || (m[2] && !share)) {
       return null;

@@ -7,6 +7,8 @@ const FOODS=[
 const KEY='ijaio-stage1-robopet';
 const FEEDS_PER_DAY=6;
 let S=load();
+/* "Pretend it's tomorrow" lasts until the page closes and is never saved, so it cannot hide a real new day */
+let demoDays=0;
 function load(){
   try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&typeof s.fruit==='number') return s; }catch(e){}
   return {fruit:0,animal:0,confused:0,days:[],today:'',fedToday:0};
@@ -14,11 +16,12 @@ function load(){
 function save(){ localStorage.setItem(KEY,JSON.stringify(S)); }
 function dayStr(){ return new Date().toISOString().slice(0,10); }
 function checkDay(){
-  const d=S.pretend||dayStr();
+  const d=dayStr();
   if(S.today!==d){ S.today=d; S.fedToday=0; if(!S.days.includes(d)) S.days.push(d); save(); }
 }
 function totalEx(){ return S.fruit+S.animal; }
-function smartness(){ return Math.max(0,Math.min(95, totalEx()*6 - S.confused*8)); }
+/* how much practice Chirp has had: a game score, not how often it is right */
+function practice(){ return Math.max(0,Math.min(95, totalEx()*6 - S.confused*8)); }
 function stageInfo(){
   const t=totalEx();
   if(t===0) return ['🥚','A mystery egg…'];
@@ -64,21 +67,20 @@ function quiz(){
 }
 function say(t){ document.getElementById('speech').textContent=t; }
 function pretendTomorrow(){
-  const d=new Date(); d.setDate(d.getDate()+ (S.days.length+1));
-  S.pretend=d.toISOString().slice(0,10); checkDay(); refresh();
-  say('A new day! More pictures, please!');
+  checkDay(); demoDays++; S.fedToday=0; save(); refresh();
+  say('A pretend new day! More pictures, please!');
 }
-function resetPet(){ if(confirm('Start over with a new egg? Chirp will forget everything.')){ localStorage.removeItem(KEY); S=load(); checkDay(); refresh(); say('Feed me pictures! That is how I learn.'); } }
+function resetPet(){ if(confirm('Start over with a new egg? Chirp will forget everything.')){ localStorage.removeItem(KEY); S=load(); demoDays=0; checkDay(); refresh(); say('Feed me pictures! That is how I learn.'); } }
 function refresh(){
   const [emo,st]=stageInfo();
   document.getElementById('pet').textContent=emo;
   document.getElementById('stage').textContent=st;
-  const pct=Math.round(smartness());
+  const pct=Math.round(practice());
   document.getElementById('meterPct').textContent=pct+'%';
   document.getElementById('meterFill').style.width=pct+'%';
   document.getElementById('cFruit').textContent='🍎 fruit examples: '+S.fruit;
   document.getElementById('cAnimal').textContent='🐾 animal examples: '+S.animal;
-  document.getElementById('cDays').textContent='📅 days trained: '+S.days.length;
+  document.getElementById('cDays').textContent='📅 days trained: '+(S.days.length+demoDays);
   const full=S.fedToday>=FEEDS_PER_DAY;
   document.getElementById('fullNote').style.display=full?'block':'none';
   document.getElementById('btnFruit').disabled=full;

@@ -224,7 +224,7 @@ day_b          = [<span class="n">0</span>, <span class="n">8</span>, <span clas
       <ul>
         <li><b>Embeddings</b> turn each day into a vector; <b>cosine similarity</b> (dot product ÷ lengths) finds days that rhyme. <span class="muted">(S5.P1.2)</span></li>
         <li><b>Bias is baked in at labelling time</b>: a <b>projection</b> onto the bias direction measures how much, and subtracting it removes that direction only. <span class="muted">(S5.P1.2)</span></li>
-        <li><b>Downstream harm</b>: a biased embedding does not stay in the maths; it reaches promotions, portions, and people. <span class="muted">(S5.P1.3)</span></li>
+        <li><b>Downstream harm</b>: a biased embedding does not stay in the maths; it reaches promotions, portions, and people. Chapter 5 measures it with a fairness audit. <span class="muted">(S5.P5.1)</span></li>
       </ul>
     </div>
 </section>
@@ -529,19 +529,19 @@ rate = 0.05
       <tr><td>Office block</td><td>100</td><td>80</td><td>70</td><td>64</td></tr>
       <tr><td>Construction crews</td><td>50</td><td>40</td><td>30</td><td>24</td></tr>
     </table>
-    <p><b>Demographic parity</b> compares how often each group is confirmed at all: 70% against 60%. <b>Equal opportunity</b> looks only at the honest customers, those who did collect, and asks how often each group was confirmed.</p>
+    <p><b>Demographic parity</b> compares how often each group is confirmed at all: 70% against 60%. <b>Equal opportunity</b> looks only at the orders that were later collected, and asks how often each group was confirmed.</p>
 
     <div class="lab">
       <div class="labhead">Deep dive 5 · Compute the fairness gap</div>
       <p style="margin-top:0">What is the <b>equal opportunity gap</b> between the two groups?</p>
       <div class="btnrow">
-        <button class="btn" onclick="answer('dd5', true, '64 ÷ 80 = 0.80 for the office block and 24 ÷ 40 = 0.60 for the crews. Honest crews were made to wait twice as often: 40% against 20%.')">0.20</button>
+        <button class="btn" onclick="answer('dd5', true, '64 ÷ 80 = 0.80 for the office block and 24 ÷ 40 = 0.60 for the crews. Crews who did collect were made to wait twice as often: 40% against 20%.')">0.20</button>
         <button class="btn" onclick="answer('dd5', false, 'That is the demographic parity gap: 0.70 − 0.60. It counts every order, collected or not.')">0.10</button>
         <button class="btn" onclick="answer('dd5', false, 'That compares precision: 64 ÷ 70 against 24 ÷ 30. It asks how trustworthy a confirmation is, not who is refused one.')">0.11</button>
         <button class="btn" onclick="answer('dd5', false, 'That is 64 − 24 as a share of 100. The groups have different sizes, so compare rates and not counts.')">0.40</button>
       </div>
       <span class="fb" id="dd5" role="status"></span>
-      <div class="labnote">Here both groups collect 80% of their orders, so a perfect model could satisfy both criteria. When the true rates differ between groups, even a perfect model has a demographic parity gap, so someone must choose which criterion matters and say why.</div>
+      <div class="labnote">Here both groups collect 80% of their orders, so a perfect model could satisfy both criteria. When the true rates differ between groups, even a perfect model has a demographic parity gap, so someone must choose which criterion matters and say why. One more question: could a long wait make some people give up and not collect? Then the waiting itself would change these numbers.</div>
     </div>
 
     <p>Pa looked at the 0.60 for a long time. "My construction crews wait more," he said. "Fix it." The cause was the old shortcut from the first week, hiding in a feature called <em>average order value</em>. Wei Jun removed it, measured both gaps again, and put the before and after figures on the model card.</p>

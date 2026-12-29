@@ -173,23 +173,30 @@
       <tr><td><b>V</b> · viral clip</td><td>unknown origin</td><td>[3, 4]</td></tr>
     </table>
 
-    <p>First, the baseline: how similar is the coach <i>to himself</i> across two genuine recordings? <span class="num">cos(A, B) = (5×4 + 0×3) / (5 × 5) = 20/25 = 0.80</span>. Now it's your turn.</p>
+    <p>First, a comparison to start from: how similar are the coach's two genuine recordings to each other? <span class="num">cos(A, B) = (5×4 + 0×3) / (5 × 5) = 20/25 = 0.80</span>. Now it's your turn.</p>
 
     <div class="lab">
       <div class="labhead">Checkpoint 01 · Run the voice line-up</div>
       <p>Compute the cosine similarity between authentic clip <b>A</b> = [5, 0] and the viral clip <b>V</b> = [3, 4]. (Hint: |A| = 5 and |V| = √(9+16) = 5.)</p>
       <div class="btnrow">
         <button class="btn" onclick="answer('fb1a',false,'','Not quite: dot product is 5×3 + 0×4 = 15, and the norms are 5 and 5.')">0.80</button>
-        <button class="btn" onclick="answer('fb1a',true,'cos(A,V) = 15/25 = 0.60. The viral clip sits further from clip A (0.60) than the coach ever sits from himself (0.80). The voiceprint does not belong in his cluster.','')">0.60</button>
+        <button class="btn" onclick="answer('fb1a',true,'cos(A,V) = 15/25 = 0.60. That is lower than the 0.80 between his two genuine clips, so it looks suspicious. But so far you have used only one of his recordings.','')">0.60</button>
         <button class="btn" onclick="answer('fb1a',false,'','Check the dot product: 5×3 + 0×4 = 15, then divide by |A|×|V| = 25.')">0.96</button>
         <button class="btn" onclick="answer('fb1a',false,'','1.0 would mean the vectors point in exactly the same direction; they don\'t.')">1.00</button>
       </div>
       <span class="fb" id="fb1a"></span>
+      <p style="margin-top:14px">Jonas is ready to write "not his voice" on the whiteboard. Priya stops him: "We only tried one recording." Now compare the viral clip <b>V</b> = [3, 4] with the other genuine clip, <b>B</b> = [4, 3].</p>
+      <div class="btnrow">
+        <button class="btn" onclick="answer('fb1c',false,'','That was the score with clip A. For clip B, the dot product is 4×3 + 3×4 = 24.')">0.60</button>
+        <button class="btn" onclick="answer('fb1c',false,'','That is A with B, the two genuine clips. For B with V, the dot product is 4×3 + 3×4 = 24.')">0.80</button>
+        <button class="btn" onclick="answer('fb1c',true,'cos(B,V) = 24/25 = 0.96. The viral clip is closer to clip B than his two genuine clips are to each other. The first score made it look unusual only because of the recording you compared it with.','')">0.96</button>
+      </div>
+      <span class="fb" id="fb1c"></span>
       <p style="margin-top:14px">So what's the honest verdict at this stage?</p>
       <div class="btnrow">
-        <button class="btn" onclick="answer('fb1b',false,'','Too strong. One similarity score from one model is a lead, not a verdict: models have error bars and biases.')">"Proved fake. Case closed"</button>
-        <button class="btn" onclick="answer('fb1b',true,'Exactly. The clip is anomalous, measurably less like the coach than he is like himself, but that is evidence to build on, not a conviction.','')">"Strong lead. Keep investigating"</button>
-        <button class="btn" onclick="answer('fb1b',false,'','0.60 vs a 0.80 self-similarity baseline is a real gap, not noise. The numbers are telling you something.')">"Nothing unusual here"</button>
+        <button class="btn" onclick="answer('fb1b',false,'','The two scores disagree: 0.60 with one genuine clip and 0.96 with the other. That cannot prove anything.')">"Proved fake. Case closed"</button>
+        <button class="btn" onclick="answer('fb1b',true,'Exactly. Two genuine clips cannot show how much one voice normally varies. Ask for many more real recordings, in different rooms and on different microphones, and look for other kinds of evidence.','')">"The voice test can't settle it. Keep investigating"</button>
+        <button class="btn" onclick="answer('fb1b',false,'','A high score does not prove that either. A good voice clone is made to sound like the real person, so it can score high too.')">"0.96 proves it is really him"</button>
       </div>
       <span class="fb" id="fb1b"></span>
     </div>
@@ -209,18 +216,19 @@ A = [<span class="s">5, 0</span>]   <span class="c"># authentic: soldering tutor
 B = [<span class="s">4, 3</span>]   <span class="c"># authentic: award speech</span>
 V = [<span class="s">3, 4</span>]   <span class="c"># viral clip, origin unknown</span>
 
-<span class="k">print</span>(<span class="s">"coach vs himself :"</span>, cosine(A, B))   <span class="c"># 0.80  ← baseline</span>
-<span class="k">print</span>(<span class="s">"coach vs viral   :"</span>, cosine(A, V))   <span class="c"># 0.60  ← anomaly</span></pre>
+<span class="k">print</span>(<span class="s">"genuine A vs genuine B:"</span>, cosine(A, B))   <span class="c"># 0.80</span>
+<span class="k">print</span>(<span class="s">"genuine A vs viral    :"</span>, cosine(A, V))   <span class="c"># 0.60  looks unusual...</span>
+<span class="k">print</span>(<span class="s">"genuine B vs viral    :"</span>, cosine(B, V))   <span class="c"># 0.96  ...until you try B</span></pre>
     </div>
 
     <h3>The caveat Priya writes in red ink</h3>
-    <p>Embeddings inherit the biases of their training data. A speaker model trained mostly on some accents can be <b>less precise on under-represented voices</b>, squeezing them into a smaller region of the space, so genuine clips of those speakers score "suspiciously" low against their own baselines. Coach Rahim's accent may or may not be well represented in this model's training set; Priya doesn't know. So she logs the 0.60 as <i>evidence with a stated limitation</i>, and writes the next task on the whiteboard: <b>figure out how the clip was made</b>. If it's synthetic, something had to synthesise it.</p>
+    <p>Embeddings inherit the biases of their training data. A speaker model trained mostly on some accents can be <b>less precise on under-represented voices</b>, squeezing them into a smaller region of the space, so genuine clips of those speakers score "suspiciously" low against their own baselines. Coach Rahim's accent may or may not be well represented in this model's training set; Priya doesn't know. So she logs all three scores as <i>inconclusive</i>, says why, and writes the next task on the whiteboard: <b>figure out how the clip was made</b>. If it's synthetic, something had to synthesise it.</p>
 
     <div class="take">
       <h3>Evidence logged · Case File 01</h3>
       <ul>
         <li><b>Images are pixel grids;</b> CNNs read them by stacking learned filters: edges → textures → parts. Fake-video artefacts are numeric, hence detectable.</li>
-        <li><b>Embeddings turn voices into vectors;</b> cosine similarity measures the angle between them. Viral clip: <b>0.60</b> vs an authentic-to-authentic baseline of <b>0.80</b>.</li>
+        <li><b>Embeddings turn voices into vectors;</b> cosine similarity compares their directions. The viral clip scored <b>0.60</b> with one genuine recording and <b>0.96</b> with the other, so the voice test alone settles nothing.</li>
         <li><b>Embedded bias is real:</b> a model weak on some accents can under-score genuine speakers, so similarity scores are leads, never verdicts on their own.</li>
       </ul>
     </div>
@@ -328,14 +336,14 @@ V = [<span class="s">3, 4</span>]   <span class="c"># viral clip, origin unknown
 
   <!-- CASE FILE 4 · Syllabus mapping: S4.P2.3 (implement a small classifier), S4.P2.4 (evaluate on accuracy, precision/recall, overfitting; iterate), S4.P5.1 (fairness metrics, false positives/negatives), S4.P5.4 (audit for bias, document in a model card) -->
   <section class="module" id="case4">
-    <div class="mhead"><span class="mno">CASE FILE 04</span><h2>Building the Evidence</h2><span class="th">train/test split · precision &amp; recall · fairness audit · model card</span></div>
+    <div class="mhead"><span class="mno">CASE FILE 04</span><h2>Building the Evidence</h2><span class="th">train/validation/test split · precision &amp; recall · fairness audit · model card</span></div>
 
     <p>Thursday. Mrs Vella agrees to hear the students on Friday afternoon, with the school board's disciplinary lead present. "Bring me something I can defend," she says. Anecdotes about flickering shadows won't survive that room. A trained, tested, documented <b>artefact detector</b> might.</p>
 
     <h3>Building the detector honestly</h3>
-    <p>Priya assembles a dataset: <span class="num">1,000</span> short clips: half genuine recordings, half synthetic clips she generates herself with the same freely available tools the forger likely used. From each clip they extract the artefact features Jonas found by eye, now measured by machine: frame-to-frame shimmer in fine detail, lip-sync offset, spectral seams in the audio. Then the discipline that separates evidence from wishful thinking: a <b>train/test split</b>. The model learns on <span class="num">800</span> clips and is judged on <span class="num">200</span> it has <b>never seen</b>. Skip that, and the model can simply memorise its training clips (<b>overfitting</b>), and its glowing scores mean nothing in the real world, or in Friday's meeting.</p>
+    <p>Priya assembles a dataset: <span class="num">1,000</span> short clips, each from a different recording: <span class="num">700</span> genuine, and <span class="num">300</span> synthetic ones that she generates herself with the same freely available tools the forger likely used. From each clip they extract the artefact features Jonas found by eye, now measured by machine: frame-to-frame shimmer in fine detail, lip-sync offset, spectral seams in the audio. Then the discipline that separates evidence from wishful thinking: a <b>three-way split</b>, with the same mix of real and fake in each part. The model learns on <span class="num">600</span> <b>training</b> clips. The team makes its choices, such as the threshold, on <span class="num">200</span> <b>validation</b> clips. The last <span class="num">200</span> <b>test</b> clips stay locked away until every choice is final. Skip that, and the model can simply memorise its training clips (<b>overfitting</b>), and its glowing scores mean nothing in the real world, or in Friday's meeting.</p>
 
-    <div class="labnote" style="margin:0 0 14px"><b>Optional enrichment.</b> This code uses scikit-learn, a library of ready-made machine-learning tools. The Stage 4 paper does not need it. Read it to see the steps: split, train, score, and try thresholds.</div>
+    <div class="labnote" style="margin:0 0 14px"><b>Optional enrichment.</b> This code uses scikit-learn, a library of ready-made machine-learning tools. The Stage 4 paper does not need it. Read it to see the steps: split, train, score, and try thresholds. It is a fragment: <code>X</code> and <code>y</code> stand for the team's own measurements, so it won't run on its own.</div>
     <div class="codewrap">
       <div class="codebar"><span>artefact_detector.py</span><div class="acts"><button onclick="copyCode(this)">copy</button></div></div>
 <pre><span class="c"># Case File 04: train and honestly evaluate a fake-clip detector</span>
@@ -345,18 +353,23 @@ V = [<span class="s">3, 4</span>]   <span class="c"># viral clip, origin unknown
 
 <span class="c"># X: artefact features per clip (shimmer, lip-sync offset, audio seams)</span>
 <span class="c"># y: 1 = synthetic, 0 = genuine</span>
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=<span class="s">0.2</span>, random_state=<span class="s">7</span>)
+X_tr, X_rest, y_tr, y_rest = train_test_split(
+    X, y, test_size=<span class="s">0.4</span>, stratify=y, random_state=<span class="s">7</span>)
+X_va, X_te, y_va, y_te = train_test_split(
+    X_rest, y_rest, test_size=<span class="s">0.5</span>, stratify=y_rest, random_state=<span class="s">7</span>)
 
-model = LogisticRegression().fit(X_tr, y_tr)          <span class="c"># learn on 800 clips</span>
-probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <span class="c"># score 200 unseen clips</span>
+model = LogisticRegression().fit(X_tr, y_tr)          <span class="c"># learn on 600 clips</span>
+probs = model.predict_proba(X_va)[:, <span class="s">1</span>]               <span class="c"># score 200 validation clips</span>
 
 <span class="k">for</span> t <span class="k">in</span> (<span class="s">0.3</span>, <span class="s">0.5</span>, <span class="s">0.8</span>):                             <span class="c"># try thresholds</span>
     pred = (probs &gt;= t).astype(<span class="s">int</span>)
-    <span class="k">print</span>(t, precision_score(y_te, pred), recall_score(y_te, pred))</pre>
+    <span class="k">print</span>(t, precision_score(y_va, pred), recall_score(y_va, pred))
+
+<span class="c"># X_te and y_te wait until the model and the threshold are final</span></pre>
     </div>
 
-    <h3>Reading the test results</h3>
-    <p>The detector outputs a <b>fakeness score</b> between 0 and 1; the team must choose the <b>threshold</b> above which a clip gets flagged. At a threshold of 0.5, the 200 unseen test clips (60 synthetic, 140 genuine) come out like this: <span class="num">TP = 45</span> fakes correctly flagged, <span class="num">FN = 15</span> fakes missed, <span class="num">FP = 5</span> genuine clips wrongly flagged, <span class="num">TN = 135</span> genuine clips correctly passed.</p>
+    <h3>Reading the validation results</h3>
+    <p>The detector outputs a <b>fakeness score</b> between 0 and 1; the team must choose the <b>threshold</b> above which a clip gets flagged. At a threshold of 0.5, the 200 validation clips (60 synthetic, 140 genuine) come out like this: <span class="num">TP = 45</span> fakes correctly flagged, <span class="num">FN = 15</span> fakes missed, <span class="num">FP = 5</span> genuine clips wrongly flagged, <span class="num">TN = 135</span> genuine clips correctly passed.</p>
 
     <div class="lab">
       <div class="labhead">Checkpoint 04 · Metrics that survive cross-examination</div>
@@ -372,33 +385,34 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
         <tr><th>Threshold</th><th>Precision</th><th>Recall</th></tr>
         <tr><td>0.3</td><td>0.62</td><td>0.97</td></tr>
         <tr><td>0.5</td><td>0.90</td><td>0.75</td></tr>
-        <tr><td>0.8</td><td>0.98</td><td>0.60</td></tr>
+        <tr><td>0.8</td><td>0.97</td><td>0.60</td></tr>
       </table>
       <div class="btnrow">
         <button class="btn" onclick="answer('fb4b',false,'','0.62 precision means 38% of flags are wrong. One wrongly accused genuine clip in that room and the case collapses.')">0.3: catch nearly every fake</button>
         <button class="btn" onclick="answer('fb4b',false,'','Defensible in many settings, but 1 flag in 10 still being wrong is a gift to anyone who wants to discredit the analysis. There is a stricter option, and the team can afford it.')">0.5: balance the two</button>
-        <button class="btn" onclick="answer('fb4b',true,'Yes: 0.8 has the highest precision of the three, and here a false flag costs more than a missed fake. It still makes mistakes: about 2 in every 100 flags are wrong, and it misses 40 in every 100 fakes. So a flag sends the clip to a person, with the other evidence. If missing a fake cost more, which threshold would you choose?','')">0.8: flag only the highest scores</button>
+        <button class="btn" onclick="answer('fb4b',true,'Yes: 0.8 has the highest precision of the three, and here a false flag costs more than a missed fake. It still makes mistakes: 1 of its 37 flags was a genuine clip, and it missed 24 of the 60 fakes. So a flag sends the clip to a person, with the other evidence. If missing a fake cost more, which threshold would you choose?','')">0.8: flag only the highest scores</button>
       </div>
       <span class="fb" id="fb4b"></span>
       <div class="metrics">
         <span class="metric">Precision @0.5 <b>0.90</b></span>
         <span class="metric">Recall @0.5 <b>0.75</b></span>
         <span class="metric">Chosen threshold <b>0.80</b></span>
-        <span class="metric">Viral clip's score <b>0.93</b></span>
       </div>
-      <p class="labnote">The viral clip scores <b>0.93</b>: flagged even at the strictest threshold, by a model that has never seen it. That doesn't mean a 93% chance that the clip is fake. It means that the clip needs a person to look at it.</p>
+      <p class="labnote">These figures helped the team to choose, so they may flatter the detector. The fair test comes later, on the 200 clips that nobody has touched.</p>
     </div>
 
     <h3>The audit Priya insists on</h3>
-    <p>Before celebrating, Priya runs the check that Case File 01 promised: does the detector treat all <b>voice and speaker types</b> fairly? She slices the genuine test clips by speaker group and measures the <b>false-positive rate</b>: how often <i>real</i> clips get called fake. Speakers with accents like the training majority: FPR <span class="num">2%</span>. Speakers with under-represented accents: FPR <span class="num">9%</span>. The detector is more than four times as likely to call a genuine recording "fake" when the speaker sounds less like its training data. Left unexamined, a tool built to defend one wrongly accused man could routinely manufacture suspicion against others.</p>
+    <p>Before celebrating, Priya runs the check that Case File 01 promised: does the detector treat all <b>voice and speaker types</b> fairly? At the 0.5 threshold, 5 of the 140 genuine validation clips were wrongly flagged. She slices those 140 clips by speaker group and measures the <b>false-positive rate</b>: how often <i>real</i> clips get called fake. Speakers with accents like the training majority: 2 of 106, an FPR of <span class="num">2%</span>. Speakers with under-represented accents: 3 of 34, an FPR of <span class="num">9%</span>. Three clips is a small number, so she notes that the exact gap is uncertain. The detector is more than four times as likely to call a genuine recording "fake" when the speaker sounds less like its training data. Left unexamined, a tool built to defend one wrongly accused man could routinely manufacture suspicion against others.</p>
 
-    <p>So the team does two things. They add genuine recordings from under-represented speaker groups and retrain, cutting the gap. And they write it all down in a <b>model card</b>, the one-page honesty document that ships with the model:</p>
+    <p>So the team adds genuine recordings from under-represented speaker groups to the training clips and retrains. On the validation clips the gap shrinks, and 0.80 is still the right threshold. Now they <b>freeze</b> version 1.1: no more changes. Only then do they unlock the 200 test clips and run them <b>once</b>. The detector flags 36 clips: <span class="num">35</span> of the 60 fakes, and <span class="num">1</span> of the 140 genuine clips. That is a precision of 35/36 = <b>0.97</b> and a recall of 35/60 = <b>0.58</b>.</p>
+
+    <p>Last of all, they score the viral clip: <b>0.93</b>, above the threshold, from a model that has never seen it. That doesn't mean a 93% chance that the clip is fake. It means that the clip needs a person to look at it. They write it all down in a <b>model card</b>, the one-page honesty document that ships with the model:</p>
 
     <div class="clue"><b>MODEL CARD: Meridian Artefact Detector v1.1</b><br>
     Purpose: flag likely synthetic video/audio for <i>human review</i>, never for automatic accusation.<br>
-    Data: 1,000 clips (500 genuine / 500 synthetic), 80/20 train/test split.<br>
-    Performance (test): precision 0.90, recall 0.75 @0.5; threshold 0.80 in accusation contexts (precision 0.98).<br>
-    Known limits: FPR gap across accent groups (2% vs 9% pre-fix, reduced in v1.1 but not zero); trained on current generation tools; future forgers won't be so kind.<br>
+    Data: 1,000 clips (700 genuine / 300 synthetic), split 600 training / 200 validation / 200 test, plus extra genuine training clips in v1.1.<br>
+    Performance of v1.1 (test clips, used once): precision 0.97, recall 0.58 at threshold 0.80. The threshold was chosen on the validation clips.<br>
+    Known limits: FPR gap across accent groups (2 of 106 vs 3 of 34 at threshold 0.5 before the fix; smaller in v1.1 but not zero, and measured on few clips); precision will be lower where fakes are rarer than 30%; trained on current generation tools; future forgers won't be so kind.<br>
     Rule: every flag is reviewed by a person before any consequence follows.</div>
 
     <p>Late Thursday night, one more thread ties off. At the students' request, Mrs Vella has IT pull the shared-drive access logs: the documentary b-roll and the coach's tutorial audio were downloaded together, two weeks ago, by <b>one student account</b>, the same week the "Digest" page was registered. Priya closes the laptop quietly. She knows the name. Tomorrow, so will everyone in that room.</p>
@@ -406,8 +420,8 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
     <div class="take">
       <h3>Evidence logged · Case File 04</h3>
       <ul>
-        <li><b>Train/test split</b> is what makes scores mean something: judge the model only on data it never saw, or overfitting will flatter you.</li>
-        <li><b>Precision 0.90 / recall 0.75</b> at 0.5, and the threshold is a <i>values</i> decision: in accusation contexts, false positives cost most, so precision governs (0.8 → precision 0.98).</li>
+        <li><b>Training, validation and test clips</b> have separate jobs: learn, choose, then judge once. Reuse the test clips to make choices, and the final score will flatter you.</li>
+        <li><b>Precision 0.90 / recall 0.75</b> at 0.5, and the threshold is a <i>values</i> decision: in accusation contexts, false positives cost most, so the team chose 0.8 (precision 0.97, recall 0.60 on the validation clips).</li>
         <li><b>Fairness is measured, not assumed:</b> the FPR gap across accent groups (2% vs 9%) was found by slicing the data, then mitigated and disclosed.</li>
         <li><b>A model card documents</b> purpose, data, metrics, limits and the human-review rule, turning a clever model into defensible evidence.</li>
       </ul>
@@ -418,7 +432,7 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
   <section class="module" id="case5">
     <div class="mhead"><span class="mno">CASE FILE 05</span><h2>Justice &amp; Aftermath</h2><span class="th">accountability · human oversight · costs · the policy</span></div>
 
-    <p>Friday, 3 pm. Priya and Jonas walk the board through the whole chain: the voice embedding that sat outside the coach's own cluster (with its bias caveat stated up front), the diffusion artefacts, the low-temperature script, the missing provenance, the pre-registered "Digest" page with its prompt injection, the detector's 0.93 (precision 0.98 at the chosen threshold, model card on the table) and finally the drive logs. Every claim comes with its method and its limits. That is what <b>explainable</b> evidence looks like: not "the AI said so", but <i>here is how we know, and here is how we could be wrong</i>.</p>
+    <p>Friday, 3 pm. Priya and Jonas walk the board through the whole chain: the voice test that settled nothing (0.60 with one recording, 0.96 with another), the reason they went on to look for other evidence, the diffusion artefacts, the low-temperature script, the missing provenance, the pre-registered "Digest" page with its prompt injection, the detector's 0.93 (precision 0.97 on clips it had never seen, model card on the table) and finally the drive logs. Every claim comes with its method and its limits. That is what <b>explainable</b> evidence looks like: not "the AI said so", but <i>here is how we know, and here is how we could be wrong</i>.</p>
 
     <p>The account belongs to <b>Dylan Teo</b>, a former team member, dropped from the competition line-up in March, quietly furious ever since at the coach who made the call and the rival school that kept winning. Called in with his parents on Monday, Dylan doesn't deny it for long. He never expected it to go so far, he says; he'd told himself it was half a joke. The school's response is firm and human at once: real consequences (the fabrication targeted a person and nearly ended his career) alongside a restorative process, because Dylan is sixteen, and the point of a school is that people get to become better than their worst decision.</p>
 
@@ -438,7 +452,7 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
       <p>Four draft policies are on the table. As lead investigator, which do you recommend the board adopt?</p>
       <div class="btnrow" style="flex-direction:column;align-items:stretch">
         <button class="btn" style="text-align:left" onclick="answer('fb5a',false,'','Unenforceable and self-defeating: the same generative tools power the accessibility aids, translation and detector that helped crack this case. Banning tools doesn\'t ban misuse; it bans defence and learning.')">A: Ban all generative AI tools on campus, full stop</button>
-        <button class="btn" style="text-align:left" onclick="answer('fb5a',false,'','This repeats the week\'s central mistake: outsourcing judgement to a model. The team\'s own model card says it: precision 0.98 still errs, recall 0.60 misses fakes, and the FPR gap means errors won\'t fall evenly. No automated verdicts.')">B: Auto-scan all media; the detector's verdict is final</button>
+        <button class="btn" style="text-align:left" onclick="answer('fb5a',false,'','This repeats the week\'s central mistake: outsourcing judgement to a model. The team\'s own model card says it: precision 0.97 still errs, recall 0.58 misses fakes, and the FPR gap means errors won\'t fall evenly. No automated verdicts.')">B: Auto-scan all media; the detector's verdict is final</button>
         <button class="btn" style="text-align:left" onclick="answer('fb5a',true,'Adopted. It covers prevention (provenance), detection (tools with disclosed limits), process (human review before any consequence: presumption of innocence), response (report channel, no re-sharing), repair (restorative approach) and education. Every clause traces to a case file.','')">C: Provenance signing on school media; detector flags go to human review; no disciplinary action on synthetic-media claims without verification; a no-blame reporting channel; media-literacy training for every cohort</button>
         <button class="btn" style="text-align:left" onclick="answer('fb5a',false,'','Punishing sharers hardest targets the least culpable people and teaches silence, not scepticism. The goal is a school where the first instinct is to verify and report, which needs a no-blame channel, not fear.')">D: Harsh automatic penalties for anyone who shared the clip</button>
       </div>
@@ -465,7 +479,7 @@ probs = model.predict_proba(X_te)[:, <span class="s">1</span>]               <sp
   <section class="finish" id="finish">
     <div class="kicker">Case closed</div>
     <h2>You cracked it.</h2>
-    <p style="max-width:56ch;margin:10px auto">Embeddings and cosine similarity found the anomaly; knowledge of diffusion and transformers reconstructed the method; grounding and injection-hygiene stopped the spread; an honestly evaluated detector (split, thresholded, audited, documented) made the evidence stick; and governance turned a crisis into a policy. Five case files, twenty-one skills, one coach's name cleared.</p>
+    <p style="max-width:56ch;margin:10px auto">Cosine similarity showed how one comparison can mislead; knowledge of diffusion and transformers reconstructed the method; grounding and injection-hygiene stopped the spread; an honestly evaluated detector (split, thresholded, audited, documented) made the evidence stick; and governance turned a crisis into a policy. Five case files, twenty-one skills, one coach's name cleared.</p>
     <p class="muted" style="font-size:14px">Take the two Python files to Colab, swap in real audio features, and build Meridian's detector for real. Then go re-read something you believed this week, and verify it.</p>
     <a class="startbtn" href="#contents">Reopen the case files ↑</a>
   </section>

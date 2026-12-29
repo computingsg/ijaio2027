@@ -34,7 +34,7 @@
 </head>
 <body>
 <script src="assets/ij27-readaloud.js?v=2"></script>
-<script src="assets/ij27-tasks.js?v=5"></script>
+<script src="assets/ij27-tasks.js?v=6"></script>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@
   ::selection{background:#C23346;color:#FFFFFF}
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
-<script src="problem-set-a-data.js?v=11"></script>
+<script src="problem-set-a-data.js?v=12"></script>
 </helmet>
 <div ref="{{ setRoot }}" class="ps-page" style="font-family:'Inter',system-ui,sans-serif;background:#FEF3F4;color:#2A1417;line-height:1.6;--ps-deep:#C23346;--ps-soft:#FDE5E8;--ps-line:#FBCBD1;--ps-bar:#2A1417;--ps-lit:#F58190;--ps-grad:#F36678,#FAB743">
 
@@ -94,7 +94,7 @@
         <summary>For teachers</summary>
         <div>
           <p><button onClick="{{ teacherBtn }}" style="{{ teacherBtnStyle }}">{{ teacherLabel }}</button></p>
-          <p>Maps each question to its syllabus learning outcome. Every question also has a topic label:</p>
+          <p>Maps each question to its syllabus learning outcome. Every question also has a topic label, which pupils see after they answer:</p>
           <p class="ps-tags">
             <sc-for list="{{ legend }}" as="t" hint-placeholder-count="4">
               <span style="{{ t.style }}">{{ t.label }}</span>
@@ -287,7 +287,7 @@ class Component extends DCLogic {
         speakLabel: 'Listen to question ' + (i + 1),
         speak: () => this.read([m.q, m.say || (m.byhand ? 'Look at the box.' : '')].concat(answered ? [note, 'The answer is ' + LABELS[m.a] + ', ' + m.o[m.a], m.e] : m.o.map((o, j) => LABELS[j] + ', ' + o))),
         cardClass: m.np ? 'mq-card nopics' : 'mq-card', pic: m.np ? null : this.pic(i, 'q'), num: i + 1, marksTxt: marks + (marks === 1 ? ' mark' : ' marks'),
-        tags: m.tag ? [this.legacyTag(m.tag)] : [],
+        tags: m.tag && (teacher || answered) ? [this.legacyTag(m.tag)] : [],
         qHtml: this.H(m.q), hasByhand: !!m.byhand, byhandHtml: this.H(m.byhand),
         options, explainHtml: this.H(m.e), hasNote: !!note, noteHtml: this.H(note),
         explainStyle: answered ? 'display:block' : 'display:none',
