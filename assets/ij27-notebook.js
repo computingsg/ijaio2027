@@ -1,18 +1,22 @@
-/* Runs the Python cells of the three notebook pages in the browser, with Pyodide.
+/* Runs the Python cells of the three notebook pages in the browser. Python itself (Pyodide) runs in
+   ij27-notebook-worker.js, so Stop can end a cell that never finishes.
    data-needs="1 7"   on a cell: the earlier cells whose names it uses. They run first if they haven't run yet.
    data-core          on a cell: part of "Run core".
    details.printed    what the cell prints as written. It shows only if Python can't load. */
 (function () {
   'use strict';
 
-  var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  var WORKER = 'assets/ij27-notebook-worker.js?v=1';
   var READY = 'Kernel: ready (Python 3.12)';
   var OFFLINE = 'Python could not load. Your network may block it, or you may be offline. Predict what this cell prints, then open “What this cell prints” to check.';
   var LOADING = 'The Python kernel is still loading. Give it a few seconds, then try again.';
-  var NO_NUMPY = 'NumPy could not load, so this cell can’t run. The cells in plain Python still work.';
+  var STOPPED = 'Stopped. Python has restarted with an empty memory. When you run a cell, the earlier cells it uses will run again first.';
   var USES_NUMPY = /^\s*(import|from)\s+numpy\b/m;
 
-  var pyodide = null;
+  var worker = null;
+  var job = null;
+  var jobs = 0;
+  var stopped = false;
   var state = 'loading';
   var count = 0;
   var chip = document.getElementById('kchip');
@@ -22,6 +26,16 @@
     runall: cells,
     runcore: cells.filter(function (cell) { return cell.hasAttribute('data-core'); })
   };
+
+  var stopButton = document.createElement('button');
+  stopButton.type = 'button';
+  stopButton.className = 'runall';
+  stopButton.id = 'stoprun';
+  stopButton.textContent = '■ Stop';
+  stopButton.title = 'Stop the running cell and restart Python';
+  stopButton.style.background = '#B3263B';
+  stopButton.disabled = true;
+  document.getElementById('runall').after(stopButton);
 
   function setState(next, text) {
     state = next;
@@ -33,6 +47,7 @@
         button.disabled = next !== 'ready';
       }
     });
+    stopButton.disabled = next !== 'running';
   }
 
   /* ---------- start Python; without it, the page still works as a worked example ---------- */
@@ -49,67 +64,60 @@
     document.documentElement.style.overflowAnchor = '';
   }
 
-  var loader = document.createElement('script');
-  loader.src = PYODIDE + 'pyodide.js';
-  loader.onload = function () {
-    loadPyodide({ indexURL: PYODIDE }).then(function (py) {
-      pyodide = py;
-      pyodide.runPython(RUNNER);
-      setState('ready', READY);
-    }).catch(goOffline);
-  };
-  loader.onerror = goOffline;
-  document.head.appendChild(loader);
-
-  /* Only the optional cells use NumPy, so it loads when one of them first runs. */
-  function loadNumpy() {
-    if (pyodide.loadedPackages.numpy) {
-      return Promise.resolve(true);
+  function startPython() {
+    try {
+      worker = new Worker(WORKER);
+    } catch (e) {
+      goOffline();
+      return;
     }
-    message.textContent = 'Kernel: loading NumPy…';
-    return pyodide.loadPackage('numpy').then(function () {
-      return Boolean(pyodide.loadedPackages.numpy);
-    }, function () {
-      return false;
+    worker.onmessage = function (event) {
+      var msg = event.data;
+      if (msg.type === 'ready') {
+        setState('ready', READY);
+      } else if (msg.type === 'offline') {
+        goOffline();
+      } else if (msg.type === 'loading-numpy') {
+        message.textContent = 'Kernel: loading NumPy…';
+      } else if (msg.type === 'running') {
+        message.textContent = 'Kernel: running…';
+      } else if (job && msg.id === job.id) {
+        var finish = job.finish;
+        job = null;
+        finish(msg.data);
+      }
+    };
+    worker.onerror = function () {
+      if (state === 'loading') {
+        goOffline();
+      }
+    };
+  }
+
+  function ask(code) {
+    return new Promise(function (resolve) {
+      jobs += 1;
+      job = { id: jobs, finish: resolve };
+      worker.postMessage({ id: jobs, code: code, numpy: USES_NUMPY.test(code) });
     });
   }
 
-  /* ---------- Python side: one shared memory for all cells, the printed text, and the last value ---------- */
-  var RUNNER = [
-    'import sys, ast, io, json',
-    '__nb_ns__ = {"__name__": "__main__"}',
-    'def __run_cell__(code):',
-    '    buf = io.StringIO()',
-    '    old_out, old_err = sys.stdout, sys.stderr',
-    '    sys.stdout = sys.stderr = buf',
-    '    ok, result = True, None',
-    '    try:',
-    '        tree = ast.parse(code)',
-    '        last = None',
-    '        if tree.body and isinstance(tree.body[-1], ast.Expr):',
-    '            last = ast.Expression(tree.body[-1].value)',
-    '            tree.body = tree.body[:-1]',
-    '        exec(compile(tree, "<cell>", "exec"), __nb_ns__)',
-    '        if last is not None:',
-    '            val = eval(compile(last, "<cell>", "eval"), __nb_ns__)',
-    '            if val is not None:',
-    '                result = repr(val)',
-    '    except SyntaxError as e:',
-    '        ok = False',
-    '        result = "SyntaxError: %s (line %s)" % (e.msg, e.lineno)',
-    '    except BaseException as e:',
-    '        ok = False',
-    '        where = ""',
-    '        tb = e.__traceback__',
-    '        while tb is not None:',
-    '            if tb.tb_frame.f_code.co_filename == "<cell>":',
-    '                where = " (line %d)" % tb.tb_lineno',
-    '            tb = tb.tb_next',
-    '        result = type(e).__name__ + ": " + str(e) + where',
-    '    finally:',
-    '        sys.stdout, sys.stderr = old_out, old_err',
-    '    return json.dumps({"ok": ok, "out": buf.getvalue(), "result": result})'
-  ].join('\n');
+  /* Python can't be interrupted part-way, so Stop ends it and starts a fresh one. */
+  stopButton.addEventListener('click', function () {
+    if (state !== 'running') {
+      return;
+    }
+    worker.terminate();
+    stopped = true;
+    cells.forEach(function (cell) { cell.done = false; });
+    var finish = job && job.finish;
+    job = null;
+    setState('loading', 'Kernel: restarting Python…');
+    startPython();
+    if (finish) {
+      finish(null);
+    }
+  });
 
   /* ---------- the box under each cell ---------- */
   function show(cell, parts) {
@@ -134,51 +142,76 @@
     return cells.indexOf(cell) + 1;
   }
 
-  /* the earlier cells that a cell needs and that haven't run yet, first one first */
+  function codeOf(cell) {
+    return cell.querySelector('textarea.code').value;
+  }
+
+  function needsOf(cell) {
+    return (cell.dataset.needs || '').split(' ').filter(Boolean).map(function (n) { return cells[n - 1]; });
+  }
+
+  /* the code behind a result: the cell's own, and that of every earlier cell it uses */
+  function recipe(cell) {
+    return JSON.stringify([codeOf(cell)].concat(needsOf(cell).map(codeOf)));
+  }
+
+  /* A result is out of date once that code has changed. Undoing the change makes it current again. */
+  function markOld() {
+    cells.forEach(function (cell) {
+      var old = Boolean(cell.recipe) && cell.recipe !== recipe(cell);
+      var text = '';
+      if (old) {
+        var own = JSON.parse(cell.recipe);
+        var changed = needsOf(cell).filter(function (other, i) { return own[i + 1] !== codeOf(other); }).map(numberOf);
+        text = '⚠ Out of date. ' + (own[0] !== codeOf(cell) ? 'You changed this cell after it ran.'
+          : 'You changed cell ' + changed.join(' and cell ') + ', which this cell uses.') + ' Run it again to update the result.';
+      }
+      if (cell.oldNote.textContent !== text) {
+        cell.oldNote.textContent = text;
+        cell.oldNote.hidden = !old;
+        cell.querySelector('pre.out').style.opacity = old ? '.6' : '';
+      }
+    });
+  }
+
+  /* the earlier cells that a cell needs and that haven't run yet, or have changed since, first one first */
   function waitingFor(cell) {
-    return (cell.dataset.needs || '').split(' ').filter(Boolean).map(function (n) {
-      return cells[n - 1];
-    }).filter(function (other) {
-      return !other.done;
+    return needsOf(cell).filter(function (other) {
+      return !other.done || other.recipe !== recipe(other);
     });
   }
 
   function execute(cell, note) {
-    var code = cell.querySelector('textarea.code').value;
+    var made = recipe(cell);
     var label = cell.querySelector('.cno');
+    var before = label.textContent;
     label.textContent = 'In [*]';
-    return (USES_NUMPY.test(code) ? loadNumpy() : Promise.resolve(true)).then(function (loaded) {
-      if (!loaded) {
-        label.textContent = 'In [ ]';
-        show(cell, [['sys', NO_NUMPY]]);
+    return ask(codeOf(cell)).then(function (data) {
+      if (!data || data.skipped) {
+        label.textContent = data ? 'In [ ]' : before;
+        cell.recipe = null;
+        cell.done = false;
+        show(cell, [['sys', data ? data.skipped : STOPPED]]);
+        markOld();
         return false;
       }
-      message.textContent = 'Kernel: running…';
-      /* a short wait lets the page show "running" before Python takes over */
-      return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () {
-        var data;
-        try {
-          pyodide.globals.set('__cell_code__', code);
-          data = JSON.parse(pyodide.runPython('__run_cell__(__cell_code__)'));
-        } catch (e) {
-          data = { ok: false, out: '', result: 'Kernel error: ' + (e && e.message ? e.message.split('\n')[0] : e) };
-        }
-        count += 1;
-        label.textContent = 'In [' + count + ']';
-        var parts = note ? [['sys', note + '\n']] : [];
-        if (data.out) {
-          parts.push(['', data.out]);
-        }
-        if (data.result !== null) {
-          parts.push([data.ok ? 'res' : 'err', data.result + '\n']);
-        }
-        if (!data.out && data.result === null) {
-          parts.push(['sys', '(ran fine, nothing to print)']);
-        }
-        show(cell, parts);
-        cell.done = data.ok;
-        return data.ok;
-      });
+      count += 1;
+      label.textContent = 'In [' + count + ']';
+      var parts = note ? [['sys', note + '\n']] : [];
+      if (data.out) {
+        parts.push(['', data.out]);
+      }
+      if (data.result !== null) {
+        parts.push([data.ok ? 'res' : 'err', data.result + '\n']);
+      }
+      if (!data.out && data.result === null) {
+        parts.push(['sys', '(ran fine, nothing to print)']);
+      }
+      cell.recipe = made;
+      cell.done = data.ok;
+      show(cell, parts);
+      markOld();
+      return data.ok;
     });
   }
 
@@ -192,6 +225,9 @@
       });
     });
     return chain.then(function (broken) {
+      if (stopped) {
+        return null;
+      }
       if (broken) {
         show(cell, [['sys', 'This cell uses cell ' + numberOf(broken) + ', which could not run. Look at cell ' + numberOf(broken) + ' first.']]);
         return null;
@@ -208,17 +244,28 @@
     if (state === 'running') {
       return;
     }
+    stopped = false;
     setState('running', 'Kernel: running…');
     list.reduce(function (chain, cell) {
-      return chain.then(function () { return runOne(cell); });
+      return chain.then(function () { return stopped ? null : runOne(cell); });
     }, Promise.resolve()).then(function () {
-      setState('ready', READY);
+      if (!stopped) {
+        setState('ready', READY);
+      }
     });
   }
 
   cells.forEach(function (cell) {
     var box = cell.querySelector('textarea.code');
-    box.addEventListener('input', function () { fit(box); });
+    cell.oldNote = document.createElement('p');
+    cell.oldNote.setAttribute('role', 'status');
+    cell.oldNote.hidden = true;
+    cell.oldNote.style.cssText = 'margin:0;padding:8px 16px;background:#FFF1C9;color:#5A3B00;font-size:13px;font-weight:600';
+    cell.querySelector('pre.out').before(cell.oldNote);
+    box.addEventListener('input', function () {
+      fit(box);
+      markOld();
+    });
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && e.shiftKey) {
         e.preventDefault();
@@ -259,4 +306,6 @@
       button.addEventListener('click', function () { run(runButtons[id]); });
     }
   });
+
+  startPython();
 }());

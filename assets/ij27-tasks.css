@@ -112,6 +112,7 @@ body.tb-teacher .tb-lo{display:inline-flex}
 .tb-score{font-size:18px;font-weight:700}
 .tb-final{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:20px;padding:16px 22px;font-size:18px}
 .tb-final b{font-family:'JetBrains Mono',monospace;color:#FFD98A;margin-left:6px}
+.tb-split{display:block;font-size:15px;margin-top:4px}
 body.nopics .tb-scene{display:none}
 @media (max-width:560px){
   .tb-task{padding:16px 14px}

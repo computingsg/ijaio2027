@@ -156,7 +156,7 @@
         var ticks = q.o.map(function (o, j) {
           return el('input', { type: 'checkbox', disabled: done, checked: done && given.indexOf(j) >= 0 });
         });
-        box.append(el('p.tb-tip', null, ['Select all that apply. You get the marks when every choice is right.']));
+        box.append(el('p.tb-tip', null, ['Select all that apply. There may be only one. You get the marks when every choice is right.']));
         box.append(el('div.qa-opts', { role: 'group', 'aria-label': 'Choices for question ' + (i + 1) }, q.o.map(function (o, j) {
           return optionRow(q, i, j, given, ticks[j]);
         })));

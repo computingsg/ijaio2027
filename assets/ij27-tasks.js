@@ -22,7 +22,8 @@
         mark: 'Mark it together',
         how: 'Read each line with a grown-up. Choose the one that fits. You can make your answer better and mark it again.',
         open: '💬 You can also tell a grown-up. They can write down your words. Spelling and neat drawing do not matter.',
-        left: ' so far. Now mark the rest together.'
+        left: ' so far. Now mark the rest together.',
+        yours: 'marked together'
       };
     }
     if (stage === 2) {
@@ -31,7 +32,8 @@
         mark: 'Mark it together',
         how: 'Read each line with a partner, teacher or parent. Choose the one that fits. Then try to make your answer better.',
         open: '💬 You can draw, write, or say your answer while someone writes it down. Spelling and neat drawing do not matter.',
-        left: ' so far. Now mark the rest together.'
+        left: ' so far. Now mark the rest together.',
+        yours: 'marked together'
       };
     }
     return {
@@ -39,7 +41,8 @@
       mark: 'Mark your answer',
       how: 'Choose the line that fits your answer best. Then swap with a partner or ask a teacher to check. You can improve your answer and mark it again.',
       open: 'Notes, sketches and full sentences all count. Marks are for ideas and reasons, not for spelling or drawing.',
-      left: ' so far. Now mark the rest yourself.'
+      left: ' so far. Now mark the rest yourself.',
+      yours: 'marked by you'
     };
   }
 
@@ -384,6 +387,7 @@
     var state = load();
     var totals = [];
     var finalScore = el('b');
+    var finalSplit = el('span.tb-split');
     var say = voice(options.stage);
     var word = options.word || 'Task';
     var set = options.set || 'Section B';
@@ -445,32 +449,53 @@
       return list;
     }
 
-    function score(part, mem) {
+    /* page: marks the page gave. self: marks the reader gave. left: marks still to be given by the reader. */
+    function split(part, mem) {
+      var got = { page: 0, self: 0, left: 0 };
       if (!mem.checked) {
-        return 0;
+        return got;
       }
-      var n = sum((part.questions || []).map(function (q, i) {
+      (part.questions || []).forEach(function (q, i) {
         if (isRight(q, mem.picks[i])) {
-          return 2;
+          got.page += 2;
+        } else if (isTyped(q) && mem.slips[i]) {
+          got.self += 1;
         }
-        return isTyped(q) && mem.slips[i] ? 1 : 0;
-      }));
+      });
       if (part.build) {
-        n += sum(judgeStamps(part.build, mem.stamps).map(function (r) { return r.ok ? 2 : 0; }));
+        got.page += sum(judgeStamps(part.build, mem.stamps).map(function (r) { return r.ok ? 2 : 0; }));
       }
       if (part.choice && part.choice.options[mem.picks.choice]) {
-        n += part.choice.options[mem.picks.choice].pts;
+        got.page += part.choice.options[mem.picks.choice].pts;
       }
-      return n + sum(criteria(part, mem).map(function (c) { return mem.levels[c.key] || 0; }));
+      criteria(part, mem).forEach(function (c) {
+        if (mem.levels[c.key] === undefined) {
+          got.left += 2;
+        } else {
+          got.self += mem.levels[c.key];
+        }
+      });
+      return got;
+    }
+
+    function score(part, mem) {
+      var got = split(part, mem);
+      return got.page + got.self;
     }
 
     function refreshTotals() {
-      var all = tasks.map(function (task, t) {
-        var n = sum(task.parts.map(function (part, p) { return score(part, memory(t + '-' + p)); }));
+      var got = { page: 0, self: 0, left: 0 };
+      tasks.forEach(function (task, t) {
+        var n = 0;
+        task.parts.forEach(function (part, p) {
+          var one = split(part, memory(t + '-' + p));
+          n += one.page + one.self;
+          Object.keys(got).forEach(function (k) { got[k] += one[k]; });
+        });
         totals[t].textContent = n + ' / ' + task.marks;
-        return n;
       });
-      finalScore.textContent = sum(all) + ' / ' + sum(tasks.map(function (t) { return t.marks; }));
+      finalScore.textContent = got.page + got.self + ' / ' + sum(tasks.map(function (t) { return t.marks; }));
+      finalSplit.textContent = got.page + ' marked by the page · ' + got.self + ' ' + say.yours + (got.left ? ' · ' + got.left + ' still to mark' : '');
     }
 
     function radios(name, labels, chosen, locked, pick) {
@@ -753,9 +778,11 @@
       var line = el('p.tb-score', { role: 'status' });
       var result = el('div.tb-result', { tabindex: '-1', role: 'group', 'aria-label': 'Result for ' + name });
       function showScore() {
-        var n = score(part, mem);
+        var got = split(part, mem);
+        var n = got.page + got.self;
         var left = open.filter(function (c2) { return mem.levels[c2.key] === undefined; }).length;
-        line.textContent = 'You have ' + n + ' out of ' + part.marks + (left ? say.left : '.');
+        line.textContent = 'You have ' + n + ' out of ' + part.marks + (left ? say.left : '.')
+          + (got.self ? ' That is ' + got.page + ' marked by the page and ' + got.self + ' ' + say.yours + '.' : '');
         box.querySelector('.tb-marks').textContent = n + ' / ' + part.marks;
       }
       if (open.length) {
@@ -814,7 +841,7 @@
         task.parts.forEach(function (part, p) { card.append(drawPart(task, t, part, p)); });
       });
       host.append(el('div.tb-final', null, [
-        el('span', null, [set + ' score ', finalScore]),
+        el('span', null, [set + ' score ', finalScore, finalSplit]),
         button('🖨 Print ' + set, null, function () {
           document.body.classList.add('tb-printing');
           window.print();
