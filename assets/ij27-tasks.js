@@ -94,8 +94,9 @@
     return kind === 'percent' && Math.abs(n) <= 1 ? [n, n * 100] : [n];
   }
 
+  /* Commas or spaces go between the numbers. With semicolons, a comma is a decimal comma: "0,875; 0,6". */
   function readList(text, kind) {
-    return String(text).replace(/[\[\]()]/g, ' ').replace(/\s+%/g, '%').replace(/\s*\/\s*/g, '/').trim().split(/\s*[;,]\s*|\s+/).filter(Boolean).map(function (t) {
+    return String(text).replace(/[\[\]()]/g, ' ').replace(/\s+%/g, '%').replace(/\s*\/\s*/g, '/').trim().split(/;/.test(text) ? /\s*;\s*/ : /\s*,\s*|\s+/).filter(Boolean).map(function (t) {
       return readNumber(t, kind);
     });
   }
@@ -105,7 +106,7 @@
     return !kindOf(q) && /%/.test(text || '') && canRead(q, String(text).replace(/%/g, ''));
   }
 
-  /* tol = how far off is still right. dp is for a question that asks for that many decimal places: the answer is right when
+  /* tol = how far off is still right, only for answers such as 1/3 that never end as a decimal. dp is for a question that asks for that many decimal places: the answer is right when
      it rounds to the same number as the exact value, so 0.923, 0.9231 and 12/13 all match, and 0.929 does not. */
   function near(values, target, tol, dp) {
     if (dp !== undefined) {
