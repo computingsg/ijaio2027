@@ -383,7 +383,7 @@
   /* ---------- the tasks ---------- */
 
   function mount(host, tasks, options) {
-    var key = 'ij27-tasks-' + options.id;
+    var key = 'ij27-tasks2-' + options.id;
     var state = load();
     var totals = [];
     var finalScore = el('b');
@@ -688,9 +688,40 @@
         return a;
       }
 
+      /* Code that can be written by hand: the rules on the screen, and a ruled sheet with indent guides in print. */
+      if (part.paper) {
+        box.append(el('div.tb-paper', null, [
+          el('p', null, [el('b', null, ['Writing your code'])]),
+          el('p', null, ['Write it on paper or type it here. Nobody runs it. The first line is given:']),
+          el('pre.tb-code', { tabindex: '0' }, [part.paper.first]),
+          el('ul', null, [
+            'Write about 5 to 10 lines. Clear numbered steps can earn full marks too.',
+            'Marks are for the logic. A small slip, such as a missing colon or bracket, loses no marks.',
+            'Show which lines are inside a loop or an `if` by indenting them. If you print this section, the answer space has guide lines.'
+          ].map(function (rule) { return el('li', null, [rich(rule)]); }))
+        ]));
+      }
+
+      function ruledSheet() {
+        var rows = [];
+        for (var i = 0; i < part.paper.lines; i += 1) {
+          rows.push(el('div.tb-rule', null, [el('i'), el('i'), el('i'), el('i')]));
+        }
+        return el('div.tb-sheet', { 'aria-hidden': 'true' }, [el('div.tb-given', null, [part.paper.first])].concat(rows));
+      }
+
       var fields = el('div.tb-fields', null, (part.fields || []).map(function (f, i) {
         var field = typeof f === 'string' ? { label: f } : f;
-        return el('label.tb-field' + (field.code || field.wide ? '.is-wide' : ''), null, [rich(field.label), area(i, field.rows, field.code)]);
+        var wide = field.code || field.wide ? '.is-wide' : '';
+        if (!field.code || !part.paper) {
+          return el('label.tb-field' + wide, null, [rich(field.label), area(i, field.rows, field.code)]);
+        }
+        var answer = area(i, field.rows, field.code);
+        var label = el('label.tb-field' + wide, null, [rich(field.label), answer, ruledSheet()]);
+        var mark = function () { label.classList.toggle('is-blank', !answer.value.trim()); };
+        answer.addEventListener('input', mark);
+        mark();
+        return label;
       }));
       if (part.prove) {
         box.append(el('div.tb-prove', null, [

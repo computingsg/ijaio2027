@@ -24,7 +24,7 @@
     var kit = window.ijTasks.kit;
     var el = kit.el;
     var rich = kit.rich;
-    var key = 'ij27-questions3-' + options.id; /* raise the 3 when the order of any options changes */
+    var key = 'ij27-questions4-' + options.id; /* raise the 4 when the order of any options changes */
     var state = load();
 
     host.classList.add('tb', 'is-older', 'qa');

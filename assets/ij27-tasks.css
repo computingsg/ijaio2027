@@ -114,6 +114,11 @@ body.tb-teacher .tb-lo{display:inline-flex}
 .tb-final b{font-family:'JetBrains Mono',monospace;color:#FFD98A;margin-left:6px}
 .tb-split{display:block;font-size:15px;margin-top:4px}
 body.nopics .tb-scene{display:none}
+.tb-paper{width:100%;background:#EEF3FF;border:2px solid #BFCDF7;border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.5}
+.tb-paper ul{padding-left:22px;margin-top:10px}
+.tb-paper li+li{margin-top:4px}
+.tb-paper .tb-code{margin:8px 0 0;white-space:pre-wrap}
+.tb-sheet{display:none}
 @media (max-width:560px){
   .tb-task{padding:16px 14px}
   .tb-part{padding:15px 13px}
@@ -132,6 +137,11 @@ body.nopics .tb-scene{display:none}
   .tb .pyh-wrap,.tb-area.is-code{background:#fff!important}
   .tb .pyh-layer,.tb .pyh-layer span{color:#1B1730!important}
   .tb-table{break-inside:avoid}
+  .tb-field.is-blank .pyh-wrap,.tb-field.is-blank .tb-area.is-code{display:none!important}
+  .tb-field.is-blank .tb-sheet{display:block;break-inside:avoid;border:1px solid #9A97AB;border-radius:8px;padding:10px 14px 16px}
+  .tb-given{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:#1B1730}
+  .tb-rule{display:flex;height:9mm;border-bottom:1px solid #9A97AB}
+  .tb-rule i{flex:none;width:11mm;border-right:1px dotted #9A97AB}
   .tb-listen,.tb-actions,.tb-tool,.tb-tools,.tb-wordrow,.tb-final button{display:none!important}
   .tb-part,.tb-pad{break-inside:avoid}
   body.tb-printing nav,body.tb-printing header,body.tb-printing footer,body.tb-printing main>*:not(.tb){display:none!important}

@@ -11,7 +11,7 @@
 <title>Stage 5 · Problem Set A · IJAIO 2027</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/ij27.css?v=12">
-<link rel="stylesheet" href="assets/ij27-tasks.css?v=6">
+<link rel="stylesheet" href="assets/ij27-tasks.css?v=7">
 <script src="assets/pyhl.js?v=2" defer></script>
 </head>
 <body>
@@ -27,9 +27,9 @@
   ::selection{background:#642FDE;color:#FFFFFF}
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
-<script src="problem-set-a-data.js?v=13"></script>
-<script src="assets/ij27-tasks.js?v=7"></script>
-<script src="assets/ij27-mcq.js?v=5"></script>
+<script src="problem-set-a-data.js?v=15"></script>
+<script src="assets/ij27-tasks.js?v=9"></script>
+<script src="assets/ij27-mcq.js?v=6"></script>
 </helmet>
 <div ref="{{ setRoot }}" class="ps-page" style="font-family:'Inter',system-ui,sans-serif;background:#F6F4FC;color:#180F2E;line-height:1.6;--ps-deep:#471DA8;--ps-soft:#EAE3FB;--ps-line:#D4C6F6;--ps-bar:#180F2E;--ps-lit:#AE8FF5;--ps-grad:#642FDE,#AE8FF5">
 
@@ -67,8 +67,8 @@
       <details>
         <summary>How this paper works</summary>
         <div>
-          <p><b>Section A</b> has 10 short questions, worth 40 marks. Some questions have one right choice, some ask you to select all that apply, and some ask for a number. The page shows if you are right, and why.</p>
-          <p><b>Section B</b> has three longer tasks, worth 60 marks. Answer a part, then tap <b>“Check my answer”</b>. The page marks some parts. For the others, it shows how to earn each mark and two example answers. Some parts use Python or ask for a design.</p>
+          <p><b>Section A</b> has 10 short questions, worth 40 marks. Some questions have one right choice, some ask you to select all that apply, and some ask for a number. The page shows if you are right, and why. You don’t need a calculator.</p>
+          <p><b>Section B</b> has three longer tasks, worth 60 marks. Answer a part, then tap <b>“Check my answer”</b>. The page marks some parts. For the others, it shows how to earn each mark and two example answers. Some parts use Python or ask for a design. You never need to run code. Where you write some, you can use paper, and clear numbered steps can earn full marks too.</p>
           <p>Your answers stay on this computer until you close the tab.</p>
         </div>
       </details>
@@ -139,7 +139,7 @@ class Component extends DCLogic {
     }
     if (this._tasksEl && this._tasksOn !== this._tasksEl) {
       this._tasksOn = this._tasksEl;
-      this._tasks = window.ijTasks.mount(this._tasksEl, d.structured, { id: 'a5v2', stage: 5, ...this.look });
+      this._tasks = window.ijTasks.mount(this._tasksEl, d.structured, { id: 'a5v3', stage: 5, ...this.look });
     }
   }
   toggleTeacher() {

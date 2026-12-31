@@ -11,7 +11,7 @@
 <title>Stage 1 · Problem Set B · IJAIO 2027</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/ij27.css?v=12">
-<link rel="stylesheet" href="assets/ij27-tasks.css?v=6">
+<link rel="stylesheet" href="assets/ij27-tasks.css?v=7">
 <script src="assets/pyhl.js?v=2" defer></script>
 <style>
 .mq-top{display:flex;align-items:center;gap:20px;margin-bottom:16px}
@@ -35,7 +35,7 @@
 </head>
 <body>
 <script src="assets/ij27-readaloud.js?v=2"></script>
-<script src="assets/ij27-tasks.js?v=7"></script>
+<script src="assets/ij27-tasks.js?v=9"></script>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
   ::selection{background:#C23346;color:#FFFFFF}
   @keyframes spBob{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 </style>
-<script src="problem-set-b-data.js?v=13"></script>
+<script src="problem-set-b-data.js?v=15"></script>
 </helmet>
 <div ref="{{ setRoot }}" class="ps-page" style="font-family:'Inter',system-ui,sans-serif;background:#FEF3F4;color:#2A1417;line-height:1.6;--ps-deep:#C23346;--ps-soft:#FDE5E8;--ps-line:#FBCBD1;--ps-bar:#2A1417;--ps-lit:#F58190;--ps-grad:#F36678,#FAB743">
 
@@ -85,7 +85,7 @@
       <details>
         <summary>How this paper works</summary>
         <div>
-          <p><b>Section A</b> has 20 short questions, worth 60 marks. Tap an answer to see if it is right, and why. Tap <b>🔊 Listen</b> to hear a question.</p>
+          <p><b>Section A</b> has 20 short questions, worth 60 marks. Tap an answer to see if it is right, and why. Tap <b>🔊 Listen</b> to hear a question. You don’t need a calculator.</p>
           <p><b>Section B</b> has two longer tasks, worth 40 marks. Draw, write or tell a grown-up your answer. Then tap <b>“Check my answer”</b>. The page marks some parts. You mark the rest together, using the list it shows. Most of the paper is unplugged.</p>
           <p>Your answers stay on this computer until you close the tab.</p>
         </div>
@@ -160,7 +160,7 @@
 class Component extends DCLogic {
   stageKey = 'stage1';
   theme = { accent: '#F36678', deep: '#C23346', line: '#FCDDE1' };
-  saveKey = 'ij27-questions2-b1';
+  saveKey = 'ij27-questions3-b1';
   state = { data: null, answers: this.saved(), teacher: false, hidePics: false };
   setRoot = (el) => { this._root = el; };
   setTasks = (el) => { this._tasksEl = el; this.mountTasks(); };
